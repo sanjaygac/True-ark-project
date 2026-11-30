@@ -912,49 +912,6 @@ export default function ValuationFormPartBPage() {
             </div>
           </div>
         </section>
-
-        {/* Bottom Navigation Actions */}
-        <div className="flex items-center justify-between gap-3 pt-1 pb-4">
-          <Link
-            to={`/company-admin/valuation/new?bank=${encodeURIComponent(bankName)}`}
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-surface-container-lowest border border-outline-variant text-primary font-label text-label-md hover:bg-surface-container-low transition-colors"
-          >
-            <span className="material-symbols-outlined text-[18px]">arrow_back</span>
-            <span>Previous: Part A General</span>
-          </Link>
-
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setShowWordPreview(true)}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-surface-container-lowest border border-primary text-primary font-label text-label-md hover:bg-surface-container-low transition-colors cursor-pointer font-semibold"
-              title="Preview document in legal format before submitting"
-            >
-              <span className="material-symbols-outlined text-[18px]">visibility</span>
-              <span>Preview Document</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handleSaveDraft}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-surface-container-lowest border border-outline-variant text-primary font-label text-label-md hover:bg-surface-container-low transition-colors cursor-pointer"
-            >
-              <span className="material-symbols-outlined text-[18px]">
-                {draftSaved ? 'check_circle' : 'save'}
-              </span>
-              <span>{draftSaved ? 'Draft Saved' : 'Save Draft'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handleNextPartC}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-tertiary text-on-tertiary font-label text-label-md hover:opacity-95 transition-colors cursor-pointer shadow-sm"
-            >
-              <span>Next: Part C Building</span>
-              <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
-            </button>
-          </div>
-        </div>
       </main>
 
       {/* Word Document Preview Modal with Multi-Bank Support */}

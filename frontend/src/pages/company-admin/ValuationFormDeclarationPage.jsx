@@ -243,6 +243,15 @@ export default function ValuationFormDeclarationPage() {
               <span className="material-symbols-outlined text-[18px]">visibility</span>
               <span>Preview Document</span>
             </button>
+
+            <button
+              type="button"
+              onClick={handleCertifySubmit}
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded bg-tertiary text-on-tertiary font-label text-label-md hover:opacity-95 transition-colors duration-state-change whitespace-nowrap cursor-pointer shadow-xs font-semibold"
+            >
+              <span className="material-symbols-outlined text-[18px]">verified</span>
+              <span>Certify &amp; Submit</span>
+            </button>
           </div>
         </div>
 
@@ -592,48 +601,6 @@ export default function ValuationFormDeclarationPage() {
                     {dscReady ? 'Ready' : 'Pending'}
                   </span>
                 </div>
-              </div>
-            </div>
-
-            {/* Bottom Actions Bar */}
-            <div className="pt-3 border-t border-outline-variant flex flex-wrap items-center justify-between gap-3">
-              <Link
-                to={`/company-admin/valuation/new/part-f?bank=${encodeURIComponent(bankName)}`}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-surface-container-lowest border border-outline-variant text-primary font-label text-label-md hover:bg-surface-container-low transition-colors"
-              >
-                <span className="material-symbols-outlined text-[18px]">arrow_back</span>
-                <span>Previous: Part F Summary</span>
-              </Link>
-
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={handlePreviewWord}
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-surface-container-lowest border border-primary text-primary font-label text-label-md hover:bg-surface-container-low transition-colors cursor-pointer font-semibold"
-                  title="Preview document in legal format before submitting"
-                >
-                  <span className="material-symbols-outlined text-[18px]">visibility</span>
-                  <span>Preview Document</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleSaveDraft}
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-surface-container-lowest border border-outline-variant text-primary font-label text-label-md hover:bg-surface-container-low transition-colors cursor-pointer"
-                >
-                  <span className="material-symbols-outlined text-[18px]">
-                    {draftSaved ? 'check_circle' : 'save'}
-                  </span>
-                  <span>{draftSaved ? 'Draft Saved' : 'Save Draft'}</span>
-                </button>
-
-                <button
-                  type="submit"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-95 transition-colors cursor-pointer shadow-sm font-semibold"
-                >
-                  <span className="material-symbols-outlined text-[18px]">verified</span>
-                  <span>Certify &amp; Submit Report</span>
-                </button>
               </div>
             </div>
           </form>
