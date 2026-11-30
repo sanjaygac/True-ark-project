@@ -129,7 +129,7 @@ export default function CompanyAdminSidebar({ isOpen, onClose }) {
                   <img
                     src="/logo-mark.png"
                     alt="TrueArk"
-                    className="h-7 w-auto object-contain hover:scale-105 transition-transform"
+                    className="h-8 w-auto object-contain hover:scale-105 transition-transform"
                   />
                 </Link>
 
