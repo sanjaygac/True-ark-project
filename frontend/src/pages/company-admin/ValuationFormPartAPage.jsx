@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSidebar';
 import WordDocumentPreviewModal from '../../components/company-admin/WordDocumentPreviewModal';
@@ -132,6 +132,35 @@ export default function ValuationFormPartAPage() {
   );
   const [propertyNotice, setPropertyNotice] = useState('');
   const [isGeoResolving, setIsGeoResolving] = useState(false);
+  const [isPropertyPickerOpen, setIsPropertyPickerOpen] = useState(false);
+  const [propertySearchTerm, setPropertySearchTerm] = useState('');
+  const propertyDropdownRef = useRef(null);
+
+  // Close property picker dropdown on outside click
+  useEffect(() => {
+    function handleClickOutside(e) {
+      if (propertyDropdownRef.current && !propertyDropdownRef.current.contains(e.target)) {
+        setIsPropertyPickerOpen(false);
+      }
+    }
+    if (isPropertyPickerOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isPropertyPickerOpen]);
+
+  const filteredAvailableProperties = useMemo(() => {
+    if (!propertySearchTerm.trim()) return availableProperties;
+    const term = propertySearchTerm.toLowerCase();
+    return availableProperties.filter(
+      (p) =>
+        p.code?.toLowerCase().includes(term) ||
+        p.property?.toLowerCase().includes(term) ||
+        p.owner?.toLowerCase().includes(term) ||
+        p.district?.toLowerCase().includes(term) ||
+        p.surveyNo?.toLowerCase().includes(term)
+    );
+  }, [availableProperties, propertySearchTerm]);
 
   // Card 3: Documents Verified State
   const [verifiedDocs] = useState(initialVerifiedDocs);
@@ -601,63 +630,125 @@ export default function ValuationFormPartAPage() {
 
         {/* Card 2: Property Identification & Location */}
         <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-4 sm:p-5 shadow-sm flex flex-col gap-3.5">
-          {/* Select Property from Property Master Banner */}
-          <div className="bg-surface-container-low/70 border border-primary/25 rounded-lg p-3 sm:p-3.5 flex flex-col gap-2.5">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[20px] text-primary">domain</span>
-                <label htmlFor="property-master-select" className="font-headline text-[13px] sm:text-[14px] font-semibold text-primary cursor-pointer">
-                  Select Property from Property Master
-                </label>
-                <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-secondary-container text-on-secondary-container">
-                  GPS Auto-Fill
+          {/* Single Green Button to Select Property from Property Master */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-outline-variant/60">
+            <div className="relative" ref={propertyDropdownRef}>
+              <button
+                type="button"
+                onClick={() => setIsPropertyPickerOpen((prev) => !prev)}
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded bg-tertiary text-on-tertiary font-label text-label-md hover:opacity-95 transition-colors duration-state-change whitespace-nowrap cursor-pointer shadow-xs"
+              >
+                <span className="material-symbols-outlined text-[18px]">home_work</span>
+                <span>Select Property from Property Master</span>
+                <span className={`material-symbols-outlined text-[16px] transition-transform duration-200 ${isPropertyPickerOpen ? 'rotate-180' : ''}`}>
+                  expand_more
                 </span>
-              </div>
-              <span className="text-[12px] text-on-surface-variant">
-                Select a registered property to autofill its coordinates &amp; location details
-              </span>
+              </button>
+
+              {/* Dropdown Popover */}
+              {isPropertyPickerOpen && (
+                <div className="absolute left-0 top-full mt-1.5 z-40 w-[340px] sm:w-[480px] bg-surface-container-lowest border border-outline-variant rounded-lg shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+                  <div className="p-2.5 border-b border-outline-variant bg-surface-container-low">
+                    <div className="relative">
+                      <span className="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">
+                        search
+                      </span>
+                      <input
+                        type="text"
+                        value={propertySearchTerm}
+                        onChange={(e) => setPropertySearchTerm(e.target.value)}
+                        placeholder="Search by property, survey no, owner, district..."
+                        className="w-full pl-8 pr-3 py-1.5 rounded border border-outline-variant bg-surface text-[12.5px] text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                        autoFocus
+                      />
+                    </div>
+                  </div>
+
+                  <div className="max-h-64 overflow-y-auto divide-y divide-outline-variant/40">
+                    {filteredAvailableProperties.length === 0 ? (
+                      <div className="p-4 text-center text-[12px] text-on-surface-variant">
+                        No matching registered properties found
+                      </div>
+                    ) : (
+                      filteredAvailableProperties.map((p) => {
+                        const isSelected = selectedPropertyId === p.id || selectedPropertyId === p.code;
+                        return (
+                          <button
+                            key={p.id}
+                            type="button"
+                            onClick={() => {
+                              handleSelectPropertyFromMaster(p.id);
+                              setIsPropertyPickerOpen(false);
+                            }}
+                            className={`w-full text-left p-3 hover:bg-surface-container-low transition-colors flex items-start justify-between gap-3 cursor-pointer ${
+                              isSelected ? 'bg-primary-container/25 border-l-4 border-l-primary' : ''
+                            }`}
+                          >
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center gap-2">
+                                <span className="font-mono text-[11px] font-bold text-primary px-1.5 py-0.5 rounded bg-primary/10">
+                                  {p.code}
+                                </span>
+                                <span className="text-[13px] font-semibold text-on-surface truncate">
+                                  {p.property}
+                                </span>
+                              </div>
+                              <p className="text-[11.5px] text-on-surface-variant truncate mt-1">
+                                Owner: <strong className="text-on-surface font-medium">{p.owner}</strong> • {p.district} ({p.taluk})
+                              </p>
+                              {p.extent && (
+                                <span className="text-[11px] text-primary/80 font-medium">
+                                  Extent: {p.extent}
+                                </span>
+                              )}
+                            </div>
+                            {isSelected && (
+                              <span className="material-symbols-outlined text-primary text-[20px] shrink-0 mt-1">
+                                check_circle
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-              <select
-                id="property-master-select"
-                value={selectedPropertyId}
-                onChange={(e) => handleSelectPropertyFromMaster(e.target.value)}
-                className="flex-1 w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-sm text-on-surface font-medium focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none cursor-pointer"
-              >
-                <option value="">-- Select Property from Property Master --</option>
-                {availableProperties.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.code} — {p.property} ({p.owner}) • {p.district}
-                  </option>
-                ))}
-              </select>
-
-              {selectedPropertyId && (
+            {selectedPropertyId && (
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-container/80 border border-secondary/30 text-on-secondary-container text-[12px] font-medium">
+                  <span className="material-symbols-outlined text-[15px] text-secondary">check_circle</span>
+                  <span className="max-w-[220px] sm:max-w-sm truncate">
+                    {availableProperties.find((p) => p.id === selectedPropertyId || p.code === selectedPropertyId)?.code} — {availableProperties.find((p) => p.id === selectedPropertyId || p.code === selectedPropertyId)?.property}
+                  </span>
+                </span>
                 <button
                   type="button"
                   onClick={() => {
                     setSelectedPropertyId('');
+                    localStorage.removeItem('trueark_active_valuation_property_id');
                     setPropertyNotice('Selection cleared. You can manually enter or edit property data.');
                     setTimeout(() => setPropertyNotice(''), 3000);
                   }}
-                  className="inline-flex items-center justify-center gap-1 px-3 py-2 rounded border border-outline-variant hover:bg-surface-container-low text-on-surface-variant text-[12px] font-medium cursor-pointer transition-colors whitespace-nowrap"
+                  title="Clear property selection"
+                  className="w-7 h-7 rounded-full hover:bg-surface-container-low text-on-surface-variant hover:text-red-600 flex items-center justify-center transition-colors cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-[15px]">close</span>
-                  <span>Clear Selection</span>
+                  <span className="material-symbols-outlined text-[16px]">close</span>
                 </button>
-              )}
-            </div>
-
-            {propertyNotice && (
-              <div className="p-2 sm:px-3 rounded bg-secondary-container/60 border border-secondary/30 text-on-secondary-container font-medium text-[12px] flex items-center gap-2 animate-in fade-in duration-150">
-                <span className={`material-symbols-outlined text-[17px] text-secondary ${isGeoResolving ? 'animate-spin' : ''}`}>
-                  {isGeoResolving ? 'sync' : 'verified'}
-                </span>
-                <span className="flex-1">{propertyNotice}</span>
               </div>
             )}
           </div>
+
+          {propertyNotice && (
+            <div className="p-2 sm:px-3 rounded bg-secondary-container/60 border border-secondary/30 text-on-secondary-container font-medium text-[12px] flex items-center gap-2 animate-in fade-in duration-150">
+              <span className={`material-symbols-outlined text-[17px] text-secondary ${isGeoResolving ? 'animate-spin' : ''}`}>
+                {isGeoResolving ? 'sync' : 'verified'}
+              </span>
+              <span className="flex-1">{propertyNotice}</span>
+            </div>
+          )}
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
             <label className="flex flex-col gap-1.5">
