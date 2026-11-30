@@ -490,9 +490,6 @@ export default function CompanyClientMasterPage() {
                   <h3 className="font-headline text-headline-sm text-primary font-semibold">
                     Add New Client Record
                   </h3>
-                  <p className="font-body text-body-xs text-on-surface-variant">
-                    Register client KYC particulars, phone number, PAN, Aadhaar, and postal address.
-                  </p>
                 </div>
               </div>
               <button
