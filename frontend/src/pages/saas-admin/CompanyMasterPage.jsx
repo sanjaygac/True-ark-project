@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import SaasAdminSidebar from '../../components/saas-admin/SaasAdminSidebar';
 import SearchableSelect from '../../components/common/SearchableSelect';
+import ActionMenu from '../../components/common/ActionMenu';
 
 const statusFilterOptions = [
   { value: 'All Status', label: 'All Status' },
@@ -279,70 +280,35 @@ export default function CompanyMasterPage() {
                             {getStatusBadge(company.status)}
                           </td>
                           <td className="px-3 py-2.5 text-right whitespace-nowrap">
-                            <div className="inline-flex items-center gap-3">
-                              <Link
-                                to={`/saas-admin/company-master/edit/${company.id}`}
-                                className="font-label text-label-sm text-primary hover:underline"
-                              >
-                                Edit
-                              </Link>
-                              <Link
-                                to={`/saas-admin/company-master/view/${company.id}`}
-                                className="font-label text-label-sm text-tertiary hover:underline"
-                              >
-                                View
-                              </Link>
-                              <div className="relative inline-block text-left">
-                                <button
-                                  type="button"
-                                  onClick={() => toggleRowMenu(company.id)}
-                                  aria-label={`More actions for ${company.name}`}
-                                  className="w-7 h-7 rounded hover:bg-surface-container-low text-on-surface-variant hover:text-primary inline-flex items-center justify-center transition-colors duration-state-change"
-                                >
-                                  <span className="material-symbols-outlined text-title-md">
-                                    more_vert
-                                  </span>
-                                </button>
-
-                                {activeMenuId === company.id && (
-                                  <div
-                                    className={`absolute right-0 w-44 rounded-md bg-surface-container-lowest border border-outline-variant shadow-lg py-1 z-30 text-left ${
-                                      isLastRow ? 'bottom-full mb-1' : 'mt-1'
-                                    }`}
-                                  >
-                                    <button
-                                      type="button"
-                                      onClick={() => {
-                                        console.log(`Exporting DB for ${company.name}`);
-                                        setActiveMenuId(null);
-                                      }}
-                                      className="w-full px-3 py-2 flex items-center gap-2.5 font-body text-body-sm text-on-surface hover:bg-surface-container-low transition-colors duration-state-change"
-                                    >
-                                      <span
-                                        className="material-symbols-outlined text-title-sm text-primary"
-                                        aria-hidden="true"
-                                      >
-                                        database
-                                      </span>
-                                      <span>Export DB</span>
-                                    </button>
-                                    <button
-                                      type="button"
-                                      onClick={() => toggleStatus(company.id)}
-                                      className="w-full px-3 py-2 flex items-center gap-2.5 font-body text-body-sm text-on-surface hover:bg-surface-container-low transition-colors duration-state-change"
-                                    >
-                                      <span
-                                        className="material-symbols-outlined text-title-sm text-tertiary"
-                                        aria-hidden="true"
-                                      >
-                                        sync_alt
-                                      </span>
-                                      <span>Status Change</span>
-                                    </button>
-                                  </div>
-                                )}
-                              </div>
-                            </div>
+                            <ActionMenu
+                              align="right"
+                              openUpward={isLastRow}
+                              items={[
+                                {
+                                  label: 'View',
+                                  icon: 'visibility',
+                                  to: `/saas-admin/company-master/view/${company.id}`,
+                                },
+                                {
+                                  label: 'Edit',
+                                  icon: 'edit',
+                                  to: `/saas-admin/company-master/edit/${company.id}`,
+                                },
+                                {
+                                  label: 'Export DB',
+                                  icon: 'database',
+                                  onClick: () => {
+                                    alert(`Exporting database for ${company.name}`);
+                                  },
+                                },
+                                {
+                                  label: 'Status Change',
+                                  icon: 'sync_alt',
+                                  onClick: () => toggleStatus(company.id),
+                                },
+                              ]}
+                              ariaLabel={`Actions for ${company.name}`}
+                            />
                           </td>
                         </tr>
                       );

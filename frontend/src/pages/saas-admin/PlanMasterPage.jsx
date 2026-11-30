@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SaasAdminSidebar from '../../components/saas-admin/SaasAdminSidebar';
+import ActionMenu from '../../components/common/ActionMenu';
 
 const plansData = [
   {
@@ -177,7 +178,7 @@ export default function PlanMasterPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-outline-variant">
-                  {plansData.map((plan) => {
+                  {plansData.map((plan, index) => {
                     const currentPlan = billingCycle === 'yearly' ? plan.yearly : plan.monthly;
                     return (
                       <tr
@@ -208,20 +209,23 @@ export default function PlanMasterPage() {
                           </span>
                         </td>
                         <td className="px-3 py-2.5 text-right whitespace-nowrap">
-                          <div className="inline-flex items-center gap-3">
-                            <Link
-                              to={`/saas-admin/plan-master/edit/${plan.code}`}
-                              className="font-label text-label-sm text-primary hover:underline"
-                            >
-                              Edit
-                            </Link>
-                            <Link
-                              to={`/saas-admin/plan-master/view/${plan.code}`}
-                              className="font-label text-label-sm text-tertiary hover:underline"
-                            >
-                              View
-                            </Link>
-                          </div>
+                          <ActionMenu
+                            align="right"
+                            openUpward={index >= plansData.length - 2 && plansData.length > 2}
+                            items={[
+                              {
+                                label: 'View',
+                                icon: 'visibility',
+                                to: `/saas-admin/plan-master/view/${plan.code}`,
+                              },
+                              {
+                                label: 'Edit',
+                                icon: 'edit',
+                                to: `/saas-admin/plan-master/edit/${plan.code}`,
+                              },
+                            ]}
+                            ariaLabel={`Actions for ${plan.name}`}
+                          />
                         </td>
                       </tr>
                     );

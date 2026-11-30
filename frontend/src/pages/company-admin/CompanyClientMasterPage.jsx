@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSidebar';
 import SearchableSelect from '../../components/common/SearchableSelect';
+import ActionMenu from '../../components/common/ActionMenu';
 import { getStoredClients, saveStoredClients } from '../../utils/clientStore';
 
 const statusFilterOptions = [
@@ -401,7 +402,7 @@ export default function CompanyClientMasterPage() {
                 </thead>
                 <tbody className="divide-y divide-outline-variant">
                   {filteredClients.length > 0 ? (
-                    filteredClients.map((item) => (
+                    filteredClients.map((item, index) => (
                       <tr key={item.id} className="hover:bg-surface-container-low/50 transition-colors duration-state-change">
                         {/* Client ID */}
                         <td className="px-2 xl:px-3 py-2.5 sm:py-3 font-mono text-[11px] xl:text-[12px] text-primary whitespace-nowrap truncate" title={item.code}>
@@ -438,24 +439,25 @@ export default function CompanyClientMasterPage() {
                           {getStatusBadge(item.status)}
                         </td>
 
-                        {/* Actions */}
+                        {/* Actions Menu */}
                         <td className="px-2 xl:px-3 py-2.5 sm:py-3 text-right whitespace-nowrap">
-                          <div className="inline-flex items-center justify-end gap-2 xl:gap-2.5">
-                            <button
-                              type="button"
-                              onClick={() => handleOpenEditModal(item)}
-                              className="font-label text-label-sm text-primary hover:underline cursor-pointer"
-                            >
-                              Edit
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => handleOpenViewModal(item)}
-                              className="font-label text-label-sm text-tertiary hover:underline cursor-pointer"
-                            >
-                              View
-                            </button>
-                          </div>
+                          <ActionMenu
+                            align="right"
+                            openUpward={index >= filteredClients.length - 2 && filteredClients.length > 2}
+                            items={[
+                              {
+                                label: 'View',
+                                icon: 'visibility',
+                                onClick: () => handleOpenViewModal(item),
+                              },
+                              {
+                                label: 'Edit',
+                                icon: 'edit',
+                                onClick: () => handleOpenEditModal(item),
+                              },
+                            ]}
+                            ariaLabel={`Actions for ${item.clientName}`}
+                          />
                         </td>
                       </tr>
                     ))
@@ -1096,7 +1098,7 @@ export default function CompanyClientMasterPage() {
                   setIsViewModalOpen(false);
                   handleOpenEditModal(selectedClient);
                 }}
-                className="inline-flex items-center gap-1 text-primary hover:underline font-label text-label-sm font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-outline-variant bg-surface text-primary font-label text-label-sm font-semibold glow-hover-green cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[16px]">edit</span>
                 <span>Edit Client</span>

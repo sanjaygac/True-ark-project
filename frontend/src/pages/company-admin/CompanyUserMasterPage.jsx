@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSidebar';
 import SearchableSelect from '../../components/common/SearchableSelect';
+import ActionMenu from '../../components/common/ActionMenu';
 
 const statusFilterOptions = [
   { value: 'all', label: 'All Status' },
@@ -272,67 +273,35 @@ export default function CompanyUserMasterPage() {
                             {getStatusBadge(user.status)}
                           </td>
                           <td className="px-2.5 xl:px-3 py-2.5 text-right whitespace-nowrap">
-                            <div className="inline-flex items-center gap-2.5">
-                              <Link
-                                to={`/company-admin/masters/user/edit/${user.id}`}
-                                className="font-label text-label-sm text-primary hover:underline"
-                              >
-                                Edit
-                              </Link>
-                              <Link
-                                to={`/company-admin/masters/user/view/${user.id}`}
-                                className="font-label text-label-sm text-tertiary hover:underline"
-                              >
-                                View
-                              </Link>
-                              <div className="relative inline-block text-left">
-                                <button
-                                  type="button"
-                                  onClick={() => toggleRowMenu(user.id)}
-                                  aria-label={`More actions for ${user.name}`}
-                                  className="w-7 h-7 rounded hover:bg-surface-container-low text-on-surface-variant hover:text-primary inline-flex items-center justify-center transition-colors duration-state-change"
-                                >
-                                  <span className="material-symbols-outlined text-title-md">
-                                    more_vert
-                                  </span>
-                                </button>
-
-                                {activeMenuId === user.id && (
-                                  <div
-                                    className={`absolute right-0 w-44 rounded-md bg-surface-container-lowest border border-outline-variant shadow-lg py-1 z-30 text-left ${
-                                      openUpward ? 'bottom-full mb-1' : 'mt-1'
-                                    }`}
-                                  >
-                                    <button
-                                      type="button"
-                                      onClick={() => setActiveMenuId(null)}
-                                      className="w-full px-3 py-2 flex items-center gap-2.5 font-body text-body-sm text-on-surface hover:bg-surface-container-low transition-colors duration-state-change"
-                                    >
-                                      <span
-                                        className="material-symbols-outlined text-title-sm text-primary"
-                                        aria-hidden="true"
-                                      >
-                                        lock_reset
-                                      </span>
-                                      <span>Reset Password</span>
-                                    </button>
-                                    <button
-                                      type="button"
-                                      onClick={() => toggleRowStatus(user.id)}
-                                      className="w-full px-3 py-2 flex items-center gap-2.5 font-body text-body-sm text-on-surface hover:bg-surface-container-low transition-colors duration-state-change"
-                                    >
-                                      <span
-                                        className="material-symbols-outlined text-title-sm text-tertiary"
-                                        aria-hidden="true"
-                                      >
-                                        sync_alt
-                                      </span>
-                                      <span>Status Change</span>
-                                    </button>
-                                  </div>
-                                )}
-                              </div>
-                            </div>
+                            <ActionMenu
+                              align="right"
+                              openUpward={openUpward}
+                              items={[
+                                {
+                                  label: 'View',
+                                  icon: 'visibility',
+                                  to: `/company-admin/masters/user/view/${user.id}`,
+                                },
+                                {
+                                  label: 'Edit',
+                                  icon: 'edit',
+                                  to: `/company-admin/masters/user/edit/${user.id}`,
+                                },
+                                {
+                                  label: 'Reset Password',
+                                  icon: 'lock_reset',
+                                  onClick: () => {
+                                    alert(`Password reset link sent to ${user.email}`);
+                                  },
+                                },
+                                {
+                                  label: 'Status Change',
+                                  icon: 'sync_alt',
+                                  onClick: () => toggleRowStatus(user.id),
+                                },
+                              ]}
+                              ariaLabel={`Actions for ${user.name}`}
+                            />
                           </td>
                         </tr>
                       );

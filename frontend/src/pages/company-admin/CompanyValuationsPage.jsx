@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSidebar';
 import SearchableSelect from '../../components/common/SearchableSelect';
+import ActionMenu from '../../components/common/ActionMenu';
 
 const statusFilterOptions = [
   { value: 'All Status', label: 'All Status' },
@@ -244,7 +245,7 @@ export default function CompanyValuationsPage() {
                 </thead>
                 <tbody className="divide-y divide-outline-variant">
                   {filteredValuations.length > 0 ? (
-                    filteredValuations.map((item) => (
+                    filteredValuations.map((item, index) => (
                       <tr key={item.id} className="hover:bg-surface-container-low/50 transition-colors duration-state-change">
                         <td className="px-2 xl:px-3 py-2.5 sm:py-3 font-mono text-[11px] xl:text-[12px] text-primary whitespace-nowrap truncate" title={item.code}>
                           {item.code}
@@ -268,20 +269,23 @@ export default function CompanyValuationsPage() {
                           {getStatusBadge(item.status)}
                         </td>
                         <td className="px-2 xl:px-3 py-2.5 sm:py-3 text-right whitespace-nowrap">
-                          <div className="inline-flex items-center justify-end gap-2 xl:gap-2.5">
-                            <Link
-                              to={`/company-admin/valuation/edit/${item.id}`}
-                              className="font-label text-label-sm text-primary hover:underline"
-                            >
-                              Edit
-                            </Link>
-                            <Link
-                              to={`/company-admin/reports/${item.id}`}
-                              className="font-label text-label-sm text-tertiary hover:underline"
-                            >
-                              View
-                            </Link>
-                          </div>
+                          <ActionMenu
+                            align="right"
+                            openUpward={index >= filteredValuations.length - 2 && filteredValuations.length > 2}
+                            items={[
+                              {
+                                label: 'View',
+                                icon: 'visibility',
+                                to: `/company-admin/reports/${item.id}`,
+                              },
+                              {
+                                label: 'Edit',
+                                icon: 'edit',
+                                to: `/company-admin/valuation/edit/${item.id}`,
+                              },
+                            ]}
+                            ariaLabel={`Actions for ${item.code}`}
+                          />
                         </td>
                       </tr>
                     ))

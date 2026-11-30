@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSidebar';
+import ActionMenu from '../../components/common/ActionMenu';
 
 const recentValuations = [
   {
@@ -250,7 +251,7 @@ export default function CompanyAdminDashboardPage() {
                 </thead>
                 <tbody className="divide-y divide-outline-variant">
                   {filteredValuations.length > 0 ? (
-                    filteredValuations.map((item) => (
+                    filteredValuations.map((item, index) => (
                       <tr key={item.id} className="hover:bg-surface-container-low/50 transition-colors duration-state-change">
                         <td className="px-4 sm:px-5 py-3.5 font-mono text-mono-md text-primary whitespace-nowrap">
                           {item.code}
@@ -271,12 +272,23 @@ export default function CompanyAdminDashboardPage() {
                           {getStatusBadge(item.status)}
                         </td>
                         <td className="px-4 sm:px-5 py-3.5 text-right whitespace-nowrap">
-                          <Link
-                            to={`/company-admin/reports/${item.id}`}
-                            className="font-label text-label-md text-tertiary hover:underline"
-                          >
-                            View Report
-                          </Link>
+                          <ActionMenu
+                            align="right"
+                            openUpward={index >= filteredValuations.length - 2 && filteredValuations.length > 2}
+                            items={[
+                              {
+                                label: 'View Report',
+                                icon: 'visibility',
+                                to: `/company-admin/reports/${item.id}`,
+                              },
+                              {
+                                label: 'Edit',
+                                icon: 'edit',
+                                to: `/company-admin/valuation/edit/${item.id}`,
+                              },
+                            ]}
+                            ariaLabel={`Actions for ${item.code}`}
+                          />
                         </td>
                       </tr>
                     ))

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSidebar';
 import SearchableSelect from '../../components/common/SearchableSelect';
+import ActionMenu from '../../components/common/ActionMenu';
 
 const statusFilterOptions = [
   { value: 'all', label: 'All Queue' },
@@ -283,7 +284,7 @@ export default function CompanyApprovalsPage() {
                 </thead>
                 <tbody className="divide-y divide-outline-variant">
                   {filteredSubmissions.length > 0 ? (
-                    filteredSubmissions.map((item) => (
+                    filteredSubmissions.map((item, index) => (
                       <tr key={item.id} className="approval-row hover:bg-surface-container-low/50 transition-colors duration-state-change">
                         <td className="px-2 xl:px-3 py-2.5 sm:py-3 font-mono text-[11px] xl:text-[12px] text-primary whitespace-nowrap truncate" title={item.code}>
                           {item.code}
@@ -304,33 +305,42 @@ export default function CompanyApprovalsPage() {
                           {getStatusPill(item.status)}
                         </td>
                         <td className="px-2 xl:px-3 py-2.5 sm:py-3 text-right whitespace-nowrap">
-                          <div className="inline-flex items-center justify-end gap-2 xl:gap-2.5">
-                            {item.status === 'Pending Review' && (
-                              <button
-                                type="button"
-                                onClick={() => handleDecision(item.id, 'Returned')}
-                                className="reject-btn font-label text-label-sm text-error hover:underline"
-                              >
-                                Return
-                              </button>
-                            )}
-                            {item.status === 'Returned' && item.hasEditOnInit && (
-                              <Link
-                                to={`/company-admin/valuation/edit/${item.id}`}
-                                className="font-label text-label-sm text-primary hover:underline"
-                              >
-                                Edit
-                              </Link>
-                            )}
-                            <Link
-                              to={`/company-admin/reports/${item.id}`}
-                              className={`font-label text-label-sm hover:underline ${
-                                item.status === 'Returned' && item.hasEditOnInit ? 'text-tertiary' : 'text-primary'
-                              }`}
-                            >
-                              View
-                            </Link>
-                          </div>
+                          <ActionMenu
+                            align="right"
+                            openUpward={index >= filteredSubmissions.length - 2 && filteredSubmissions.length > 2}
+                            items={[
+                              {
+                                label: 'View Report',
+                                icon: 'visibility',
+                                to: `/company-admin/reports/${item.id}`,
+                              },
+                              ...(item.status === 'Returned' && item.hasEditOnInit
+                                ? [
+                                    {
+                                      label: 'Edit',
+                                      icon: 'edit',
+                                      to: `/company-admin/valuation/edit/${item.id}`,
+                                    },
+                                  ]
+                                : []),
+                              ...(item.status === 'Pending Review'
+                                ? [
+                                    {
+                                      label: 'Approve',
+                                      icon: 'check_circle',
+                                      onClick: () => handleDecision(item.id, 'Approved'),
+                                    },
+                                    {
+                                      label: 'Return',
+                                      icon: 'assignment_return',
+                                      danger: true,
+                                      onClick: () => handleDecision(item.id, 'Returned'),
+                                    },
+                                  ]
+                                : []),
+                            ]}
+                            ariaLabel={`Actions for ${item.code}`}
+                          />
                         </td>
                       </tr>
                     ))
