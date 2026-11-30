@@ -86,21 +86,10 @@ export default function SaasAdminSidebar({ isOpen, onClose }) {
               </div>
             </div>
 
-            {/* Desktop Collapsed View (Hamburger top right + Arrow mark only) */}
+            {/* Desktop Collapsed View (Arrow mark at the top + Hamburger menu UNDER our logo) */}
             {isCollapsed && (
-              <div className="hidden lg:flex flex-col items-center gap-2.5 w-full">
-                <div className="w-full flex justify-end">
-                  <button
-                    type="button"
-                    onClick={toggleCollapse}
-                    className="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors cursor-pointer"
-                    title="Show Sidebar"
-                    aria-label="Show Sidebar"
-                  >
-                    <span className="material-symbols-outlined text-[20px]">menu</span>
-                  </button>
-                </div>
-                {/* Arrow logo only, TrueArk text is hidden */}
+              <div className="hidden lg:flex flex-col items-center gap-3 w-full">
+                {/* Arrow logo only at top, TrueArk text is hidden */}
                 <Link
                   to="/saas-admin"
                   onClick={onClose}
@@ -114,6 +103,17 @@ export default function SaasAdminSidebar({ isOpen, onClose }) {
                     className="h-7 w-auto object-contain hover:scale-105 transition-transform"
                   />
                 </Link>
+
+                {/* Hamburger menu under Our logo */}
+                <button
+                  type="button"
+                  onClick={toggleCollapse}
+                  className="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors cursor-pointer"
+                  title="Show Sidebar"
+                  aria-label="Show Sidebar"
+                >
+                  <span className="material-symbols-outlined text-[20px]">menu</span>
+                </button>
               </div>
             )}
           </div>
