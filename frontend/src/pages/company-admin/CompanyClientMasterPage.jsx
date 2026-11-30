@@ -363,39 +363,39 @@ export default function CompanyClientMasterPage() {
             <div className="w-full overflow-hidden">
               <table className="w-full table-fixed text-left border-collapse">
                 <colgroup>
-                  <col className="w-[12%]" />
-                  <col className="w-[20%]" />
-                  <col className="w-[13%]" />
-                  <col className="w-[13%]" />
+                  <col className="w-[10%]" />
+                  <col className="w-[22%]" />
                   <col className="w-[11%]" />
                   <col className="w-[14%]" />
-                  <col className="w-[9%]" />
-                  <col className="w-[8%]" />
+                  <col className="w-[11%]" />
+                  <col className="w-[16%]" />
+                  <col className="w-[10%]" />
+                  <col className="w-[6%]" />
                 </colgroup>
                 <thead className="bg-surface-container-low border-b border-outline-variant">
                   <tr>
-                    <th scope="col" className="px-2 xl:px-3 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
+                    <th scope="col" className="px-2 sm:px-2.5 py-2 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
                       Client ID
                     </th>
-                    <th scope="col" className="px-2 xl:px-3 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
+                    <th scope="col" className="px-2 sm:px-2.5 py-2 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
                       Client / Entity Name
                     </th>
-                    <th scope="col" className="px-2 xl:px-3 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
+                    <th scope="col" className="px-2 sm:px-2.5 py-2 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
                       Client Type
                     </th>
-                    <th scope="col" className="px-2 xl:px-3 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
+                    <th scope="col" className="px-2 sm:px-2.5 py-2 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
                       Mobile No.
                     </th>
-                    <th scope="col" className="px-2 xl:px-3 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
+                    <th scope="col" className="px-2 sm:px-2.5 py-2 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
                       PAN Number
                     </th>
-                    <th scope="col" className="px-2 xl:px-3 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
+                    <th scope="col" className="px-2 sm:px-2.5 py-2 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
                       City &amp; Pincode
                     </th>
-                    <th scope="col" className="px-2 xl:px-3 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
+                    <th scope="col" className="px-2 sm:px-2.5 py-2 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
                       Status
                     </th>
-                    <th scope="col" className="px-2 xl:px-3 py-2.5 font-label text-label-sm text-on-surface-variant text-right whitespace-nowrap">
+                    <th scope="col" className="px-2 sm:px-2.5 py-2 font-label text-label-sm text-on-surface-variant text-right whitespace-nowrap">
                       Actions
                     </th>
                   </tr>
@@ -405,42 +405,42 @@ export default function CompanyClientMasterPage() {
                     filteredClients.map((item, index) => (
                       <tr key={item.id} className="hover:bg-surface-container-low/50 transition-colors duration-state-change">
                         {/* Client ID */}
-                        <td className="px-2 xl:px-3 py-2.5 sm:py-3 font-mono text-[11px] xl:text-[12px] text-primary whitespace-nowrap truncate" title={item.code}>
+                        <td className="px-2 sm:px-2.5 py-2 font-mono text-[11px] xl:text-[12px] text-primary whitespace-nowrap truncate" title={item.code}>
                           {item.code}
                         </td>
 
                         {/* Client / Entity Name */}
-                        <td className="px-2 xl:px-3 py-2.5 sm:py-3 font-body text-body-sm text-on-surface truncate" title={item.clientName}>
+                        <td className="px-2 sm:px-2.5 py-2 font-body text-body-sm text-on-surface truncate" title={item.clientName}>
                           {item.clientName}
                         </td>
 
                         {/* Client Type */}
-                        <td className="px-2 xl:px-3 py-2.5 sm:py-3 font-body text-body-sm text-on-surface-variant truncate" title={item.clientType}>
+                        <td className="px-2 sm:px-2.5 py-2 font-body text-body-sm text-on-surface-variant truncate" title={item.clientType}>
                           {item.clientType}
                         </td>
 
                         {/* Mobile No. */}
-                        <td className="px-2 xl:px-3 py-2.5 sm:py-3 font-mono text-[11px] xl:text-[12px] text-on-surface whitespace-nowrap truncate" title={item.phone}>
+                        <td className="px-2 sm:px-2.5 py-2 font-mono text-[11px] xl:text-[12px] text-on-surface whitespace-nowrap" title={item.phone}>
                           {item.phone}
                         </td>
 
                         {/* PAN Number */}
-                        <td className="px-2 xl:px-3 py-2.5 sm:py-3 font-mono text-[11px] xl:text-[12px] text-primary font-semibold whitespace-nowrap truncate" title={`PAN: ${item.panNumber} | UID: ${item.aadharNumber}`}>
+                        <td className="px-2 sm:px-2.5 py-2 font-mono text-[11px] xl:text-[12px] text-primary font-semibold whitespace-nowrap truncate" title={`PAN: ${item.panNumber} | UID: ${item.aadharNumber}`}>
                           {item.panNumber}
                         </td>
 
                         {/* City & Pincode */}
-                        <td className="px-2 xl:px-3 py-2.5 sm:py-3 font-body text-body-sm text-on-surface-variant truncate" title={`${item.address}, ${item.city} — ${item.pincode}`}>
+                        <td className="px-2 sm:px-2.5 py-2 font-body text-body-sm text-on-surface-variant truncate" title={`${item.address}, ${item.city} — ${item.pincode}`}>
                           {item.city} — {item.pincode}
                         </td>
 
                         {/* Status */}
-                        <td className="px-2 xl:px-3 py-2.5 sm:py-3 whitespace-nowrap">
+                        <td className="px-2 sm:px-2.5 py-2 whitespace-nowrap">
                           {getStatusBadge(item.status)}
                         </td>
 
                         {/* Actions Menu */}
-                        <td className="px-2 xl:px-3 py-2.5 sm:py-3 text-right whitespace-nowrap">
+                        <td className="px-2 sm:px-2.5 py-2 text-right whitespace-nowrap">
                           <ActionMenu
                             align="right"
                             openUpward={index >= filteredClients.length - 2 && filteredClients.length > 2}
