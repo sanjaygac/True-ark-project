@@ -127,7 +127,9 @@ export default function ValuationFormPartAPage() {
 
   // Property Master integration state
   const [availableProperties, setAvailableProperties] = useState(() => getStoredProperties());
-  const [selectedPropertyId, setSelectedPropertyId] = useState('');
+  const [selectedPropertyId, setSelectedPropertyId] = useState(
+    () => searchParams.get('propertyId') || localStorage.getItem('trueark_active_valuation_property_id') || ''
+  );
   const [propertyNotice, setPropertyNotice] = useState('');
   const [isGeoResolving, setIsGeoResolving] = useState(false);
 
@@ -233,6 +235,14 @@ export default function ValuationFormPartAPage() {
     setPropertyNotice(`Selected ${prop.code} (${prop.property}) — Location details auto-filled from GPS coordinates.`);
     setTimeout(() => setPropertyNotice(''), 5500);
   };
+
+  // Initialize from existing active property on mount if present
+  useEffect(() => {
+    const activePropId = searchParams.get('propertyId') || localStorage.getItem('trueark_active_valuation_property_id');
+    if (activePropId) {
+      handleSelectPropertyFromMaster(activePropId);
+    }
+  }, []);
 
   // Reverse geocode from current or entered Lat & Lon in Part A
   const handleReverseGeocodePartA = async (latInput, lonInput) => {

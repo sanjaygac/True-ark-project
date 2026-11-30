@@ -46,51 +46,24 @@ export default function ValuationFormPartBPage() {
 
   // Load registered properties from Property Master store
   const [availableProperties] = useState(() => getStoredProperties());
-  const [selectedPropertyId, setSelectedPropertyId] = useState(
-    () => propertyIdParam || localStorage.getItem('trueark_active_valuation_property_id') || 'PR-2026-089'
-  );
-  const [propertyNotice, setPropertyNotice] = useState('');
+  const selectedPropertyId = propertyIdParam || localStorage.getItem('trueark_active_valuation_property_id') || '';
 
   // Card 1: Dimensions & Plot Extent State
   const [plotExtent, setPlotExtent] = useState(4800);
   const [plotUnit, setPlotUnit] = useState('Sq.ft');
   const [dimensions, setDimensions] = useState(initialDimensions);
 
-  // Auto-fetch dimensions and extent from Property Master
-  const handleSelectPropertyFromMaster = (propId) => {
-    setSelectedPropertyId(propId);
-    if (!propId) return;
-
-    localStorage.setItem('trueark_active_valuation_property_id', propId);
-    const prop = availableProperties.find((p) => p.id === propId || p.code === propId);
-    if (!prop) return;
-
-    // 1. Fetch Plot Extent & Unit
-    if (prop.extentRaw !== undefined && prop.extentRaw !== null && prop.extentRaw !== '') {
-      setPlotExtent(prop.extentRaw);
-    }
-    if (prop.unit) {
-      setPlotUnit(prop.unit);
-    }
-
-    // 2. Fetch Site Dimensions Comparison Table
-    if (prop.dimensions && Array.isArray(prop.dimensions) && prop.dimensions.length === 4) {
-      setDimensions(JSON.parse(JSON.stringify(prop.dimensions)));
-    }
-
-    setPropertyNotice(`Auto-fetched site dimensions & plot extent from Property Master (${prop.code} • ${prop.property})`);
-    setTimeout(() => setPropertyNotice(''), 5500);
-  };
-
   useEffect(() => {
-    // If arriving with a propertyId or existing active property, initialize its dimensions and extent
-    const initialPropId = propertyIdParam || localStorage.getItem('trueark_active_valuation_property_id');
-    if (initialPropId) {
-      const prop = availableProperties.find((p) => p.id === initialPropId || p.code === initialPropId);
+    // Automatically auto-fill dimensions & extent from the property selected in Part A
+    const activePropId = propertyIdParam || localStorage.getItem('trueark_active_valuation_property_id');
+    if (activePropId) {
+      const prop = availableProperties.find((p) => p.id === activePropId || p.code === activePropId);
       if (prop) {
-        setSelectedPropertyId(prop.id);
         if (prop.extentRaw !== undefined && prop.extentRaw !== null && prop.extentRaw !== '') {
           setPlotExtent(prop.extentRaw);
+        } else if (prop.extent) {
+          const parsed = parseFloat(prop.extent);
+          if (!isNaN(parsed)) setPlotExtent(parsed);
         }
         if (prop.unit) {
           setPlotUnit(prop.unit);
@@ -367,67 +340,6 @@ export default function ValuationFormPartBPage() {
 
       {/* Main Form Content (same gap size as Company Master & Plan Master) */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-4 flex flex-col gap-3">
-        {/* Property Master Sync Bar */}
-        <div className="bg-surface-container-low border border-primary/25 rounded-md p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
-          <div className="flex items-center gap-3">
-            <span className="w-8 h-8 rounded bg-primary text-white flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[19px]">home_work</span>
-            </span>
-            <div>
-              <div className="flex items-center gap-2">
-                <label htmlFor="b-property-master-select" className="font-headline text-[13.5px] font-semibold text-primary cursor-pointer">
-                  Select Property from Property Master
-                </label>
-                <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10.5px] font-medium bg-secondary-container text-on-secondary-container">
-                  Dimensions Auto-Fetch
-                </span>
-              </div>
-              <p className="text-[12px] text-on-surface-variant">
-                Select a registered property to automatically fetch its site dimensions, deed measurements, and plot extent
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 w-full sm:w-auto">
-            <div className="relative flex-1 sm:w-80">
-              <select
-                id="b-property-master-select"
-                value={selectedPropertyId}
-                onChange={(e) => handleSelectPropertyFromMaster(e.target.value)}
-                className="w-full appearance-none rounded border border-outline-variant bg-surface-container-lowest pl-3 pr-9 py-1.5 text-[12.5px] font-medium text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer"
-              >
-                <option value="">-- Choose Property from Master --</option>
-                {availableProperties.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.code} — {p.property} ({p.owner})
-                  </option>
-                ))}
-              </select>
-              <span className="material-symbols-outlined text-[18px] text-on-surface-variant absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none select-none">
-                expand_more
-              </span>
-            </div>
-            {selectedPropertyId && (
-              <button
-                type="button"
-                onClick={() => handleSelectPropertyFromMaster(selectedPropertyId)}
-                title="Refetch dimensions from Property Master"
-                className="px-2.5 py-1.5 rounded border border-outline-variant bg-surface hover:bg-surface-container-low text-primary text-[12px] font-medium flex items-center gap-1 transition-colors cursor-pointer shrink-0"
-              >
-                <span className="material-symbols-outlined text-[15px]">sync</span>
-                <span className="hidden sm:inline">Refetch</span>
-              </button>
-            )}
-          </div>
-        </div>
-
-        {propertyNotice && (
-          <div className="bg-secondary-container/30 border border-secondary/40 text-on-secondary-container px-3.5 py-2 rounded flex items-center gap-2 text-[12.5px] font-medium animate-in fade-in">
-            <span className="material-symbols-outlined text-[18px] text-secondary">check_circle</span>
-            <span>{propertyNotice}</span>
-          </div>
-        )}
-
         {/* Card 1: Site Dimensions Comparison Table */}
         <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-4 sm:p-5 shadow-sm flex flex-col gap-3.5">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-2.5">
