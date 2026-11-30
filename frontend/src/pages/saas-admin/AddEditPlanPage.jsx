@@ -174,9 +174,6 @@ export default function AddEditPlanPage() {
                 {code ? 'Edit Subscription Plan' : 'Add Subscription Plan'}
               </h1>
             </div>
-            <p className="font-body text-body-sm text-on-surface-variant pl-10 lg:pl-0">
-              Configure pricing, usage limits, and included plan features
-            </p>
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-end">

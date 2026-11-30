@@ -121,9 +121,6 @@ export default function AddNewUserPage() {
                 Add New User
               </h1>
             </div>
-            <p className="font-body text-body-sm text-on-surface-variant pl-10 lg:pl-0">
-              Create a platform user account, assign organization role, and configure portal access
-            </p>
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-end shrink-0">

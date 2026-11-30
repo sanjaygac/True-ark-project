@@ -108,9 +108,6 @@ export default function AddNewCompanyPage() {
                 Add New Company
               </h1>
             </div>
-            <p className="font-body text-body-sm text-on-surface-variant pl-10 lg:pl-0">
-              Register a valuation firm, bank, or NBFC tenant and configure subscription limits
-            </p>
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-end">

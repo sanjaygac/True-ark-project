@@ -319,19 +319,14 @@ export default function CompanyPermissionMatrixPage() {
               <span className="material-symbols-outlined text-[20px]">menu</span>
             </button>
             <span
-              className="material-symbols-outlined text-primary text-[19px] sm:text-[21px] mt-0.5 shrink-0"
+              className="material-symbols-outlined text-primary text-[19px] sm:text-[21px] shrink-0"
               aria-hidden="true"
             >
               verified_user
             </span>
-            <div className="min-w-0">
-              <h1 className="font-headline text-[15px] sm:text-[16px] lg:text-[17px] font-semibold text-primary">
-                Permission Matrix &amp; Operational Controls
-              </h1>
-              <p className="font-body text-body-sm text-on-surface-variant">
-                Granular action-level access control across platform foundation and valuation modules
-              </p>
-            </div>
+            <h1 className="font-headline text-[15px] sm:text-[16px] lg:text-[17px] font-semibold text-primary truncate">
+              Permission Matrix &amp; Operational Controls
+            </h1>
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
