@@ -183,28 +183,29 @@ export default function ValuationFormPartFPage() {
               </div>
             </div>
 
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <button
               id="save-draft-btn"
               type="button"
               onClick={handleSaveDraft}
-              className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded bg-surface-container-lowest border border-outline-variant text-primary font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change whitespace-nowrap cursor-pointer"
+              className={`inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change cursor-pointer shrink-0 ${draftSaved ? 'text-secondary border-secondary' : 'text-primary'}`}
+              title={draftSaved ? 'Draft Saved' : 'Save Draft'}
+              aria-label={draftSaved ? 'Draft Saved' : 'Save Draft'}
             >
-              <span className="material-symbols-outlined text-[18px]">
+              <span className="material-symbols-outlined text-[19px]">
                 {draftSaved ? 'check_circle' : 'save'}
               </span>
-              <span>{draftSaved ? 'Draft Saved' : 'Save Draft'}</span>
             </button>
 
             <button
               id="preview-doc-btn"
               type="button"
               onClick={() => setShowWordPreview(true)}
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded bg-primary text-white font-label text-label-md hover:bg-primary/90 transition-colors duration-state-change whitespace-nowrap cursor-pointer shadow-xs font-semibold"
-              title="Preview document in legal format before downloading as Word or PDF"
+              className="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-white hover:bg-primary/90 transition-colors duration-state-change cursor-pointer shadow-xs shrink-0"
+              title="Preview Document"
+              aria-label="Preview Document"
             >
-              <span className="material-symbols-outlined text-[18px]">visibility</span>
-              <span>Preview Document</span>
+              <span className="material-symbols-outlined text-[19px]">visibility</span>
             </button>
 
             <button
