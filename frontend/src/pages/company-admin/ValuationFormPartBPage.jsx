@@ -738,25 +738,25 @@ export default function ValuationFormPartBPage() {
                 </div>
 
                 <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-md text-primary font-medium">
+                  <span className="font-label text-label-sm text-primary font-medium">
                     Guideline Rate (₹ per Sq.ft)
                   </span>
                   <div className="relative flex items-center">
-                    <span className="absolute left-3.5 font-label text-label-md text-primary font-semibold">₹</span>
+                    <span className="absolute left-3 font-mono text-[13px] text-primary font-medium">₹</span>
                     <input
                       id="glr-rate-input"
                       type="number"
                       min="0"
                       value={glrRate}
                       onChange={(e) => setGlrRate(e.target.value)}
-                      className="w-full rounded border border-outline-variant bg-surface-container-lowest pl-8 pr-3.5 py-2 font-mono text-[14px] text-primary tabular-nums font-semibold focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                      className="w-full rounded border border-outline-variant bg-surface-container-lowest pl-7 pr-3 py-1.5 font-mono text-[13px] text-primary tabular-nums font-medium focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                     />
                   </div>
                 </label>
 
                 <div className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-md text-primary font-medium">SRO Evidence Upload</span>
-                  <label className="flex items-center justify-between gap-3 rounded border border-dashed border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 cursor-pointer hover:bg-surface-container-low transition-colors duration-state-change">
+                  <span className="font-label text-label-sm text-primary font-medium">SRO Evidence Upload</span>
+                  <label className="flex items-center justify-between gap-3 rounded border border-dashed border-outline-variant bg-surface-container-lowest px-3.5 py-2 cursor-pointer hover:bg-surface-container-low transition-colors duration-state-change">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <span className="material-symbols-outlined text-primary text-[20px] shrink-0">upload_file</span>
                       <div className="min-w-0">
@@ -783,14 +783,14 @@ export default function ValuationFormPartBPage() {
                 </div>
               </div>
 
-              <div className="pt-3.5 border-t border-outline-variant flex items-center justify-between gap-4">
+              <div className="pt-3 border-t border-outline-variant flex items-center justify-between gap-4">
                 <div>
-                  <p className="font-label text-label-sm text-primary font-medium">Auto-Calculated GLR Land Value</p>
-                  <p id="glr-formula" className="font-body text-body-sm text-on-surface-variant tabular-nums">
+                  <p className="font-label text-label-xs text-primary font-medium">Auto-Calculated GLR Land Value</p>
+                  <p id="glr-formula" className="font-body text-[11.5px] text-on-surface-variant tabular-nums">
                     {glrFormula}
                   </p>
                 </div>
-                <p id="glr-total-value" className="font-headline text-[18px] sm:text-[20px] font-bold text-primary tabular-nums">
+                <p id="glr-total-value" className="font-headline text-[15px] sm:text-[16px] font-bold text-primary tabular-nums">
                   {formatINR(calculatedGlrTotal)}
                 </p>
               </div>
@@ -809,24 +809,24 @@ export default function ValuationFormPartBPage() {
                 </div>
 
                 <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-md text-primary font-medium">
+                  <span className="font-label text-label-sm text-primary font-medium">
                     Adopted Market Rate (₹ per Sq.ft)
                   </span>
                   <div className="relative flex items-center">
-                    <span className="absolute left-3.5 font-label text-label-md text-primary font-semibold">₹</span>
+                    <span className="absolute left-3 font-mono text-[13px] text-primary font-medium">₹</span>
                     <input
                       id="pmr-rate-input"
                       type="number"
                       min="0"
                       value={pmrRate}
                       onChange={(e) => setPmrRate(e.target.value)}
-                      className="w-full rounded border border-outline-variant bg-surface-container-lowest pl-8 pr-3.5 py-2 font-mono text-[14px] text-primary tabular-nums font-semibold focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none"
+                      className="w-full rounded border border-outline-variant bg-surface-container-lowest pl-7 pr-3 py-1.5 font-mono text-[13px] text-primary tabular-nums font-medium focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none"
                     />
                   </div>
                 </label>
 
                 <div className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-md text-primary font-medium">Adjacent Property Transactions</span>
+                  <span className="font-label text-label-sm text-primary font-medium">Adjacent Property Transactions</span>
                   <div className="rounded border border-outline-variant bg-surface-container-lowest overflow-hidden">
                     <table className="w-full text-left border-collapse">
                       <thead className="bg-surface-container-low border-b border-outline-variant">
@@ -846,10 +846,10 @@ export default function ValuationFormPartBPage() {
                         {initialAdjacentTransactions.map((tx, i) => (
                           <tr key={i} className="hover:bg-surface-container-low/50 transition-colors">
                             <td className="px-3 py-1.5 font-mono text-[12px] text-primary">{tx.deed}</td>
-                            <td className="px-3 py-1.5 font-body text-body-sm text-on-surface-variant tabular-nums">
+                            <td className="px-3 py-1.5 font-body text-[12px] text-on-surface-variant tabular-nums">
                               {tx.date}
                             </td>
-                            <td className="px-3 py-1.5 font-label text-label-sm text-on-secondary-container text-right tabular-nums font-semibold">
+                            <td className="px-3 py-1.5 font-label text-[12px] text-on-secondary-container text-right tabular-nums font-semibold">
                               {tx.rate}
                             </td>
                           </tr>
@@ -860,14 +860,14 @@ export default function ValuationFormPartBPage() {
                 </div>
               </div>
 
-              <div className="pt-3.5 border-t border-outline-variant flex items-center justify-between gap-4">
+              <div className="pt-3 border-t border-outline-variant flex items-center justify-between gap-4">
                 <div>
-                  <p className="font-label text-label-sm text-primary font-medium">Adopted PMR Land Value</p>
-                  <p id="pmr-formula" className="font-body text-body-sm text-on-surface-variant tabular-nums">
+                  <p className="font-label text-label-xs text-primary font-medium">Adopted PMR Land Value</p>
+                  <p id="pmr-formula" className="font-body text-[11.5px] text-on-surface-variant tabular-nums">
                     {pmrFormula}
                   </p>
                 </div>
-                <p id="pmr-total-value" className="font-headline text-[18px] sm:text-[20px] font-bold text-on-secondary-container tabular-nums">
+                <p id="pmr-total-value" className="font-headline text-[15px] sm:text-[16px] font-bold text-on-secondary-container tabular-nums">
                   {formatINR(calculatedPmrTotal)}
                 </p>
               </div>
