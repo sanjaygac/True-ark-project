@@ -506,13 +506,6 @@ export default function CompanyClientMasterPage() {
             </div>
 
             <form onSubmit={handleSaveNewClient} className="p-5 flex flex-col gap-4">
-              <div className="bg-primary/5 border border-primary/20 rounded-md p-3 flex items-start gap-2.5">
-                <span className="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">verified_user</span>
-                <p className="font-body text-body-xs text-on-surface-variant leading-relaxed">
-                  Enter valid phone, PAN and Aadhaar records. These details will be linked with borrower and title holder data for certified valuation reports.
-                </p>
-              </div>
-
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="sm:col-span-2">
                   <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
