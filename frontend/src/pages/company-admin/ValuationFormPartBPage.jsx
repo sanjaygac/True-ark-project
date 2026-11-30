@@ -338,17 +338,22 @@ export default function ValuationFormPartBPage() {
                 onChange={(e) => setPlotExtent(e.target.value)}
                 className="w-24 rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-mono text-[13px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
               />
-              <select
-                id="plot-unit-select"
-                aria-label="Plot Extent Unit"
-                value={plotUnit}
-                onChange={(e) => setPlotUnit(e.target.value)}
-                className="rounded border border-outline-variant bg-surface-container-lowest px-2 py-1 font-label text-label-sm text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none cursor-pointer"
-              >
-                <option value="Sq.ft">Sq.ft</option>
-                <option value="Cent">Cent</option>
-                <option value="Acre">Acre</option>
-              </select>
+              <div className="relative shrink-0">
+                <select
+                  id="plot-unit-select"
+                  aria-label="Plot Extent Unit"
+                  value={plotUnit}
+                  onChange={(e) => setPlotUnit(e.target.value)}
+                  className="w-28 appearance-none rounded border border-outline-variant bg-surface-container-lowest pl-3 pr-8 py-1 font-label text-label-sm text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none cursor-pointer"
+                >
+                  <option value="Sq.ft">Sq.ft</option>
+                  <option value="Cent">Cent</option>
+                  <option value="Acre">Acre</option>
+                </select>
+                <span className="material-symbols-outlined text-[18px] text-primary absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none select-none">
+                  expand_more
+                </span>
+              </div>
             </div>
           </div>
 

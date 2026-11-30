@@ -663,17 +663,22 @@ export default function CompanyPropertyMasterPage() {
                   <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
                     Property Type
                   </label>
-                  <select
-                    value={formData.propertyType}
-                    onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer"
-                  >
-                    <option value="Residential Plot">Residential Plot</option>
-                    <option value="Residential Building">Residential Building</option>
-                    <option value="Commercial">Commercial</option>
-                    <option value="Industrial">Industrial</option>
-                    <option value="Agricultural">Agricultural</option>
-                  </select>
+                  <div className="relative">
+                    <select
+                      value={formData.propertyType}
+                      onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
+                      className="w-full appearance-none rounded border border-outline-variant bg-surface pl-3 pr-9 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer"
+                    >
+                      <option value="Residential Plot">Residential Plot</option>
+                      <option value="Residential Building">Residential Building</option>
+                      <option value="Commercial">Commercial</option>
+                      <option value="Industrial">Industrial</option>
+                      <option value="Agricultural">Agricultural</option>
+                    </select>
+                    <span className="material-symbols-outlined text-[20px] text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none select-none">
+                      expand_more
+                    </span>
+                  </div>
                 </div>
 
                 {/* Postal Address of Property (Auto-filled by Lat/Long) */}
@@ -760,16 +765,21 @@ export default function CompanyPropertyMasterPage() {
                       onChange={(e) => setFormData({ ...formData, extentRaw: e.target.value })}
                       className="flex-1 rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
                     />
-                    <select
-                      value={formData.unit}
-                      onChange={(e) => setFormData({ ...formData, unit: e.target.value })}
-                      className="w-24 rounded border border-outline-variant bg-surface px-2 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer"
-                    >
-                      <option value="Sq.ft">Sq.ft</option>
-                      <option value="Acres">Acres</option>
-                      <option value="Cent">Cent</option>
-                      <option value="Sq.yd">Sq.yd</option>
-                    </select>
+                    <div className="relative shrink-0">
+                      <select
+                        value={formData.unit}
+                        onChange={(e) => setFormData({ ...formData, unit: e.target.value })}
+                        className="w-28 appearance-none rounded border border-outline-variant bg-surface pl-3 pr-8 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer"
+                      >
+                        <option value="Sq.ft">Sq.ft</option>
+                        <option value="Acres">Acres</option>
+                        <option value="Cent">Cent</option>
+                        <option value="Sq.yd">Sq.yd</option>
+                      </select>
+                      <span className="material-symbols-outlined text-[18px] text-on-surface-variant absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none select-none">
+                        expand_more
+                      </span>
+                    </div>
                   </div>
                 </div>
 
@@ -792,15 +802,20 @@ export default function CompanyPropertyMasterPage() {
                   <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
                     Verification Status
                   </label>
-                  <select
-                    value={formData.status}
-                    onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer"
-                  >
-                    <option value="Verified">Verified</option>
-                    <option value="In Review">In Review</option>
-                    <option value="Draft">Draft</option>
-                  </select>
+                  <div className="relative">
+                    <select
+                      value={formData.status}
+                      onChange={(e) => setFormData({ ...formData, status: e.target.value })}
+                      className="w-full appearance-none rounded border border-outline-variant bg-surface pl-3 pr-9 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer"
+                    >
+                      <option value="Verified">Verified</option>
+                      <option value="In Review">In Review</option>
+                      <option value="Draft">Draft</option>
+                    </select>
+                    <span className="material-symbols-outlined text-[20px] text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none select-none">
+                      expand_more
+                    </span>
+                  </div>
                 </div>
 
                 {/* Landmark */}
@@ -954,17 +969,22 @@ export default function CompanyPropertyMasterPage() {
                   <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
                     Property Type
                   </label>
-                  <select
-                    value={formData.propertyType}
-                    onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer"
-                  >
-                    <option value="Residential Plot">Residential Plot</option>
-                    <option value="Residential Building">Residential Building</option>
-                    <option value="Commercial">Commercial</option>
-                    <option value="Industrial">Industrial</option>
-                    <option value="Agricultural">Agricultural</option>
-                  </select>
+                  <div className="relative">
+                    <select
+                      value={formData.propertyType}
+                      onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
+                      className="w-full appearance-none rounded border border-outline-variant bg-surface pl-3 pr-9 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer"
+                    >
+                      <option value="Residential Plot">Residential Plot</option>
+                      <option value="Residential Building">Residential Building</option>
+                      <option value="Commercial">Commercial</option>
+                      <option value="Industrial">Industrial</option>
+                      <option value="Agricultural">Agricultural</option>
+                    </select>
+                    <span className="material-symbols-outlined text-[20px] text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none select-none">
+                      expand_more
+                    </span>
+                  </div>
                 </div>
 
                 <div className="sm:col-span-2">
@@ -1039,16 +1059,21 @@ export default function CompanyPropertyMasterPage() {
                       onChange={(e) => setFormData({ ...formData, extentRaw: e.target.value })}
                       className="flex-1 rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
                     />
-                    <select
-                      value={formData.unit}
-                      onChange={(e) => setFormData({ ...formData, unit: e.target.value })}
-                      className="w-24 rounded border border-outline-variant bg-surface px-2 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer"
-                    >
-                      <option value="Sq.ft">Sq.ft</option>
-                      <option value="Acres">Acres</option>
-                      <option value="Cent">Cent</option>
-                      <option value="Sq.yd">Sq.yd</option>
-                    </select>
+                    <div className="relative shrink-0">
+                      <select
+                        value={formData.unit}
+                        onChange={(e) => setFormData({ ...formData, unit: e.target.value })}
+                        className="w-28 appearance-none rounded border border-outline-variant bg-surface pl-3 pr-8 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer"
+                      >
+                        <option value="Sq.ft">Sq.ft</option>
+                        <option value="Acres">Acres</option>
+                        <option value="Cent">Cent</option>
+                        <option value="Sq.yd">Sq.yd</option>
+                      </select>
+                      <span className="material-symbols-outlined text-[18px] text-on-surface-variant absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none select-none">
+                        expand_more
+                      </span>
+                    </div>
                   </div>
                 </div>
 
@@ -1068,15 +1093,20 @@ export default function CompanyPropertyMasterPage() {
                   <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
                     Verification Status
                   </label>
-                  <select
-                    value={formData.status}
-                    onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer"
-                  >
-                    <option value="Verified">Verified</option>
-                    <option value="In Review">In Review</option>
-                    <option value="Draft">Draft</option>
-                  </select>
+                  <div className="relative">
+                    <select
+                      value={formData.status}
+                      onChange={(e) => setFormData({ ...formData, status: e.target.value })}
+                      className="w-full appearance-none rounded border border-outline-variant bg-surface pl-3 pr-9 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer"
+                    >
+                      <option value="Verified">Verified</option>
+                      <option value="In Review">In Review</option>
+                      <option value="Draft">Draft</option>
+                    </select>
+                    <span className="material-symbols-outlined text-[20px] text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none select-none">
+                      expand_more
+                    </span>
+                  </div>
                 </div>
 
                 <div className="sm:col-span-2">

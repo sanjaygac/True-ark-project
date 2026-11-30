@@ -26,3 +26,8 @@
   background-color: rgba(0, 103, 84, 0.08) !important;
   box-shadow: 0 0 10px rgba(0, 103, 84, 0.35) !important;
 }
+
+/* Ensure select elements always preserve clear space for dropdown arrow so text never overlaps */
+select:not([multiple]):not([size]) {
+  padding-right: 2.25rem !important;
+}
