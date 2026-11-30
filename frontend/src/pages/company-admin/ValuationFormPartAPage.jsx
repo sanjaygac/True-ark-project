@@ -878,10 +878,7 @@ export default function ValuationFormPartAPage() {
 
             {/* Row 3 of Image: Latitude, Longitude, Local Body Jurisdiction */}
             <label className="flex flex-col gap-1.5">
-              <div className="flex items-center justify-between">
-                <span className="font-label text-label-md text-on-surface">Latitude</span>
-                <span className="text-[11px] font-mono text-gray-400">e.g. 12.7894° N</span>
-              </div>
+              <span className="font-label text-label-md text-on-surface">Latitude</span>
               <input
                 type="text"
                 value={latitude}
@@ -891,16 +888,13 @@ export default function ValuationFormPartAPage() {
                     handleReverseGeocodePartA();
                   }
                 }}
-                placeholder="12.7894° N"
+                placeholder="e.g. 12.7894° N"
                 className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
               />
             </label>
 
             <label className="flex flex-col gap-1.5">
-              <div className="flex items-center justify-between">
-                <span className="font-label text-label-md text-on-surface">Longitude</span>
-                <span className="text-[11px] font-mono text-gray-400">e.g. 80.2215° E</span>
-              </div>
+              <span className="font-label text-label-md text-on-surface">Longitude</span>
               <input
                 type="text"
                 value={longitude}
@@ -910,27 +904,13 @@ export default function ValuationFormPartAPage() {
                     handleReverseGeocodePartA();
                   }
                 }}
-                placeholder="80.2215° E"
+                placeholder="e.g. 80.2215° E"
                 className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
               />
             </label>
 
             <label className="flex flex-col gap-1.5">
-              <div className="flex items-center justify-between">
-                <span className="font-label text-label-md text-on-surface">Local Body Jurisdiction</span>
-                <button
-                  type="button"
-                  onClick={() => handleReverseGeocodePartA()}
-                  disabled={isGeoResolving}
-                  className="inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:underline cursor-pointer disabled:opacity-50"
-                  title="Auto-fill location details from coordinates"
-                >
-                  <span className={`material-symbols-outlined text-[13px] ${isGeoResolving ? 'animate-spin' : ''}`}>
-                    {isGeoResolving ? 'sync' : 'auto_fix_high'}
-                  </span>
-                  <span>{isGeoResolving ? 'Resolving...' : 'Auto-fill'}</span>
-                </button>
-              </div>
+              <span className="font-label text-label-md text-on-surface">Local Body Jurisdiction</span>
               <input
                 type="text"
                 value={localBody}
