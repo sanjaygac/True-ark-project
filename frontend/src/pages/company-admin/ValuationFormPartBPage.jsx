@@ -80,6 +80,8 @@ export default function ValuationFormPartBPage() {
   const [classification, setClassification] = useState('High'); // High | Middle | Poor
   const [flooding, setFlooding] = useState('No Risk'); // No Risk | Prone
   const [civicAmenities, setCivicAmenities] = useState('All Available Within 1 km');
+  const [civicAmenitiesSelect, setCivicAmenitiesSelect] = useState('All Available Within 1 km');
+  const [customCivicAmenities, setCustomCivicAmenities] = useState('');
   const [topography, setTopography] = useState('Level & Above Road Grade');
   const [landShape, setLandShape] = useState('Regular Rectangular');
   const [tpApproved, setTpApproved] = useState('Yes (DTCP / CMDA)'); // Yes (DTCP / CMDA) | Unapproved
@@ -533,19 +535,55 @@ export default function ValuationFormPartBPage() {
             </div>
 
             {/* 4. Civic Amenities */}
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Civic Amenities</span>
-              <select
-                value={civicAmenities}
-                onChange={(e) => setCivicAmenities(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              >
-                <option>All Available Within 1 km</option>
-                <option>Available Within 2–3 km</option>
-                <option>Basic Amenities Only</option>
-                <option>Limited / Distant</option>
-              </select>
-            </label>
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="civic-amenities-select" className="font-label text-label-md text-on-surface">
+                Civic Amenities
+              </label>
+              <div className="relative">
+                <select
+                  id="civic-amenities-select"
+                  value={civicAmenitiesSelect}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setCivicAmenitiesSelect(val);
+                    if (val !== 'Others') {
+                      setCivicAmenities(val);
+                    } else {
+                      setCivicAmenities(customCivicAmenities || '');
+                    }
+                  }}
+                  className="w-full appearance-none rounded border border-outline-variant bg-surface-container-lowest pl-3 pr-9 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none cursor-pointer"
+                >
+                  <option value="All Available Within 1 km">All Available Within 1 km</option>
+                  <option value="Available Within 2–3 km">Available Within 2–3 km</option>
+                  <option value="Basic Amenities Only">Basic Amenities Only</option>
+                  <option value="Limited / Distant">Limited / Distant</option>
+                  <option value="Others">Others</option>
+                </select>
+                <span className="material-symbols-outlined text-[20px] text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none select-none">
+                  expand_more
+                </span>
+              </div>
+
+              {civicAmenitiesSelect === 'Others' && (
+                <div className="relative mt-1 animate-in fade-in duration-150">
+                  <input
+                    type="text"
+                    placeholder="Type custom civic amenities..."
+                    value={customCivicAmenities}
+                    onChange={(e) => {
+                      setCustomCivicAmenities(e.target.value);
+                      setCivicAmenities(e.target.value);
+                    }}
+                    className="w-full rounded border border-primary/50 bg-surface-container-lowest pl-3 pr-8 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                    autoFocus
+                  />
+                  <span className="material-symbols-outlined text-[18px] text-primary absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none select-none">
+                    edit
+                  </span>
+                </div>
+              )}
+            </div>
 
             {/* 5. Topography */}
             <label className="flex flex-col gap-1.5">
