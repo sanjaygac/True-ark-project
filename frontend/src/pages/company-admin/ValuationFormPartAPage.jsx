@@ -601,32 +601,6 @@ export default function ValuationFormPartAPage() {
 
         {/* Card 2: Property Identification & Location */}
         <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-4 sm:p-5 shadow-sm flex flex-col gap-3.5">
-          <div className="flex items-center justify-between border-b border-outline-variant pb-2.5 flex-wrap gap-2">
-            <div className="flex items-center gap-3">
-              <span className="w-8 h-8 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-title-md">pin_drop</span>
-              </span>
-              <div>
-                <h2 className="font-headline text-headline-sm text-primary">Property Identification &amp; Location</h2>
-                <p className="font-body text-body-sm text-on-surface-variant">
-                  Revenue survey references, municipal address, SRO jurisdiction, and GIS coordinates.
-                </p>
-              </div>
-            </div>
-
-            <Link
-              to="/company-admin/masters/property"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline px-2.5 py-1 rounded bg-primary/5 border border-primary/20 hover:bg-primary/10 transition-colors"
-              title="Open Property Master in a new tab"
-            >
-              <span className="material-symbols-outlined text-[15px]">real_estate_agent</span>
-              <span>Open Property Master</span>
-              <span className="material-symbols-outlined text-[13px]">open_in_new</span>
-            </Link>
-          </div>
-
           {/* Select Property from Property Master Banner */}
           <div className="bg-surface-container-low/70 border border-primary/25 rounded-lg p-3 sm:p-3.5 flex flex-col gap-2.5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
