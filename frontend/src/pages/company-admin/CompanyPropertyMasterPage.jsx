@@ -562,22 +562,9 @@ export default function CompanyPropertyMasterPage() {
             <form onSubmit={handleSaveNewProperty} className="flex-1 overflow-y-auto p-5 space-y-4 text-[13px]">
               {/* GPS Coordinates Header Card (Mandatory Lat & Long with Autofill) */}
               <div className="p-3.5 rounded-lg border border-primary/30 bg-primary-container/15 flex flex-col gap-2.5">
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <div className="flex items-center gap-2 text-primary font-semibold text-[13px]">
-                    <span className="material-symbols-outlined text-[19px]">explore</span>
-                    <span>GPS Coordinates (Mandatory) &amp; Auto-Fill</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => handleAutoFillFromCoordinates()}
-                    disabled={isGeoLoading}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-primary text-white text-[12px] font-semibold hover:bg-primary/90 transition-colors shadow-xs cursor-pointer disabled:opacity-50"
-                  >
-                    <span className={`material-symbols-outlined text-[16px] ${isGeoLoading ? 'animate-spin' : ''}`}>
-                      {isGeoLoading ? 'sync' : 'auto_fix_high'}
-                    </span>
-                    <span>{isGeoLoading ? 'Resolving...' : 'Auto-fill Location from Lat/Long'}</span>
-                  </button>
+                <div className="flex items-center gap-2 text-primary font-semibold text-[13px]">
+                  <span className="material-symbols-outlined text-[19px]">explore</span>
+                  <span>GPS Coordinates (Mandatory)</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -893,22 +880,9 @@ export default function CompanyPropertyMasterPage() {
             <form onSubmit={handleUpdateProperty} className="flex-1 overflow-y-auto p-5 space-y-4 text-[13px]">
               {/* GPS Coordinates Header Card */}
               <div className="p-3.5 rounded-lg border border-primary/30 bg-primary-container/15 flex flex-col gap-2.5">
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <div className="flex items-center gap-2 text-primary font-semibold text-[13px]">
-                    <span className="material-symbols-outlined text-[19px]">explore</span>
-                    <span>GPS Coordinates (Mandatory) &amp; Auto-Fill</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => handleAutoFillFromCoordinates()}
-                    disabled={isGeoLoading}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-primary text-white text-[12px] font-semibold hover:bg-primary/90 transition-colors shadow-xs cursor-pointer disabled:opacity-50"
-                  >
-                    <span className={`material-symbols-outlined text-[16px] ${isGeoLoading ? 'animate-spin' : ''}`}>
-                      {isGeoLoading ? 'sync' : 'auto_fix_high'}
-                    </span>
-                    <span>{isGeoLoading ? 'Resolving...' : 'Auto-fill Location from Lat/Long'}</span>
-                  </button>
+                <div className="flex items-center gap-2 text-primary font-semibold text-[13px]">
+                  <span className="material-symbols-outlined text-[19px]">explore</span>
+                  <span>GPS Coordinates (Mandatory)</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
