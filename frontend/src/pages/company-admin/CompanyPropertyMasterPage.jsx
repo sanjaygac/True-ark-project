@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSidebar';
 import SearchableSelect from '../../components/common/SearchableSelect';
 import ActionMenu from '../../components/common/ActionMenu';
-import { getStoredProperties, saveStoredProperties } from '../../utils/propertyStore';
+import { getStoredProperties, saveStoredProperties, DEFAULT_DIMENSIONS } from '../../utils/propertyStore';
 import { reverseGeocodeLocation, parseCoordinates, formatLat, formatLon } from '../../utils/geoUtils';
 
 const statusFilterOptions = [
@@ -54,6 +54,7 @@ export default function CompanyPropertyMasterPage() {
     postalAddress: '',
     localBody: '',
     landmark: '',
+    dimensions: DEFAULT_DIMENSIONS,
   });
 
   useEffect(() => {
@@ -128,6 +129,7 @@ export default function CompanyPropertyMasterPage() {
       postalAddress: '',
       localBody: '',
       landmark: '',
+      dimensions: JSON.parse(JSON.stringify(DEFAULT_DIMENSIONS)),
     });
     setGeoNotice('');
     setIsAddModalOpen(true);
@@ -151,9 +153,23 @@ export default function CompanyPropertyMasterPage() {
       postalAddress: prop.postalAddress || '',
       localBody: prop.localBody || '',
       landmark: prop.landmark || '',
+      dimensions:
+        prop.dimensions && Array.isArray(prop.dimensions) && prop.dimensions.length === 4
+          ? JSON.parse(JSON.stringify(prop.dimensions))
+          : JSON.parse(JSON.stringify(DEFAULT_DIMENSIONS)),
     });
     setGeoNotice('');
     setIsEditModalOpen(true);
+  };
+
+  const handleDimensionChange = (index, field, value) => {
+    setFormData((prev) => {
+      const nextDims = prev.dimensions
+        ? JSON.parse(JSON.stringify(prev.dimensions))
+        : JSON.parse(JSON.stringify(DEFAULT_DIMENSIONS));
+      nextDims[index] = { ...nextDims[index], [field]: value };
+      return { ...prev, dimensions: nextDims };
+    });
   };
 
   const handleOpenViewModal = (prop) => {
@@ -252,6 +268,7 @@ export default function CompanyPropertyMasterPage() {
       localBody: formData.localBody || `${formData.village || 'Town'} Panchayat`,
       landmark: formData.landmark || 'Main Road Junction',
       createdDate: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+      dimensions: formData.dimensions || JSON.parse(JSON.stringify(DEFAULT_DIMENSIONS)),
     };
 
     const updated = [newProp, ...properties];
@@ -306,6 +323,7 @@ export default function CompanyPropertyMasterPage() {
           postalAddress: formData.postalAddress,
           localBody: formData.localBody,
           landmark: formData.landmark,
+          dimensions: formData.dimensions || p.dimensions || JSON.parse(JSON.stringify(DEFAULT_DIMENSIONS)),
         };
       }
       return p;
@@ -531,7 +549,7 @@ export default function CompanyPropertyMasterPage() {
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-200"
         >
           <div
-            className="w-full max-w-2xl bg-surface-container-lowest border border-outline-variant rounded-lg shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
+            className="w-full max-w-3xl bg-surface-container-lowest border border-outline-variant rounded-lg shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
@@ -831,6 +849,80 @@ export default function CompanyPropertyMasterPage() {
                     className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
                   />
                 </div>
+
+                {/* Site Dimensions Comparison Table */}
+                <div className="sm:col-span-2 rounded-lg border border-outline-variant bg-surface-container-low/40 p-3.5 space-y-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="w-7 h-7 rounded bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                        <span className="material-symbols-outlined text-[17px]">straighten</span>
+                      </span>
+                      <div>
+                        <h4 className="font-headline text-[13.5px] font-semibold text-primary leading-tight">
+                          Site Dimensions Comparison Table
+                        </h4>
+                        <p className="text-[11.5px] text-on-surface-variant">
+                          Compare linear measurements across registered deed, physical site inspection, and revenue TSLR extract.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 self-start sm:self-auto bg-surface px-2.5 py-1 rounded border border-outline-variant text-[12px]">
+                      <span className="text-on-surface-variant font-medium">Total Extent:</span>
+                      <span className="font-bold text-primary tabular-nums">
+                        {formData.extentRaw ? Number(formData.extentRaw).toLocaleString('en-IN') : '0'} {formData.unit}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="overflow-x-auto rounded border border-outline-variant">
+                    <table className="w-full text-left border-collapse text-[12px]">
+                      <thead className="bg-surface-container-low border-b border-outline-variant font-label text-on-surface-variant">
+                        <tr>
+                          <th className="px-3 py-2 w-20">Direction</th>
+                          <th className="px-3 py-2">As per Deed (A)</th>
+                          <th className="px-3 py-2">As per Actual (B)</th>
+                          <th className="px-3 py-2">As per TSLR Extract (C)</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-outline-variant bg-surface">
+                        {formData.dimensions?.map((dim, idx) => (
+                          <tr key={dim.direction} className="hover:bg-surface-container-lowest/70">
+                            <td className="px-3 py-2 font-semibold text-primary whitespace-nowrap">
+                              {dim.direction}
+                            </td>
+                            <td className="px-2 py-1.5">
+                              <input
+                                type="text"
+                                value={dim.deed || ''}
+                                onChange={(e) => handleDimensionChange(idx, 'deed', e.target.value)}
+                                placeholder="e.g. 60.0 ft — 30 ft Main Road"
+                                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 text-[12px] font-body text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                              />
+                            </td>
+                            <td className="px-2 py-1.5">
+                              <input
+                                type="text"
+                                value={dim.actual || ''}
+                                onChange={(e) => handleDimensionChange(idx, 'actual', e.target.value)}
+                                placeholder="e.g. 60.0 ft — Vacant Plot"
+                                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 text-[12px] font-body text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                              />
+                            </td>
+                            <td className="px-2 py-1.5">
+                              <input
+                                type="text"
+                                value={dim.tslr || ''}
+                                onChange={(e) => handleDimensionChange(idx, 'tslr', e.target.value)}
+                                placeholder="e.g. 18.3 m — Municipal Road"
+                                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 text-[12px] font-body text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                              />
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
               </div>
 
               {/* Modal Footer */}
@@ -864,7 +956,7 @@ export default function CompanyPropertyMasterPage() {
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-200"
         >
           <div
-            className="w-full max-w-2xl bg-surface-container-lowest border border-outline-variant rounded-lg shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
+            className="w-full max-w-3xl bg-surface-container-lowest border border-outline-variant rounded-lg shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
@@ -1120,6 +1212,80 @@ export default function CompanyPropertyMasterPage() {
                     className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
                   />
                 </div>
+
+                {/* Site Dimensions Comparison Table */}
+                <div className="sm:col-span-2 rounded-lg border border-outline-variant bg-surface-container-low/40 p-3.5 space-y-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="w-7 h-7 rounded bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                        <span className="material-symbols-outlined text-[17px]">straighten</span>
+                      </span>
+                      <div>
+                        <h4 className="font-headline text-[13.5px] font-semibold text-primary leading-tight">
+                          Site Dimensions Comparison Table
+                        </h4>
+                        <p className="text-[11.5px] text-on-surface-variant">
+                          Compare linear measurements across registered deed, physical site inspection, and revenue TSLR extract.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 self-start sm:self-auto bg-surface px-2.5 py-1 rounded border border-outline-variant text-[12px]">
+                      <span className="text-on-surface-variant font-medium">Total Extent:</span>
+                      <span className="font-bold text-primary tabular-nums">
+                        {formData.extentRaw ? Number(formData.extentRaw).toLocaleString('en-IN') : '0'} {formData.unit}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="overflow-x-auto rounded border border-outline-variant">
+                    <table className="w-full text-left border-collapse text-[12px]">
+                      <thead className="bg-surface-container-low border-b border-outline-variant font-label text-on-surface-variant">
+                        <tr>
+                          <th className="px-3 py-2 w-20">Direction</th>
+                          <th className="px-3 py-2">As per Deed (A)</th>
+                          <th className="px-3 py-2">As per Actual (B)</th>
+                          <th className="px-3 py-2">As per TSLR Extract (C)</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-outline-variant bg-surface">
+                        {formData.dimensions?.map((dim, idx) => (
+                          <tr key={dim.direction} className="hover:bg-surface-container-lowest/70">
+                            <td className="px-3 py-2 font-semibold text-primary whitespace-nowrap">
+                              {dim.direction}
+                            </td>
+                            <td className="px-2 py-1.5">
+                              <input
+                                type="text"
+                                value={dim.deed || ''}
+                                onChange={(e) => handleDimensionChange(idx, 'deed', e.target.value)}
+                                placeholder="e.g. 60.0 ft — 30 ft Main Road"
+                                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 text-[12px] font-body text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                              />
+                            </td>
+                            <td className="px-2 py-1.5">
+                              <input
+                                type="text"
+                                value={dim.actual || ''}
+                                onChange={(e) => handleDimensionChange(idx, 'actual', e.target.value)}
+                                placeholder="e.g. 60.0 ft — Vacant Plot"
+                                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 text-[12px] font-body text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                              />
+                            </td>
+                            <td className="px-2 py-1.5">
+                              <input
+                                type="text"
+                                value={dim.tslr || ''}
+                                onChange={(e) => handleDimensionChange(idx, 'tslr', e.target.value)}
+                                placeholder="e.g. 18.3 m — Municipal Road"
+                                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 text-[12px] font-body text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                              />
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
               </div>
 
               {/* Modal Footer */}
@@ -1153,7 +1319,7 @@ export default function CompanyPropertyMasterPage() {
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-200"
         >
           <div
-            className="w-full max-w-lg bg-surface-container-lowest border border-outline-variant rounded-lg shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-150"
+            className="w-full max-w-2xl bg-surface-container-lowest border border-outline-variant rounded-lg shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-150"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
@@ -1222,6 +1388,43 @@ export default function CompanyPropertyMasterPage() {
                   <span className="font-semibold text-primary">{selectedProperty.district || 'Chengalpattu'}</span>
                 </div>
               </div>
+
+              {/* Site Dimensions Comparison Table (View Mode) */}
+              {selectedProperty.dimensions && selectedProperty.dimensions.length > 0 && (
+                <div className="rounded-lg border border-outline-variant bg-surface-container-low/40 p-3 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-1.5 text-primary font-semibold text-[12px]">
+                      <span className="material-symbols-outlined text-[16px]">straighten</span>
+                      <span>Site Dimensions Comparison Table</span>
+                    </div>
+                    <span className="text-[11px] font-bold text-primary tabular-nums">
+                      Total Extent: {selectedProperty.extent}
+                    </span>
+                  </div>
+                  <div className="overflow-x-auto rounded border border-outline-variant bg-surface">
+                    <table className="w-full text-left border-collapse text-[11.5px]">
+                      <thead className="bg-surface-container-low border-b border-outline-variant text-on-surface-variant">
+                        <tr>
+                          <th className="px-2.5 py-1.5 w-16">Direction</th>
+                          <th className="px-2.5 py-1.5">As per Deed (A)</th>
+                          <th className="px-2.5 py-1.5">As per Actual (B)</th>
+                          <th className="px-2.5 py-1.5">As per TSLR (C)</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-outline-variant/60 font-body">
+                        {selectedProperty.dimensions.map((dim) => (
+                          <tr key={dim.direction} className="hover:bg-surface-container-lowest/70">
+                            <td className="px-2.5 py-1.5 font-semibold text-primary">{dim.direction}</td>
+                            <td className="px-2.5 py-1.5 text-on-surface font-mono">{dim.deed || '—'}</td>
+                            <td className="px-2.5 py-1.5 text-on-surface font-mono">{dim.actual || '—'}</td>
+                            <td className="px-2.5 py-1.5 text-on-surface font-mono">{dim.tslr || '—'}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
 
               <div className="space-y-2 border-t border-outline-variant pt-3 text-[12.5px]">
                 <div className="flex justify-between py-1 border-b border-outline-variant/40">

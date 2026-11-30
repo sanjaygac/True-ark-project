@@ -164,6 +164,9 @@ export default function ValuationFormPartAPage() {
     const prop = availableProperties.find((p) => p.id === propId || p.code === propId);
     if (!prop) return;
 
+    // Persist selected property ID for subsequent valuation steps (Part B, C, etc.)
+    localStorage.setItem('trueark_active_valuation_property_id', prop.id);
+
     // 1. Owner & Applicant particulars
     if (prop.owner) {
       setOwnerName(prop.owner);
@@ -295,7 +298,9 @@ export default function ValuationFormPartAPage() {
   const handleNextPart = () => {
     setShowNextToast(true);
     setTimeout(() => {
-      navigate(`/company-admin/valuation/new/part-b?bank=${encodeURIComponent(bankName)}`);
+      navigate(
+        `/company-admin/valuation/new/part-b?bank=${encodeURIComponent(bankName)}${selectedPropertyId ? `&propertyId=${encodeURIComponent(selectedPropertyId)}` : ''}`
+      );
     }, 400);
   };
 
@@ -415,7 +420,7 @@ export default function ValuationFormPartAPage() {
               {/* Step 2 */}
               <li className="flex items-center gap-2 px-2.5 py-1.5 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary/50 transition-colors">
                 <Link
-                  to={`/company-admin/valuation/new/part-b?bank=${encodeURIComponent(bankName)}`}
+                  to={`/company-admin/valuation/new/part-b?bank=${encodeURIComponent(bankName)}${selectedPropertyId ? `&propertyId=${encodeURIComponent(selectedPropertyId)}` : ''}`}
                   className="flex items-center gap-2 w-full"
                 >
                   <span className="w-5 h-5 rounded-full bg-surface-container-low text-on-surface-variant flex items-center justify-center shrink-0 font-label text-[11px] tabular-nums">
