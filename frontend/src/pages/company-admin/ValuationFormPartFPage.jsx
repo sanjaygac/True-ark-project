@@ -105,8 +105,8 @@ export default function ValuationFormPartFPage() {
   const [showWordPreview, setShowWordPreview] = useState(false);
 
   useEffect(() => {
-    document.title = `Valuation Form — Part F: Abstract & Summary — ${bankName} — TrueArk`;
-  }, [bankName]);
+    document.title = 'Valuation Form — Part F: Abstract & Summary — TrueArk';
+  }, []);
 
   const formatINR = (val) => {
     const num = Math.round(Number(val) || 0);
@@ -177,14 +177,9 @@ export default function ValuationFormPartFPage() {
               </Link>
               <span className="h-5 sm:h-6 w-px bg-outline-variant shrink-0" aria-hidden="true" />
               <div className="min-w-0">
-                <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap">
-                  <h1 className="font-headline text-[15px] sm:text-[16px] lg:text-[17px] font-semibold text-primary truncate">
-                    Bank Valuation Form — {bankName}
-                  </h1>
-                  <span className="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-mono text-[11px] sm:text-[12px] text-on-surface-variant tabular-nums">
-                    #TA-2026-089
-                  </span>
-                </div>
+                <span className="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-mono text-[11px] sm:text-[12px] text-on-surface-variant tabular-nums">
+                  #TA-2026-089
+                </span>
               </div>
             </div>
 
