@@ -435,10 +435,10 @@ export default function ValuationFormPartFPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <label className="flex flex-col gap-1.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+                <label className="flex flex-col justify-between gap-1.5">
                   <span className="font-label text-label-sm text-on-secondary-container font-semibold">
-                    Factors Favouring Additional Value (+ ₹)
+                    Factors Favouring Additional Value <span className="whitespace-nowrap">(+ ₹)</span>
                   </span>
                   <div className="relative flex items-center">
                     <span className="absolute left-3 font-label text-[12px] text-on-secondary-container font-semibold">
@@ -454,9 +454,9 @@ export default function ValuationFormPartFPage() {
                   </div>
                 </label>
 
-                <label className="flex flex-col gap-1.5">
+                <label className="flex flex-col justify-between gap-1.5">
                   <span className="font-label text-label-sm text-on-warning-container font-semibold">
-                    Factors Favouring Less Value (- ₹)
+                    Factors Favouring Less Value <span className="whitespace-nowrap">(- ₹)</span>
                   </span>
                   <div className="relative flex items-center">
                     <span className="absolute left-3 font-label text-[12px] text-on-warning-container font-semibold">
