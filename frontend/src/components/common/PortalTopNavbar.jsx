@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { getStoredClients } from '../../utils/clientStore';
 import { getStoredProperties } from '../../utils/propertyStore';
@@ -94,17 +95,56 @@ export default function PortalTopNavbar({ portal = 'company', onMenuToggle }) {
   const [searchFocused, setSearchFocused] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
-  const [notifications, setNotifications] = useState(() => INITIAL_NOTIFICATIONS[portal] || INITIAL_NOTIFICATIONS.company);
+  const [notifications, setNotifications] = useState(
+    () => INITIAL_NOTIFICATIONS[portal] || INITIAL_NOTIFICATIONS.company
+  );
+
+  const [searchPos, setSearchPos] = useState(null);
+  const [notifPos, setNotifPos] = useState(null);
+  const [userPos, setUserPos] = useState(null);
 
   const searchContainerRef = useRef(null);
   const searchInputRef = useRef(null);
-  const notifRef = useRef(null);
-  const userMenuRef = useRef(null);
+  const searchPortalRef = useRef(null);
+
+  const notifBtnRef = useRef(null);
+  const notifPortalRef = useRef(null);
+
+  const userBtnRef = useRef(null);
+  const userPortalRef = useRef(null);
 
   const userProfile =
     portal === 'saas'
-      ? { name: 'Vikramaditya Rao', role: 'Super Admin', initials: 'VR', email: 'superadmin@trueark.in' }
-      : { name: 'Arjun Mehta', role: 'Lead Certified Valuer', initials: 'AM', email: 'arjun.mehta@trueark.in' };
+      ? { name: 'Vikramaditya Rao', role: 'Super Admin', initials: 'VR' }
+      : { name: 'Arjun Mehta', role: 'Lead Certified Valuer', initials: 'AM' };
+
+  const syncPositions = useCallback(() => {
+    if (typeof window === 'undefined') return;
+    if (searchFocused && searchContainerRef.current) {
+      const r = searchContainerRef.current.getBoundingClientRect();
+      setSearchPos({ top: r.bottom + 6, left: r.left, width: r.width });
+    }
+    if (notifOpen && notifBtnRef.current) {
+      const r = notifBtnRef.current.getBoundingClientRect();
+      setNotifPos({ top: r.bottom + 8, right: Math.max(8, window.innerWidth - r.right) });
+    }
+    if (userMenuOpen && userBtnRef.current) {
+      const r = userBtnRef.current.getBoundingClientRect();
+      setUserPos({ top: r.bottom + 8, right: Math.max(8, window.innerWidth - r.right) });
+    }
+  }, [searchFocused, notifOpen, userMenuOpen]);
+
+  useEffect(() => {
+    syncPositions();
+    if (searchFocused || notifOpen || userMenuOpen) {
+      window.addEventListener('resize', syncPositions);
+      window.addEventListener('scroll', syncPositions, true);
+      return () => {
+        window.removeEventListener('resize', syncPositions);
+        window.removeEventListener('scroll', syncPositions, true);
+      };
+    }
+  }, [searchFocused, notifOpen, userMenuOpen, syncPositions]);
 
   // Keyboard shortcut Ctrl/Cmd + K to focus universal search, Escape to close popovers
   useEffect(() => {
@@ -124,21 +164,26 @@ export default function PortalTopNavbar({ portal = 'company', onMenuToggle }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Close popovers on outside click
+  // Close popovers on outside click (checking both triggers and portaled menus)
   useEffect(() => {
     const handleClickOutside = (e) => {
-      if (searchContainerRef.current && !searchContainerRef.current.contains(e.target)) {
-        setSearchFocused(false);
-      }
-      if (notifRef.current && !notifRef.current.contains(e.target)) {
-        setNotifOpen(false);
-      }
-      if (userMenuRef.current && !userMenuRef.current.contains(e.target)) {
-        setUserMenuOpen(false);
-      }
+      const insideSearch =
+        searchContainerRef.current?.contains(e.target) || searchPortalRef.current?.contains(e.target);
+      const insideNotif =
+        notifBtnRef.current?.contains(e.target) || notifPortalRef.current?.contains(e.target);
+      const insideUser =
+        userBtnRef.current?.contains(e.target) || userPortalRef.current?.contains(e.target);
+
+      if (!insideSearch) setSearchFocused(false);
+      if (!insideNotif) setNotifOpen(false);
+      if (!insideUser) setUserMenuOpen(false);
     };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('touchstart', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('touchstart', handleClickOutside);
+    };
   }, []);
 
   const searchResults = useMemo(() => {
@@ -218,11 +263,41 @@ export default function PortalTopNavbar({ portal = 'company', onMenuToggle }) {
     navigate('/login');
   };
 
+  const handleToggleUserMenu = () => {
+    if (!userMenuOpen && userBtnRef.current) {
+      const r = userBtnRef.current.getBoundingClientRect();
+      setUserPos({ top: r.bottom + 8, right: Math.max(8, window.innerWidth - r.right) });
+    }
+    setUserMenuOpen((prev) => !prev);
+    setNotifOpen(false);
+    setSearchFocused(false);
+  };
+
+  const handleToggleNotif = () => {
+    if (!notifOpen && notifBtnRef.current) {
+      const r = notifBtnRef.current.getBoundingClientRect();
+      setNotifPos({ top: r.bottom + 8, right: Math.max(8, window.innerWidth - r.right) });
+    }
+    setNotifOpen((prev) => !prev);
+    setUserMenuOpen(false);
+    setSearchFocused(false);
+  };
+
+  const handleFocusSearch = () => {
+    if (searchContainerRef.current) {
+      const r = searchContainerRef.current.getBoundingClientRect();
+      setSearchPos({ top: r.bottom + 6, left: r.left, width: r.width });
+    }
+    setSearchFocused(true);
+    setNotifOpen(false);
+    setUserMenuOpen(false);
+  };
+
   return (
-    <div className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-5 lg:px-6 2xl:px-8 py-2 shrink-0 z-30 relative">
-      <div className="max-w-[1760px] w-full mx-auto flex items-center justify-between gap-2.5 sm:gap-4">
-        {/* Left: Mobile Sidebar Toggle + Universal Search Bar */}
-        <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
+    <div className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-5 lg:px-6 2xl:px-8 py-2 shrink-0 z-40 relative">
+      <div className="max-w-[1760px] w-full mx-auto grid grid-cols-[auto_1fr_auto] sm:grid-cols-[1fr_minmax(280px,500px)_1fr] items-center gap-2.5 sm:gap-4">
+        {/* Left: Mobile Sidebar Toggle (balances center column on desktop) */}
+        <div className="flex items-center">
           {onMenuToggle && (
             <button
               type="button"
@@ -233,234 +308,268 @@ export default function PortalTopNavbar({ portal = 'company', onMenuToggle }) {
               <span className="material-symbols-outlined text-[20px]">menu</span>
             </button>
           )}
+        </div>
 
-          {/* Universal Search Bar */}
-          <div ref={searchContainerRef} className="relative flex-1 max-w-md lg:max-w-lg">
-            <span
-              aria-hidden="true"
-              className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px] select-none pointer-events-none"
-            >
-              search
-            </span>
-            <input
-              ref={searchInputRef}
-              type="search"
-              value={searchQuery}
-              onFocus={() => {
-                setSearchFocused(true);
-                setNotifOpen(false);
-                setUserMenuOpen(false);
-              }}
-              onChange={(e) => {
-                setSearchQuery(e.target.value);
-                setSearchFocused(true);
-              }}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && searchResults.length > 0) {
-                  e.preventDefault();
-                  handleSelectResult(searchResults[0]);
-                }
-              }}
-              placeholder={
-                portal === 'saas'
-                  ? 'Universal search: companies, plans, billing...'
-                  : 'Universal search: valuations, clients, properties, screens...'
+        {/* Center: Universal Search Bar */}
+        <div ref={searchContainerRef} className="relative w-full">
+          <span
+            aria-hidden="true"
+            className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px] select-none pointer-events-none"
+          >
+            search
+          </span>
+          <input
+            ref={searchInputRef}
+            type="search"
+            value={searchQuery}
+            onFocus={handleFocusSearch}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              handleFocusSearch();
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && searchResults.length > 0) {
+                e.preventDefault();
+                handleSelectResult(searchResults[0]);
               }
-              aria-label="Universal Search"
-              className="w-full h-9 rounded-md border border-outline-variant bg-surface pl-9 pr-14 font-body text-[12.5px] text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/15 focus:outline-none transition-colors"
-            />
-            <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded border border-outline-variant bg-surface-container-lowest text-[10.5px] font-mono text-outline absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none select-none">
-              Ctrl K
-            </span>
-
-            {/* Universal Search Results Dropdown */}
-            {searchFocused && (
-              <div className="absolute left-0 right-0 mt-1.5 bg-surface-container-lowest border border-outline-variant rounded-lg shadow-xl overflow-hidden z-50">
-                <div className="px-3 py-1.5 border-b border-outline-variant bg-surface-container-low/60 flex items-center justify-between text-[11px] font-label text-on-surface-variant">
-                  <span>{searchQuery.trim() ? 'Search Results' : 'Quick Jump'}</span>
-                  <span>{searchResults.length} matches</span>
-                </div>
-                {searchResults.length === 0 ? (
-                  <div className="px-4 py-6 text-center font-body text-[12.5px] text-outline">
-                    No matching screens, valuations, clients, or properties found.
-                  </div>
-                ) : (
-                  <div className="max-h-72 overflow-y-auto p-1.5 space-y-0.5">
-                    {searchResults.map((item, idx) => (
-                      <button
-                        key={`${item.to}-${item.label}-${idx}`}
-                        type="button"
-                        onClick={() => handleSelectResult(item)}
-                        className="w-full text-left px-2.5 py-2 rounded-md hover:bg-surface-container-low flex items-center justify-between gap-2.5 transition-colors cursor-pointer"
-                      >
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <span className="w-7 h-7 rounded bg-primary-container/70 text-primary flex items-center justify-center shrink-0">
-                            <span className="material-symbols-outlined text-[16px]">{item.icon}</span>
-                          </span>
-                          <div className="min-w-0">
-                            <p className="font-body text-[12.5px] font-medium text-primary truncate">
-                              {item.label}
-                            </p>
-                            <p className="font-body text-[11px] text-on-surface-variant truncate">
-                              {item.subtitle}
-                            </p>
-                          </div>
-                        </div>
-                        <span className="text-[10.5px] font-label px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant border border-outline-variant shrink-0">
-                          {item.category}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
+            }}
+            placeholder={
+              portal === 'saas'
+                ? 'Universal search: companies, plans, billing...'
+                : 'Universal search: valuations, clients, properties, screens...'
+            }
+            aria-label="Universal Search"
+            className="w-full h-9 rounded-md border border-outline-variant bg-surface pl-9 pr-14 font-body text-[12.5px] text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/15 focus:outline-none transition-colors"
+          />
+          <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded border border-outline-variant bg-surface-container-lowest text-[10.5px] font-mono text-outline absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none select-none">
+            Ctrl K
+          </span>
         </div>
 
         {/* Right: Notification Icon & User Account Dropdown (with Logout) */}
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <div className="flex items-center justify-end gap-2 sm:gap-2.5 justify-self-end shrink-0">
           {/* Notification Bell */}
-          <div ref={notifRef} className="relative">
-            <button
-              type="button"
-              onClick={() => {
-                setNotifOpen((prev) => !prev);
-                setUserMenuOpen(false);
-                setSearchFocused(false);
-              }}
-              aria-label="Notifications"
-              aria-expanded={notifOpen}
-              className="relative inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors cursor-pointer"
-            >
-              <span className="material-symbols-outlined text-[20px]">notifications</span>
-              {unreadCount > 0 && (
-                <span
-                  aria-hidden="true"
-                  className="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-tertiary ring-2 ring-surface-container-lowest"
-                />
-              )}
-            </button>
-
-            {notifOpen && (
-              <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-24px)] bg-surface-container-lowest border border-outline-variant rounded-lg shadow-xl overflow-hidden z-50">
-                <div className="px-4 py-2.5 border-b border-outline-variant flex items-center justify-between gap-2 bg-surface-container-low/50">
-                  <div className="flex items-center gap-2">
-                    <span className="font-headline text-[13.5px] font-semibold text-primary">
-                      Notifications
-                    </span>
-                    {unreadCount > 0 && (
-                      <span className="px-1.5 py-0.5 rounded-full bg-tertiary/15 text-tertiary font-label text-[10.5px] font-semibold tabular-nums">
-                        {unreadCount} new
-                      </span>
-                    )}
-                  </div>
-                  {unreadCount > 0 && (
-                    <button
-                      type="button"
-                      onClick={handleMarkAllRead}
-                      className="font-label text-[11px] text-tertiary hover:underline cursor-pointer"
-                    >
-                      Mark all read
-                    </button>
-                  )}
-                </div>
-
-                <div className="max-h-72 overflow-y-auto divide-y divide-outline-variant/60">
-                  {notifications.map((n) => (
-                    <button
-                      key={n.id}
-                      type="button"
-                      onClick={() => {
-                        setNotifications((prev) =>
-                          prev.map((item) => (item.id === n.id ? { ...item, unread: false } : item))
-                        );
-                        setNotifOpen(false);
-                        navigate(n.to);
-                      }}
-                      className={`w-full text-left px-4 py-3 flex items-start gap-2.5 hover:bg-surface-container-low/70 transition-colors cursor-pointer ${
-                        n.unread ? 'bg-primary-container/10' : ''
-                      }`}
-                    >
-                      <span className="w-7 h-7 rounded-md bg-primary-container/60 text-primary flex items-center justify-center shrink-0 mt-0.5">
-                        <span className="material-symbols-outlined text-[16px]">{n.icon}</span>
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-start justify-between gap-2">
-                          <p className="font-body text-[12.5px] font-semibold text-primary leading-snug">
-                            {n.title}
-                          </p>
-                          {n.unread && (
-                            <span className="w-1.5 h-1.5 rounded-full bg-tertiary shrink-0 mt-1.5" />
-                          )}
-                        </div>
-                        <p className="font-body text-[11.5px] text-on-surface-variant mt-0.5 line-clamp-2">
-                          {n.detail}
-                        </p>
-                        <span className="font-body text-[10.5px] text-outline mt-1 block">
-                          {n.time}
-                        </span>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </div>
+          <button
+            ref={notifBtnRef}
+            type="button"
+            onClick={handleToggleNotif}
+            aria-label="Notifications"
+            aria-expanded={notifOpen}
+            className={`relative inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant transition-colors cursor-pointer ${
+              notifOpen
+                ? 'bg-primary-container text-primary border-primary/40'
+                : 'bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low hover:text-primary'
+            }`}
+          >
+            <span className="material-symbols-outlined text-[20px]">notifications</span>
+            {unreadCount > 0 && (
+              <span
+                aria-hidden="true"
+                className="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-tertiary ring-2 ring-surface-container-lowest"
+              />
             )}
-          </div>
+          </button>
 
-          {/* User Icon & Account Logout Menu */}
-          <div ref={userMenuRef} className="relative">
-            <button
-              type="button"
-              onClick={() => {
-                setUserMenuOpen((prev) => !prev);
-                setNotifOpen(false);
-                setSearchFocused(false);
-              }}
-              aria-label="User profile and logout"
-              aria-haspopup="menu"
-              aria-expanded={userMenuOpen}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-container text-primary border border-outline-variant hover:border-primary/40 hover:bg-primary hover:text-on-primary transition-colors cursor-pointer"
-              title={`${userProfile.name} (${userProfile.role})`}
-            >
-              <span className="material-symbols-outlined text-[20px]">person</span>
-            </button>
-
-            {userMenuOpen && (
-              <div
-                role="menu"
-                className="absolute right-0 mt-2 w-60 bg-surface-container-lowest border border-outline-variant rounded-lg shadow-xl overflow-hidden z-50"
-              >
-                <div className="px-4 py-3 border-b border-outline-variant bg-surface-container-low/40 flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-full bg-primary-container text-primary font-label text-label-sm font-semibold flex items-center justify-center shrink-0">
-                    {userProfile.initials}
-                  </div>
-                  <div className="min-w-0">
-                    <p className="font-label text-[13px] font-semibold text-primary truncate">
-                      {userProfile.name}
-                    </p>
-                    <p className="font-body text-[11px] text-on-surface-variant truncate">
-                      {userProfile.role}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="p-1.5">
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={handleLogout}
-                    className="w-full px-3 py-2 rounded-md flex items-center gap-2.5 text-left font-label text-[13px] font-semibold text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
-                  >
-                    <span className="material-symbols-outlined text-[18px]">logout</span>
-                    <span>Logout</span>
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
+          {/* User Icon & Account Logout Trigger */}
+          <button
+            ref={userBtnRef}
+            type="button"
+            onClick={handleToggleUserMenu}
+            aria-label="User profile and logout"
+            aria-haspopup="menu"
+            aria-expanded={userMenuOpen}
+            className={`inline-flex items-center justify-center w-9 h-9 rounded-full border transition-colors cursor-pointer ${
+              userMenuOpen
+                ? 'bg-primary text-on-primary border-primary'
+                : 'bg-primary-container text-primary border-outline-variant hover:border-primary/40 hover:bg-primary hover:text-on-primary'
+            }`}
+            title={`${userProfile.name} (${userProfile.role})`}
+          >
+            <span className="material-symbols-outlined text-[20px]">person</span>
+          </button>
         </div>
       </div>
+
+      {/* Portal: Universal Search Results Dropdown */}
+      {searchFocused &&
+        searchPos &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            ref={searchPortalRef}
+            style={{
+              position: 'fixed',
+              top: searchPos.top,
+              left: searchPos.left,
+              width: searchPos.width,
+              zIndex: 9999,
+            }}
+            className="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-xl overflow-hidden"
+          >
+            <div className="px-3 py-1.5 border-b border-outline-variant bg-surface-container-low/60 flex items-center justify-between text-[11px] font-label text-on-surface-variant">
+              <span>{searchQuery.trim() ? 'Search Results' : 'Quick Jump'}</span>
+              <span>{searchResults.length} matches</span>
+            </div>
+            {searchResults.length === 0 ? (
+              <div className="px-4 py-6 text-center font-body text-[12.5px] text-outline">
+                No matching screens, valuations, clients, or properties found.
+              </div>
+            ) : (
+              <div className="max-h-72 overflow-y-auto p-1.5 space-y-0.5">
+                {searchResults.map((item, idx) => (
+                  <button
+                    key={`${item.to}-${item.label}-${idx}`}
+                    type="button"
+                    onClick={() => handleSelectResult(item)}
+                    className="w-full text-left px-2.5 py-2 rounded-md hover:bg-surface-container-low flex items-center justify-between gap-2.5 transition-colors cursor-pointer"
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="w-7 h-7 rounded bg-primary-container/70 text-primary flex items-center justify-center shrink-0">
+                        <span className="material-symbols-outlined text-[16px]">{item.icon}</span>
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-body text-[12.5px] font-medium text-primary truncate">
+                          {item.label}
+                        </p>
+                        <p className="font-body text-[11px] text-on-surface-variant truncate">
+                          {item.subtitle}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="text-[10.5px] font-label px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant border border-outline-variant shrink-0">
+                      {item.category}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>,
+          document.body
+        )}
+
+      {/* Portal: Notification Dropdown */}
+      {notifOpen &&
+        notifPos &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            ref={notifPortalRef}
+            style={{
+              position: 'fixed',
+              top: notifPos.top,
+              right: notifPos.right,
+              zIndex: 9999,
+            }}
+            className="w-80 max-w-[calc(100vw-24px)] bg-surface-container-lowest border border-outline-variant rounded-lg shadow-xl overflow-hidden"
+          >
+            <div className="px-4 py-2.5 border-b border-outline-variant flex items-center justify-between gap-2 bg-surface-container-low/50">
+              <div className="flex items-center gap-2">
+                <span className="font-headline text-[13.5px] font-semibold text-primary">
+                  Notifications
+                </span>
+                {unreadCount > 0 && (
+                  <span className="px-1.5 py-0.5 rounded-full bg-tertiary/15 text-tertiary font-label text-[10.5px] font-semibold tabular-nums">
+                    {unreadCount} new
+                  </span>
+                )}
+              </div>
+              {unreadCount > 0 && (
+                <button
+                  type="button"
+                  onClick={handleMarkAllRead}
+                  className="font-label text-[11px] text-tertiary hover:underline cursor-pointer"
+                >
+                  Mark all read
+                </button>
+              )}
+            </div>
+
+            <div className="max-h-72 overflow-y-auto divide-y divide-outline-variant/60">
+              {notifications.map((n) => (
+                <button
+                  key={n.id}
+                  type="button"
+                  onClick={() => {
+                    setNotifications((prev) =>
+                      prev.map((item) => (item.id === n.id ? { ...item, unread: false } : item))
+                    );
+                    setNotifOpen(false);
+                    navigate(n.to);
+                  }}
+                  className={`w-full text-left px-4 py-3 flex items-start gap-2.5 hover:bg-surface-container-low/70 transition-colors cursor-pointer ${
+                    n.unread ? 'bg-primary-container/10' : ''
+                  }`}
+                >
+                  <span className="w-7 h-7 rounded-md bg-primary-container/60 text-primary flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="material-symbols-outlined text-[16px]">{n.icon}</span>
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="font-body text-[12.5px] font-semibold text-primary leading-snug">
+                        {n.title}
+                      </p>
+                      {n.unread && (
+                        <span className="w-1.5 h-1.5 rounded-full bg-tertiary shrink-0 mt-1.5" />
+                      )}
+                    </div>
+                    <p className="font-body text-[11.5px] text-on-surface-variant mt-0.5 line-clamp-2">
+                      {n.detail}
+                    </p>
+                    <span className="font-body text-[10.5px] text-outline mt-1 block">
+                      {n.time}
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>,
+          document.body
+        )}
+
+      {/* Portal: User Account & Logout Dropdown */}
+      {userMenuOpen &&
+        userPos &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            ref={userPortalRef}
+            role="menu"
+            style={{
+              position: 'fixed',
+              top: userPos.top,
+              right: userPos.right,
+              zIndex: 9999,
+            }}
+            className="w-60 bg-surface-container-lowest border border-outline-variant rounded-lg shadow-xl overflow-hidden"
+          >
+            <div className="px-4 py-3 border-b border-outline-variant bg-surface-container-low/40 flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-full bg-primary-container text-primary font-label text-label-sm font-semibold flex items-center justify-center shrink-0">
+                {userProfile.initials}
+              </div>
+              <div className="min-w-0">
+                <p className="font-label text-[13px] font-semibold text-primary truncate">
+                  {userProfile.name}
+                </p>
+                <p className="font-body text-[11px] text-on-surface-variant truncate">
+                  {userProfile.role}
+                </p>
+              </div>
+            </div>
+
+            <div className="p-1.5">
+              <button
+                type="button"
+                role="menuitem"
+                onClick={handleLogout}
+                className="w-full px-3 py-2 rounded-md flex items-center gap-2.5 text-left font-label text-[13px] font-semibold text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-[18px]">logout</span>
+                <span>Logout</span>
+              </button>
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 }
