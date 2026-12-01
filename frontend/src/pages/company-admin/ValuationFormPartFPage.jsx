@@ -149,7 +149,7 @@ export default function ValuationFormPartFPage() {
   };
 
   return (
-    <div className="h-screen flex bg-surface text-on-surface font-body antialiased overflow-hidden relative">
+    <div className="h-screen flex bg-surface text-on-surface font-body antialiased overflow-clip relative">
       {/* Left Sidebar (Company Admin Portal) */}
       <CompanyAdminSidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
@@ -632,7 +632,7 @@ export default function ValuationFormPartFPage() {
                   <input
                     type="file"
                     onChange={(e) => handleFileUpload(slot.id, e)}
-                    className="sr-only"
+                    className="hidden"
                   />
                 </label>
               ))}

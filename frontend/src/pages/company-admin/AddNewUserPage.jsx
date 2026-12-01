@@ -243,7 +243,7 @@ export default function AddNewUserPage() {
                         type="file"
                         accept="image/png,image/jpeg,image/webp"
                         onChange={handlePhotoChange}
-                        className="sr-only"
+                        className="hidden"
                       />
                     </div>
                   </div>

@@ -162,7 +162,7 @@ export default function ValuationFormPartBPage() {
   };
 
   return (
-    <div className="h-screen flex bg-surface text-on-surface font-body antialiased overflow-hidden relative">
+    <div className="h-screen flex bg-surface text-on-surface font-body antialiased overflow-clip relative">
       {/* Left Sidebar (Company Admin Portal) */}
       <CompanyAdminSidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
@@ -818,7 +818,7 @@ export default function ValuationFormPartBPage() {
                         type="file"
                         accept=".pdf,.png,.jpg,.jpeg"
                         onChange={handleSroFileChange}
-                        className="sr-only"
+                        className="hidden"
                       />
                     </label>
                   </div>
