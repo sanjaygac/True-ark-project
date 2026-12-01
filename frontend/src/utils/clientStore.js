@@ -3,13 +3,25 @@
  * (Individuals, Corporates, Developers, Title Holders) across TrueArk
  */
 
+export function formatClientPhone(phone = '') {
+  const trimmed = String(phone).trim();
+  if (!trimmed) return '';
+  // Keep space after country code (e.g. +91 9841044219) and remove internal spaces inside the digits
+  const intlMatch = trimmed.match(/^(\+\d{1,3})\s*(.+)$/);
+  if (intlMatch) {
+    const restDigits = intlMatch[2].replace(/\s+/g, '');
+    return `${intlMatch[1]} ${restDigits}`;
+  }
+  return trimmed.replace(/\s+/g, '');
+}
+
 export const INITIAL_CLIENTS = [
   {
     id: 'CL-2026-001',
     code: '#CL-2026-001',
     clientName: 'Raghavan Nair',
     clientType: 'Individual',
-    phone: '+91 98410 44219',
+    phone: '+91 9841044219',
     email: 'raghavan.nair@agroenterprises.com',
     panNumber: 'BNZPN4418K',
     aadharNumber: '6721 4892 3105',
@@ -28,7 +40,7 @@ export const INITIAL_CLIENTS = [
     code: '#CL-2026-002',
     clientName: 'Sri Lakshmi Developers',
     clientType: 'Corporate / Pvt Ltd',
-    phone: '+91 94440 88214',
+    phone: '+91 9444088214',
     email: 'projects@srilakshmidev.in',
     panNumber: 'AAACL7781E',
     aadharNumber: 'N/A (Corporate)',
@@ -47,7 +59,7 @@ export const INITIAL_CLIENTS = [
     code: '#CL-2026-003',
     clientName: 'Karthik Sundaram',
     clientType: 'Individual',
-    phone: '+91 98422 19043',
+    phone: '+91 9842219043',
     email: 'karthik.sundaram@farmgrow.co',
     panNumber: 'CKGPS9920M',
     aadharNumber: '8923 1142 5678',
@@ -66,7 +78,7 @@ export const INITIAL_CLIENTS = [
     code: '#CL-2026-004',
     clientName: 'Meera Krishnan',
     clientType: 'Individual',
-    phone: '+91 97411 65092',
+    phone: '+91 9741165092',
     email: 'meera.krishnan@techcloud.io',
     panNumber: 'AVKPK3104D',
     aadharNumber: '3412 9018 7654',
@@ -85,7 +97,7 @@ export const INITIAL_CLIENTS = [
     code: '#CL-2026-005',
     clientName: 'Vanguard Auto Components Pvt. Ltd.',
     clientType: 'Corporate / Pvt Ltd',
-    phone: '+91 98408 91234',
+    phone: '+91 9840891234',
     email: 'finance@vanguardauto.com',
     panNumber: 'AABCV5542G',
     aadharNumber: 'N/A (Corporate)',
@@ -104,7 +116,7 @@ export const INITIAL_CLIENTS = [
     code: '#CL-2026-006',
     clientName: 'Ananya Deshmukh',
     clientType: 'Individual',
-    phone: '+91 99800 23145',
+    phone: '+91 9980023145',
     email: 'ananya.deshmukh@infotech.net',
     panNumber: 'BZQPD8821L',
     aadharNumber: '5671 2389 4410',
@@ -123,7 +135,7 @@ export const INITIAL_CLIENTS = [
     code: '#CL-2026-007',
     clientName: 'Premier Warehousing & Logistics LLP',
     clientType: 'Partnership Firm',
-    phone: '+91 98433 77120',
+    phone: '+91 9843377120',
     email: 'admin@premierlogistics.in',
     panNumber: 'AABFP1190K',
     aadharNumber: 'N/A (Firm)',
@@ -142,7 +154,7 @@ export const INITIAL_CLIENTS = [
     code: '#CL-2026-008',
     clientName: 'Sunland Agro Exporters',
     clientType: 'Proprietorship',
-    phone: '+91 94432 55678',
+    phone: '+91 9443255678',
     email: 'exports@sunlandagro.com',
     panNumber: 'APSPS6632Q',
     aadharNumber: '7789 4412 9034',
@@ -168,7 +180,10 @@ export function getStoredClients() {
       return INITIAL_CLIENTS;
     }
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) && parsed.length > 0 ? parsed : INITIAL_CLIENTS;
+    if (Array.isArray(parsed) && parsed.length > 0) {
+      return parsed.map((c) => ({ ...c, phone: formatClientPhone(c.phone) }));
+    }
+    return INITIAL_CLIENTS;
   } catch (err) {
     return INITIAL_CLIENTS;
   }

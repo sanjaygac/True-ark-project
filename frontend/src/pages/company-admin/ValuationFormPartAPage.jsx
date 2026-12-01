@@ -954,7 +954,7 @@ export default function ValuationFormPartAPage() {
                       <td className="px-3.5 py-3 font-label text-label-md text-primary whitespace-nowrap">
                         {doc.type}
                       </td>
-                      <td className="px-3.5 py-3 font-mono text-[13px] text-primary whitespace-nowrap">
+                      <td className="px-3.5 py-3 font-body text-body-sm text-primary tabular-nums whitespace-nowrap">
                         {doc.refNo}
                       </td>
                       <td className="px-3.5 py-3 font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">

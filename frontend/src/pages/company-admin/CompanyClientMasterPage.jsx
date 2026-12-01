@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSidebar';
 import SearchableSelect from '../../components/common/SearchableSelect';
 import ActionMenu from '../../components/common/ActionMenu';
-import { getStoredClients, saveStoredClients } from '../../utils/clientStore';
+import { getStoredClients, saveStoredClients, formatClientPhone } from '../../utils/clientStore';
 
 const statusFilterOptions = [
   { value: 'All Status', label: 'All Status' },
@@ -203,7 +203,7 @@ export default function CompanyClientMasterPage() {
       code: newCode,
       clientName: formData.clientName.trim(),
       clientType: formData.clientType,
-      phone: formData.phone.trim(),
+      phone: formatClientPhone(formData.phone),
       email: formData.email.trim(),
       panNumber: formData.panNumber.trim().toUpperCase(),
       aadharNumber: formData.aadharNumber.trim() || 'N/A',
@@ -246,7 +246,7 @@ export default function CompanyClientMasterPage() {
           ...c,
           clientName: formData.clientName.trim(),
           clientType: formData.clientType,
-          phone: formData.phone.trim(),
+          phone: formatClientPhone(formData.phone),
           email: formData.email.trim(),
           panNumber: formData.panNumber.trim().toUpperCase(),
           aadharNumber: formData.aadharNumber.trim() || 'N/A',
@@ -415,8 +415,8 @@ export default function CompanyClientMasterPage() {
                         </td>
 
                         {/* Mobile No. */}
-                        <td className="px-2 sm:px-2.5 py-2 font-mono text-[11px] xl:text-[12px] text-on-surface whitespace-nowrap" title={item.phone}>
-                          {item.phone}
+                        <td className="px-2 sm:px-2.5 py-2 font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" title={formatClientPhone(item.phone)}>
+                          {formatClientPhone(item.phone)}
                         </td>
 
                         {/* PAN Number */}
@@ -559,7 +559,7 @@ export default function CompanyClientMasterPage() {
                     <input
                       type="tel"
                       required
-                      placeholder="e.g. +91 98410 44219"
+                      placeholder="e.g. +91 9841044219"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: formatPhoneInput(e.target.value) })}
                       className="w-full rounded border border-outline-variant bg-surface pl-9 pr-3 py-2 font-mono text-[13px] text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
@@ -1040,7 +1040,7 @@ export default function CompanyClientMasterPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-body-sm">
                   <div className="flex items-center gap-2">
                     <span className="material-symbols-outlined text-outline text-[18px]">call</span>
-                    <span className="font-mono text-[13px]">{selectedClient.phone}</span>
+                    <span className="font-body text-body-sm text-on-surface tabular-nums">{formatClientPhone(selectedClient.phone)}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="material-symbols-outlined text-outline text-[18px]">mail</span>
