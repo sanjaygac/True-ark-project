@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSidebar';
+import PortalTopNavbar from '../../components/common/PortalTopNavbar';
 
 const ACTION_COLUMNS = [
   'View',
@@ -306,7 +307,9 @@ export default function CompanyPermissionMatrixPage() {
       <CompanyAdminSidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       {/* Main Workspace */}
-      <div className="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto overflow-x-hidden">
+      <div className="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
+        <PortalTopNavbar portal="company" onMenuToggle={() => setSidebarOpen((prev) => !prev)} />
+        <div className="flex-1 min-w-0 flex flex-col overflow-y-auto overflow-x-hidden">
         {/* Top Header Bar */}
         <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-5 lg:px-6 2xl:px-8 py-3.5 shrink-0">
           <div className="max-w-[1760px] w-full mx-auto flex flex-wrap items-center justify-between gap-3 sm:gap-4">
@@ -482,6 +485,7 @@ export default function CompanyPermissionMatrixPage() {
             </div>
           </section>
         </main>
+        </div>
       </div>
     </div>
   );

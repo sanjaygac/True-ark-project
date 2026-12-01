@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSidebar';
+import PortalTopNavbar from '../../components/common/PortalTopNavbar';
 import ActionMenu from '../../components/common/ActionMenu';
 
 const recentValuations = [
@@ -100,7 +101,9 @@ export default function CompanyAdminDashboardPage() {
       <CompanyAdminSidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       {/* Main Workspace */}
-      <div className="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto">
+      <div className="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
+        <PortalTopNavbar portal="company" onMenuToggle={() => setSidebarOpen((prev) => !prev)} />
+        <div className="flex-1 min-w-0 flex flex-col overflow-y-auto overflow-x-hidden">
         {/* Top Action Bar */}
         <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-6 lg:px-8 2xl:px-10 py-4 shrink-0">
           <div className="max-w-[1760px] w-full mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-4">
@@ -301,6 +304,7 @@ export default function CompanyAdminDashboardPage() {
             </div>
           </section>
         </main>
+        </div>
       </div>
     </div>
   );

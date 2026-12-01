@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSidebar';
+import PortalTopNavbar from '../../components/common/PortalTopNavbar';
 import SearchableSelect from '../../components/common/SearchableSelect';
 
 const roleOptions = [
@@ -92,10 +93,9 @@ export default function AddNewUserPage() {
       <CompanyAdminSidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       {/* Main Content Column */}
-      <div
-        ref={scrollContainerRef}
-        className="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto overflow-x-hidden"
-      >
+      <div className="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
+        <PortalTopNavbar portal="company" onMenuToggle={() => setSidebarOpen((prev) => !prev)} />
+        <div ref={scrollContainerRef} className="flex-1 min-w-0 flex flex-col overflow-y-auto overflow-x-hidden">
         {/* Top Contextual Header (matching compact spacing of Company & Plan Master) */}
         <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-4 lg:px-5 2xl:px-8 py-3 shrink-0">
           <div className="max-w-[1440px] w-full mx-auto flex flex-wrap items-center justify-between gap-3">
@@ -453,6 +453,7 @@ export default function AddNewUserPage() {
             </div>
           </form>
         </main>
+        </div>
       </div>
     </div>
   );

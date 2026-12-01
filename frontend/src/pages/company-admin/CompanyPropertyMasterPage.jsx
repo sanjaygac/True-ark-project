@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSidebar';
+import PortalTopNavbar from '../../components/common/PortalTopNavbar';
 import SearchableSelect from '../../components/common/SearchableSelect';
 import ActionMenu from '../../components/common/ActionMenu';
 import { getStoredProperties, saveStoredProperties, DEFAULT_DIMENSIONS } from '../../utils/propertyStore';
@@ -780,10 +781,12 @@ export default function CompanyPropertyMasterPage() {
       <CompanyAdminSidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       {/* Main Workspace (Right-side Full Screen for List or Form; expands cleanly when Sidebar collapses) */}
-      <div
-        ref={workspaceRef}
-        className="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto overflow-x-hidden"
-      >
+      <div className="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
+        <PortalTopNavbar portal="company" onMenuToggle={() => setSidebarOpen((prev) => !prev)} />
+        <div
+          ref={workspaceRef}
+          className="flex-1 min-w-0 flex flex-col overflow-y-auto overflow-x-hidden"
+        >
         {/* Toast Feedback */}
         {toastMessage && (
           <div className="fixed top-4 right-4 z-50 bg-secondary text-on-secondary px-4 py-2.5 rounded shadow-lg text-[13px] font-medium flex items-center gap-2 animate-in fade-in slide-in-from-top duration-200">
@@ -1078,6 +1081,7 @@ export default function CompanyPropertyMasterPage() {
         </main>
           </>
         )}
+        </div>
       </div>
 
       {/* ========================================================================= */}

@@ -68,7 +68,7 @@ export default function CompanyAdminSidebar({ isOpen, onClose }) {
         aria-label="Company Admin Sidebar"
         className={`
           fixed inset-y-0 left-0 z-40 shrink-0 bg-surface-container-lowest border-r border-outline-variant
-          flex flex-col justify-between overflow-y-auto overflow-x-hidden
+          flex flex-col overflow-y-auto overflow-x-hidden
           transform transition-all duration-300 ease-in-out
           ${isOpen ? 'translate-x-0 w-60 p-5' : '-translate-x-full w-60 p-5'}
           lg:static lg:translate-x-0 lg:z-20
@@ -247,52 +247,6 @@ export default function CompanyAdminSidebar({ isOpen, onClose }) {
               </NavLink>
             ))}
           </nav>
-        </div>
-
-        {/* Sidebar Footer: Valuer Profile */}
-        <div
-          className={`pt-4 border-t border-outline-variant ${
-            isCollapsed ? 'flex flex-col items-center gap-2 px-1' : 'px-2 flex items-center justify-between gap-2'
-          }`}
-        >
-          {isCollapsed ? (
-            <>
-              <div
-                className="w-8 h-8 rounded-full bg-primary-container text-primary font-label text-label-sm flex items-center justify-center shrink-0 cursor-default"
-                title="Arjun Mehta (Lead Certified Valuer)"
-              >
-                AM
-              </div>
-              <Link
-                to="/login"
-                title="Sign Out"
-                aria-label="Sign Out"
-                className="inline-flex items-center justify-center w-8 h-8 rounded text-outline hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change shrink-0"
-              >
-                <span className="material-symbols-outlined text-[18px]">logout</span>
-              </Link>
-            </>
-          ) : (
-            <>
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-8 h-8 rounded-full bg-primary-container text-primary font-label text-label-sm flex items-center justify-center shrink-0">
-                  AM
-                </div>
-                <div className="min-w-0">
-                  <p className="font-label text-label-sm text-primary truncate">Arjun Mehta</p>
-                  <p className="font-body text-body-sm text-outline truncate">Lead Certified Valuer</p>
-                </div>
-              </div>
-              <Link
-                to="/login"
-                title="Sign Out"
-                aria-label="Sign Out"
-                className="inline-flex items-center justify-center w-7 h-7 rounded text-outline hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change shrink-0"
-              >
-                <span className="material-symbols-outlined text-[18px]">logout</span>
-              </Link>
-            </>
-          )}
         </div>
       </aside>
     </>

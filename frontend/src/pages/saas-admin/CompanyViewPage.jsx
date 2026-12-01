@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import SaasAdminSidebar from '../../components/saas-admin/SaasAdminSidebar';
+import PortalTopNavbar from '../../components/common/PortalTopNavbar';
 
 const companyDetailsData = {
   'CMP-001': {
@@ -141,7 +142,9 @@ export default function CompanyViewPage() {
       <SaasAdminSidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       {/* Main Content Column */}
-      <div className="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto">
+      <div className="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
+        <PortalTopNavbar portal="saas" onMenuToggle={() => setSidebarOpen((prev) => !prev)} />
+        <div className="flex-1 min-w-0 flex flex-col overflow-y-auto overflow-x-hidden">
         {/* Contextual Header */}
         <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-6 lg:px-8 2xl:px-10 py-4 shrink-0">
           <div className="max-w-[1440px] w-full mx-auto flex flex-wrap items-center justify-between gap-4">
@@ -314,6 +317,7 @@ export default function CompanyViewPage() {
             </dl>
           </section>
         </main>
+        </div>
       </div>
     </div>
   );

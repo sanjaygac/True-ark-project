@@ -39,7 +39,7 @@ export default function SaasAdminSidebar({ isOpen, onClose }) {
         aria-label="SaaS Admin Sidebar"
         className={`
           fixed inset-y-0 left-0 z-40 shrink-0 bg-surface-container-lowest border-r border-outline-variant
-          flex flex-col justify-between overflow-y-auto overflow-x-hidden
+          flex flex-col overflow-y-auto overflow-x-hidden
           transform transition-all duration-300 ease-in-out
           ${isOpen ? 'translate-x-0 w-60 p-5' : '-translate-x-full w-60 p-5'}
           lg:static lg:translate-x-0 lg:z-20
@@ -152,28 +152,6 @@ export default function SaasAdminSidebar({ isOpen, onClose }) {
               </NavLink>
             ))}
           </nav>
-        </div>
-
-        {/* Sidebar Footer */}
-        <div
-          className={`pt-4 border-t border-outline-variant ${
-            isCollapsed ? 'flex justify-center px-1' : 'px-2 flex items-center justify-center'
-          }`}
-        >
-          <Link
-            to="/login"
-            onClick={onClose}
-            title="Logout"
-            aria-label="Logout"
-            className={`${
-              isCollapsed ? 'w-8 h-8' : 'w-full gap-2 px-3 py-2'
-            } inline-flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-low hover:text-primary font-label text-label-md transition-colors duration-state-change`}
-          >
-            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-              logout
-            </span>
-            {!isCollapsed && <span>Logout</span>}
-          </Link>
         </div>
       </aside>
     </>

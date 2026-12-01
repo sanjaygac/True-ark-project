@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSidebar';
+import PortalTopNavbar from '../../components/common/PortalTopNavbar';
 
 export default function CompanyAdminUnderDevPage() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -11,7 +12,9 @@ export default function CompanyAdminUnderDevPage() {
       <CompanyAdminSidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       {/* Main Content Column */}
-      <div className="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto">
+      <div className="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
+        <PortalTopNavbar portal="company" onMenuToggle={() => setSidebarOpen((prev) => !prev)} />
+        <div className="flex-1 min-w-0 flex flex-col overflow-y-auto overflow-x-hidden">
         {/* Header */}
         <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-2">
@@ -78,6 +81,7 @@ export default function CompanyAdminUnderDevPage() {
             </div>
           </div>
         </main>
+        </div>
       </div>
     </div>
   );

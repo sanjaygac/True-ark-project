@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SaasAdminSidebar from '../../components/saas-admin/SaasAdminSidebar';
+import PortalTopNavbar from '../../components/common/PortalTopNavbar';
 import ActionMenu from '../../components/common/ActionMenu';
 
 const plansData = [
@@ -64,7 +65,9 @@ export default function PlanMasterPage() {
       <SaasAdminSidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       {/* Main Content Column */}
-      <div className="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto">
+      <div className="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
+        <PortalTopNavbar portal="saas" onMenuToggle={() => setSidebarOpen((prev) => !prev)} />
+        <div className="flex-1 min-w-0 flex flex-col overflow-y-auto overflow-x-hidden">
         {/* Top Header */}
         <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-4 lg:px-5 2xl:px-8 py-3 shrink-0">
           <div className="max-w-[1760px] w-full mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3">
@@ -232,6 +235,7 @@ export default function PlanMasterPage() {
             </div>
           </section>
         </main>
+        </div>
       </div>
     </div>
   );

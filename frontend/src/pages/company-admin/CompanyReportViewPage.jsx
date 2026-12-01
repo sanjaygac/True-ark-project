@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import html2canvas from 'html2canvas';
 import { jsPDF } from 'jspdf';
 import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSidebar';
+import PortalTopNavbar from '../../components/common/PortalTopNavbar';
 
 const reportsDataMap = {
   'TA-2026-089': {
@@ -308,7 +309,9 @@ export default function CompanyReportViewPage() {
       <CompanyAdminSidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       {/* Main Column */}
-      <div className="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto">
+      <div className="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
+        <PortalTopNavbar portal="company" onMenuToggle={() => setSidebarOpen((prev) => !prev)} />
+        <div className="flex-1 min-w-0 flex flex-col overflow-y-auto overflow-x-hidden">
         {/* Top Sticky Toolbar */}
         <header className="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-6 lg:px-8 2xl:px-10 py-3.5 shrink-0">
           <div className="max-w-[1600px] w-full mx-auto flex flex-wrap items-center justify-between gap-3 sm:gap-4">
@@ -722,6 +725,7 @@ export default function CompanyReportViewPage() {
             </footer>
           </article>
         </main>
+        </div>
       </div>
     </div>
   );

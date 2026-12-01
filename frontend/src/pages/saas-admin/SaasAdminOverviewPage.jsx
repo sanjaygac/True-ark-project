@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SaasAdminSidebar from '../../components/saas-admin/SaasAdminSidebar';
-import SaasAdminHeader from '../../components/saas-admin/SaasAdminHeader';
+import PortalTopNavbar from '../../components/common/PortalTopNavbar';
 
 const recentTenants = [
   { company: 'Apex Valuations', plan: 'Enterprise', quota: 'Unlimited', date: '24 Nov 2026', status: 'Active', isPending: false },
@@ -24,11 +24,20 @@ export default function SaasAdminOverviewPage() {
 
       {/* Main Content Column */}
       <div className="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
-        {/* Top Header */}
-        <SaasAdminHeader
-          title="SaaS Platform Overview"
+        {/* Universal Navbar */}
+        <PortalTopNavbar
+          portal="saas"
           onMenuToggle={() => setSidebarOpen((prev) => !prev)}
         />
+
+        {/* Contextual Page Header */}
+        <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-5 lg:px-6 2xl:px-8 py-3 shrink-0">
+          <div className="max-w-[1760px] w-full mx-auto">
+            <h1 className="font-headline text-[15px] sm:text-[16px] lg:text-[17px] font-semibold text-primary">
+              SaaS Platform Overview
+            </h1>
+          </div>
+        </header>
 
         {/* Main Workspace - fitted cleanly on desktop, scrollable on mobile */}
         <main className="p-3 sm:p-3.5 lg:p-5 2xl:p-6 flex-1 flex flex-col gap-2.5 sm:gap-3 xl:gap-4 overflow-y-auto lg:overflow-hidden lg:justify-between max-w-[1760px] w-full mx-auto">

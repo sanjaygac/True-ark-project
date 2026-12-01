@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSidebar';
+import PortalTopNavbar from '../../components/common/PortalTopNavbar';
 import WordDocumentPreviewModal from '../../components/company-admin/WordDocumentPreviewModal';
 import SearchableSelect from '../../components/common/SearchableSelect';
 
@@ -186,7 +187,9 @@ export default function ValuationFormDeclarationPage() {
       <CompanyAdminSidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       {/* Main Workspace */}
-      <div className="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto overflow-x-hidden">
+      <div className="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
+        <PortalTopNavbar portal="company" onMenuToggle={() => setSidebarOpen((prev) => !prev)} />
+        <div className="flex-1 min-w-0 flex flex-col overflow-y-auto overflow-x-hidden">
         {/* Top Sticky Header */}
         <header className="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant shadow-xs shrink-0">
           <div className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 xl:px-8 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-3">
@@ -701,7 +704,8 @@ export default function ValuationFormDeclarationPage() {
         dateOfInspection="13.05.2026"
         placeOfSigning={placeOfSigning}
       />
+      </div>
     </div>
   </div>
-);
+  );
 }
