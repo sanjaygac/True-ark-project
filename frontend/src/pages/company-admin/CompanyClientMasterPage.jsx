@@ -420,7 +420,7 @@ export default function CompanyClientMasterPage() {
                         </td>
 
                         {/* PAN Number */}
-                        <td className="px-2 sm:px-2.5 py-2 font-mono text-[11px] xl:text-[12px] text-primary font-semibold whitespace-nowrap truncate" title={`PAN: ${item.panNumber} | UID: ${item.aadharNumber}`}>
+                        <td className="px-2 sm:px-2.5 py-2 font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap truncate" title={`PAN: ${item.panNumber} | UID: ${item.aadharNumber}`}>
                           {item.panNumber}
                         </td>
 
