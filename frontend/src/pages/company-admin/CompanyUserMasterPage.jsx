@@ -57,7 +57,6 @@ const initialUsers = [
 
 export default function CompanyUserMasterPage() {
   const [users, setUsers] = useState(initialUsers);
-  const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [activeMenuId, setActiveMenuId] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -120,17 +119,7 @@ export default function CompanyUserMasterPage() {
   };
 
   const filteredUsers = users.filter((u) => {
-    const q = searchTerm.trim().toLowerCase();
-    const matchesSearch =
-      q === '' ||
-      u.id.toLowerCase().includes(q) ||
-      u.name.toLowerCase().includes(q) ||
-      u.email.toLowerCase().includes(q) ||
-      u.company.toLowerCase().includes(q) ||
-      u.role.toLowerCase().includes(q) ||
-      u.status.toLowerCase().includes(q);
-    const matchesStatus = statusFilter === 'all' || u.status === statusFilter;
-    return matchesSearch && matchesStatus;
+    return statusFilter === 'all' || u.status === statusFilter;
   });
 
   return (
@@ -142,74 +131,43 @@ export default function CompanyUserMasterPage() {
       <div className="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
         <PortalTopNavbar portal="company" onMenuToggle={() => setSidebarOpen((prev) => !prev)} />
         <div className="flex-1 min-w-0 flex flex-col overflow-y-auto overflow-x-hidden">
-        {/* Top Header */}
-        <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-4 lg:px-5 2xl:px-8 py-3 shrink-0">
-          <div className="max-w-[1760px] w-full mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 sm:gap-3">
-          <div className="flex items-center gap-2 min-w-0">
-            <button
-              type="button"
-              onClick={() => setSidebarOpen((prev) => !prev)}
-              className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change shrink-0"
-              aria-label="Open sidebar menu"
-            >
-              <span className="material-symbols-outlined text-[20px]">menu</span>
-            </button>
-            <h1 className="font-headline text-[15px] sm:text-[16px] lg:text-[17px] font-semibold text-primary">
-              User Master
-            </h1>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5 w-full lg:w-auto shrink-0">
-            {/* Search Input */}
-            <div className="relative w-full sm:w-64 lg:w-72">
-              <span
-                aria-hidden="true"
-                className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-title-md select-none"
-              >
-                search
-              </span>
-              <input
-                id="user-search"
-                type="search"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Search by Name, Email, or User ID..."
-                className="w-full rounded border border-outline-variant bg-surface pl-9 pr-3 py-2 font-body text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              />
-            </div>
-
-            <div className="flex items-center gap-2 sm:gap-2.5 w-full sm:w-auto">
-              {/* Searchable Status Filter Dropdown */}
-              <div className="w-40 sm:w-44 shrink-0">
-                <SearchableSelect
-                  value={statusFilter}
-                  onChange={(val) => setStatusFilter(val)}
-                  options={statusFilterOptions}
-                  placeholder="All Status"
-                  searchPlaceholder="Search status..."
-                  ariaLabel="Filter by Status"
-                />
-              </div>
-
-              {/* Primary Add Button */}
-              <Link
-                to="/company-admin/masters/user/add"
-                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded bg-tertiary text-on-tertiary font-label text-label-md hover:opacity-95 transition-colors duration-state-change whitespace-nowrap"
-              >
-                <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                  add
-                </span>
-                <span>Add New User</span>
-              </Link>
-            </div>
-          </div>
-          </div>
-        </header>
-
         {/* Main Workspace (same gap size as Company Master & Plan Master) */}
         <main className="p-3 sm:p-4 lg:p-5 2xl:p-6 flex-1 flex flex-col gap-3 max-w-[1760px] w-full mx-auto min-w-0" ref={tableRef}>
           {/* Main Data Table Card */}
           <section className="bg-surface-container-lowest border border-outline-variant rounded-md shadow-sm overflow-visible">
+            <div className="px-3.5 sm:px-4 py-3 border-b border-outline-variant flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+              <div className="flex items-center gap-3 flex-wrap">
+                <h2 className="font-headline text-headline-sm text-primary">All Registered Users</h2>
+                <span className="font-body text-body-sm text-on-surface-variant tabular-nums">
+                  Showing {filteredUsers.length} of {users.length} users
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2 sm:gap-2.5 w-full sm:w-auto shrink-0">
+                {/* Searchable Status Filter Dropdown */}
+                <div className="w-36 shrink-0">
+                  <SearchableSelect
+                    value={statusFilter}
+                    onChange={(val) => setStatusFilter(val)}
+                    options={statusFilterOptions}
+                    placeholder="All Status"
+                    searchPlaceholder="Search status..."
+                    ariaLabel="Filter by Status"
+                  />
+                </div>
+
+                {/* Primary Add Button */}
+                <Link
+                  to="/company-admin/masters/user/add"
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded bg-tertiary text-on-tertiary font-label text-label-md hover:opacity-95 transition-colors duration-state-change whitespace-nowrap shrink-0 shadow-xs"
+                >
+                  <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
+                    add
+                  </span>
+                  <span>Add New User</span>
+                </Link>
+              </div>
+            </div>
             <div className="rounded-md overflow-x-auto lg:overflow-visible">
               <table className="w-full text-left border-collapse">
                 <thead className="bg-surface-container-low border-b border-outline-variant">

@@ -35,7 +35,6 @@ const truncateText = (text, maxLength = 15) => {
 export default function CompanyClientMasterPage() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const workspaceRef = useRef(null);
-  const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('All Status');
   const [clients, setClients] = useState(() => getStoredClients());
 
@@ -73,22 +72,7 @@ export default function CompanyClientMasterPage() {
   };
 
   const filteredClients = clients.filter((item) => {
-    const query = searchTerm.trim().toLowerCase();
-    const matchesSearch =
-      !query ||
-      item.code.toLowerCase().includes(query) ||
-      item.clientName.toLowerCase().includes(query) ||
-      item.clientType.toLowerCase().includes(query) ||
-      (item.phone && item.phone.toLowerCase().includes(query)) ||
-      (item.panNumber && item.panNumber.toLowerCase().includes(query)) ||
-      (item.aadharNumber && item.aadharNumber.toLowerCase().includes(query)) ||
-      (item.city && item.city.toLowerCase().includes(query)) ||
-      (item.pincode && item.pincode.toLowerCase().includes(query));
-
-    const matchesStatus =
-      statusFilter === 'All Status' || item.status.toLowerCase() === statusFilter.toLowerCase();
-
-    return matchesSearch && matchesStatus;
+    return statusFilter === 'All Status' || item.status.toLowerCase() === statusFilter.toLowerCase();
   });
 
   const getStatusBadge = (status) => {
@@ -609,78 +593,42 @@ export default function CompanyClientMasterPage() {
           </>
         ) : (
           <>
-        {/* Top Action Bar (Exact Layout & Spacing as Valuation Page) */}
-        <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-5 lg:px-6 2xl:px-8 py-3.5 shrink-0">
-          <div className="max-w-[1760px] w-full mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-          <div className="flex items-center gap-2 min-w-0">
-            <button
-              type="button"
-              onClick={() => setSidebarOpen((prev) => !prev)}
-              className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change shrink-0 cursor-pointer"
-              aria-label="Open sidebar menu"
-            >
-              <span className="material-symbols-outlined text-[20px]">menu</span>
-            </button>
-            <h1 className="font-headline text-[15px] sm:text-[16px] lg:text-[17px] font-semibold text-primary">
-              Client Master
-            </h1>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5 w-full lg:w-auto shrink-0">
-            {/* Quick-search input */}
-            <div className="relative w-full sm:w-56 xl:w-64">
-              <span
-                aria-hidden="true"
-                className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-title-md select-none"
-              >
-                search
-              </span>
-              <input
-                type="search"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Search ID, Client, or PAN..."
-                className="w-full rounded border border-outline-variant bg-surface pl-9 pr-3 py-2 font-body text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              />
-            </div>
-
-            <div className="flex items-center gap-2 sm:gap-2.5 w-full sm:w-auto">
-              {/* Searchable Status Filter Dropdown */}
-              <div className="w-36 shrink-0">
-                <SearchableSelect
-                  value={statusFilter}
-                  onChange={(val) => setStatusFilter(val)}
-                  options={statusFilterOptions}
-                  placeholder="All Status"
-                  searchPlaceholder="Search status..."
-                  ariaLabel="Filter by Status"
-                />
-              </div>
-
-              {/* Prominent Emerald Green + Add New Client Button */}
-              <button
-                type="button"
-                onClick={handleOpenAddModal}
-                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded bg-tertiary text-on-tertiary font-label text-label-md hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 transition-colors duration-state-change whitespace-nowrap shrink-0 shadow-xs cursor-pointer"
-              >
-                <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                  add
-                </span>
-                <span>Add New Client</span>
-              </button>
-            </div>
-          </div>
-          </div>
-        </header>
-
-<main className="p-3 sm:p-4 lg:p-5 2xl:p-6 flex-1 flex flex-col gap-3 max-w-[1760px] w-full mx-auto min-w-0">
+        <main className="p-3 sm:p-4 lg:p-5 2xl:p-6 flex-1 flex flex-col gap-3 max-w-[1760px] w-full mx-auto min-w-0">
           {/* Clients Table Card (Exact Proportions & Clean Single-Line Cells as Valuation Table) */}
           <section className="bg-surface-container-lowest border border-outline-variant rounded-md shadow-sm overflow-hidden">
-            <div className="px-3.5 sm:px-4 py-3 border-b border-outline-variant flex flex-wrap items-center justify-between gap-3">
-              <h2 className="font-headline text-headline-sm text-primary">All Registered Clients</h2>
-              <span className="font-body text-body-sm text-on-surface-variant tabular-nums">
-                Showing {filteredClients.length} of {clients.length} clients
-              </span>
+            <div className="px-3.5 sm:px-4 py-3 border-b border-outline-variant flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+              <div className="flex items-center gap-3 flex-wrap">
+                <h2 className="font-headline text-headline-sm text-primary">All Registered Clients</h2>
+                <span className="font-body text-body-sm text-on-surface-variant tabular-nums">
+                  Showing {filteredClients.length} of {clients.length} clients
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2 sm:gap-2.5 w-full sm:w-auto shrink-0">
+                {/* Searchable Status Filter Dropdown */}
+                <div className="w-36 shrink-0">
+                  <SearchableSelect
+                    value={statusFilter}
+                    onChange={(val) => setStatusFilter(val)}
+                    options={statusFilterOptions}
+                    placeholder="All Status"
+                    searchPlaceholder="Search status..."
+                    ariaLabel="Filter by Status"
+                  />
+                </div>
+
+                {/* Prominent Emerald Green + Add New Client Button */}
+                <button
+                  type="button"
+                  onClick={handleOpenAddModal}
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded bg-tertiary text-on-tertiary font-label text-label-md hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 transition-colors duration-state-change whitespace-nowrap shrink-0 shadow-xs cursor-pointer"
+                >
+                  <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
+                    add
+                  </span>
+                  <span>Add New Client</span>
+                </button>
+              </div>
             </div>
 
             <div className="w-full overflow-hidden">

@@ -77,7 +77,6 @@ const initialValuations = [
 
 export default function CompanyValuationsPage() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('All Status');
 
   useEffect(() => {
@@ -85,16 +84,7 @@ export default function CompanyValuationsPage() {
   }, []);
 
   const filteredValuations = initialValuations.filter((item) => {
-    const query = searchTerm.trim().toLowerCase();
-    const matchesSearch =
-      !query ||
-      item.code.toLowerCase().includes(query) ||
-      item.property.toLowerCase().includes(query) ||
-      item.client.toLowerCase().includes(query) ||
-      item.landType.toLowerCase().includes(query);
-    const matchesStatus =
-      statusFilter === 'All Status' || item.status.toLowerCase() === statusFilter.toLowerCase();
-    return matchesSearch && matchesStatus;
+    return statusFilter === 'All Status' || item.status.toLowerCase() === statusFilter.toLowerCase();
   });
 
   const getStatusBadge = (status) => {
@@ -141,48 +131,29 @@ export default function CompanyValuationsPage() {
                 </span>
               </div>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5 w-full lg:w-auto shrink-0">
-                {/* Quick-search input */}
-                <div className="relative w-full sm:w-56 xl:w-64">
-                  <span
-                    aria-hidden="true"
-                    className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-title-md select-none"
-                  >
-                    search
-                  </span>
-                  <input
-                    type="search"
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                    placeholder="Search ID, Survey No., or Client..."
-                    className="w-full rounded border border-outline-variant bg-surface pl-9 pr-3 py-2 font-body text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+              <div className="flex items-center gap-2 sm:gap-2.5 w-full sm:w-auto shrink-0">
+                {/* Searchable Status Filter Dropdown */}
+                <div className="w-36 shrink-0">
+                  <SearchableSelect
+                    value={statusFilter}
+                    onChange={(val) => setStatusFilter(val)}
+                    options={statusFilterOptions}
+                    placeholder="All Status"
+                    searchPlaceholder="Search status..."
+                    ariaLabel="Filter by Status"
                   />
                 </div>
 
-                <div className="flex items-center gap-2 sm:gap-2.5 w-full sm:w-auto">
-                  {/* Searchable Status Filter Dropdown */}
-                  <div className="w-36 shrink-0">
-                    <SearchableSelect
-                      value={statusFilter}
-                      onChange={(val) => setStatusFilter(val)}
-                      options={statusFilterOptions}
-                      placeholder="All Status"
-                      searchPlaceholder="Search status..."
-                      ariaLabel="Filter by Status"
-                    />
-                  </div>
-
-                  {/* Prominent Emerald Green + Add New Valuation Button */}
-                  <Link
-                    to="/company-admin/valuation/new"
-                    className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded bg-tertiary text-on-tertiary font-label text-label-md hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 transition-colors duration-state-change whitespace-nowrap shrink-0 shadow-xs"
-                  >
-                    <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
-                      add
-                    </span>
-                    <span>Add New Valuation</span>
-                  </Link>
-                </div>
+                {/* Prominent Emerald Green + Add New Valuation Button */}
+                <Link
+                  to="/company-admin/valuation/new"
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded bg-tertiary text-on-tertiary font-label text-label-md hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 transition-colors duration-state-change whitespace-nowrap shrink-0 shadow-xs"
+                >
+                  <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
+                    add
+                  </span>
+                  <span>Add New Valuation</span>
+                </Link>
               </div>
             </div>
 
