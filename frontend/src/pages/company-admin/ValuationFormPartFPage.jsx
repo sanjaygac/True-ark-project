@@ -160,7 +160,7 @@ export default function ValuationFormPartFPage() {
         <div className="flex-1 min-w-0 flex flex-col overflow-y-auto overflow-x-hidden">
         {/* Top Sticky Header */}
         <header className="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant shadow-xs shrink-0">
-          <div className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 xl:px-8 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 xl:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
               <button
                 type="button"
@@ -173,11 +173,11 @@ export default function ValuationFormPartFPage() {
 
               <Link
                 to={`/company-admin/valuation/new/part-d-e?bank=${encodeURIComponent(bankName)}`}
-                className="inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface-container-lowest text-primary glow-hover-green transition-colors cursor-pointer shrink-0"
+                className="inline-flex items-center justify-center w-8 h-8 rounded border border-outline-variant bg-surface-container-lowest text-primary glow-hover-green transition-colors cursor-pointer shrink-0"
                 title="Previous: Part D & E Amenities"
                 aria-label="Previous: Part D and E Amenities"
               >
-                <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+                <span className="material-symbols-outlined text-[17px]">arrow_back</span>
               </Link>
 
               <div className="min-w-0">
@@ -192,11 +192,11 @@ export default function ValuationFormPartFPage() {
               id="save-draft-btn"
               type="button"
               onClick={handleSaveDraft}
-              className={`inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change cursor-pointer shrink-0 ${draftSaved ? 'text-secondary border-secondary' : 'text-primary'}`}
+              className={`inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change cursor-pointer shrink-0 ${draftSaved ? 'text-secondary border-secondary' : 'text-primary'}`}
               title={draftSaved ? 'Draft Saved' : 'Save Draft'}
               aria-label={draftSaved ? 'Draft Saved' : 'Save Draft'}
             >
-              <span className="material-symbols-outlined text-[18px]">
+              <span className="material-symbols-outlined text-[17px]">
                 {draftSaved ? 'check_circle' : 'save'}
               </span>
             </button>
@@ -205,20 +205,20 @@ export default function ValuationFormPartFPage() {
               id="preview-doc-btn"
               type="button"
               onClick={() => setShowWordPreview(true)}
-              className="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-white hover:bg-primary/90 transition-colors duration-state-change cursor-pointer shadow-xs shrink-0"
+              className="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-white hover:bg-primary/90 transition-colors duration-state-change cursor-pointer shadow-xs shrink-0"
               title="Preview Document"
               aria-label="Preview Document"
             >
-              <span className="material-symbols-outlined text-[16px]">visibility</span>
+              <span className="material-symbols-outlined text-[15px]">visibility</span>
             </button>
 
             <button
               type="button"
               onClick={handleProceedDeclaration}
-              className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 sm:px-4 rounded bg-tertiary text-on-tertiary font-label text-label-md hover:opacity-95 transition-colors duration-state-change whitespace-nowrap cursor-pointer shadow-xs"
+              className="inline-flex items-center justify-center gap-1.5 h-8 px-3 sm:px-3.5 rounded bg-tertiary text-on-tertiary font-label text-label-md hover:opacity-95 transition-colors duration-state-change whitespace-nowrap cursor-pointer shadow-xs"
             >
               <span>Next</span>
-              <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+              <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
             </button>
           </div>
         </div>
