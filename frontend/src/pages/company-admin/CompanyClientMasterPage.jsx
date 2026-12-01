@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSidebar';
 import SearchableSelect from '../../components/common/SearchableSelect';
 import ActionMenu from '../../components/common/ActionMenu';
@@ -33,6 +33,7 @@ const truncateText = (text, maxLength = 15) => {
 
 export default function CompanyClientMasterPage() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const workspaceRef = useRef(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('All Status');
   const [clients, setClients] = useState(() => getStoredClients());
@@ -130,7 +131,9 @@ export default function CompanyClientMasterPage() {
       status: 'Verified',
       notes: '',
     });
+    setIsEditModalOpen(false);
     setIsAddModalOpen(true);
+    workspaceRef.current?.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   const handleOpenEditModal = (client) => {
@@ -150,7 +153,15 @@ export default function CompanyClientMasterPage() {
       status: client.status || 'Verified',
       notes: client.notes || '',
     });
+    setIsAddModalOpen(false);
     setIsEditModalOpen(true);
+    workspaceRef.current?.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
+  const handleCloseClientForm = () => {
+    setIsAddModalOpen(false);
+    setIsEditModalOpen(false);
+    workspaceRef.current?.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   const handleOpenViewModal = (client) => {
@@ -274,13 +285,327 @@ export default function CompanyClientMasterPage() {
     showToast(`Client ${selectedClient.code} updated successfully!`);
   };
 
+  const isEditMode = Boolean(isEditModalOpen && selectedClient);
+  const isFormViewOpen = isAddModalOpen || isEditMode;
+
   return (
     <div className="h-screen flex bg-surface text-on-surface font-body antialiased overflow-hidden relative">
       {/* Left Sidebar (Company Admin Portal) */}
       <CompanyAdminSidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-      {/* Main Workspace */}
-      <div className="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto overflow-x-hidden">
+      {/* Main Workspace (Right-side Full Screen for List or Form; expands cleanly when Sidebar collapses) */}
+      <div
+        ref={workspaceRef}
+        className="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto overflow-x-hidden"
+      >
+        {/* Toast Feedback */}
+        {toastMessage && (
+          <div className="fixed top-4 right-4 z-50 bg-secondary text-on-secondary px-4 py-2.5 rounded shadow-lg text-[13px] font-medium flex items-center gap-2 animate-in fade-in slide-in-from-top duration-200">
+            <span className="material-symbols-outlined text-[18px]">check_circle</span>
+            <span>{toastMessage}</span>
+          </div>
+        )}
+
+        {isFormViewOpen ? (
+          <>
+            {/* Sticky Contextual Form Header */}
+            <header className="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-5 lg:px-6 2xl:px-8 py-3 shrink-0">
+              <div className="max-w-[1600px] w-full mx-auto flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <button
+                    type="button"
+                    onClick={() => setSidebarOpen((prev) => !prev)}
+                    className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change shrink-0 cursor-pointer"
+                    aria-label="Open sidebar menu"
+                  >
+                    <span className="material-symbols-outlined text-[20px]">menu</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleCloseClientForm}
+                    className="inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface-container-lowest text-primary glow-hover-green transition-colors cursor-pointer shrink-0"
+                    title="Back to Client Master"
+                    aria-label="Back to Client Master"
+                  >
+                    <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+                  </button>
+                  <span className="w-9 h-9 rounded-md bg-primary-container text-primary hidden sm:flex items-center justify-center shrink-0">
+                    <span className="material-symbols-outlined text-[20px]">
+                      {isEditMode ? 'edit' : 'person_add'}
+                    </span>
+                  </span>
+                  <div className="min-w-0">
+                    <h1 className="font-headline text-[15px] sm:text-[16px] lg:text-[17px] font-semibold text-primary truncate">
+                      {isEditMode ? ('Edit Client — ' + selectedClient.code) : 'Add New Client Record'}
+                    </h1>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={handleCloseClientForm}
+                    className="h-9 px-4 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md hover:bg-surface-container-low transition-colors cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    form="client-record-form"
+                    className={[
+                      'h-9 inline-flex items-center gap-1.5 px-4 rounded font-label text-label-md hover:opacity-95 font-semibold transition-opacity shadow-xs cursor-pointer',
+                      isEditMode ? 'bg-primary text-white' : 'bg-tertiary text-on-tertiary',
+                    ].join(' ')}
+                  >
+                    <span className="material-symbols-outlined text-[18px]">
+                      {isEditMode ? 'save' : 'check'}
+                    </span>
+                    <span>{isEditMode ? 'Update Client Record' : 'Save Client Record'}</span>
+                  </button>
+                </div>
+              </div>
+            </header>
+
+            {/* Full Right-Side Client Form Canvas */}
+            <main className="p-3 sm:p-5 lg:p-6 2xl:p-8 flex-1 flex flex-col gap-4 max-w-[1600px] w-full mx-auto min-w-0">
+              <form
+                id="client-record-form"
+                onSubmit={isEditMode ? handleSaveEditClient : handleSaveNewClient}
+                className="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-xs p-4 sm:p-6 xl:p-7 flex flex-col gap-5 w-full"
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
+                  <div className="sm:col-span-2 xl:col-span-1">
+                    <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+                      Client / Entity Name <span className="text-red-600 font-bold">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. Raghavan Nair or Sri Lakshmi Developers"
+                      value={formData.clientName}
+                      onChange={(e) => setFormData({ ...formData, clientName: e.target.value })}
+                      className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+                      Client Type <span className="text-red-600 font-bold">*</span>
+                    </label>
+                    <SearchableSelect
+                      value={formData.clientType}
+                      onChange={(val) => setFormData({ ...formData, clientType: val })}
+                      options={[
+                        'Individual',
+                        'Corporate / Pvt Ltd',
+                        'Partnership Firm',
+                        'Proprietorship',
+                        'Builder / Developer',
+                        'Trust / Society',
+                      ]}
+                      searchable={false}
+                      ariaLabel="Client Type"
+                      triggerClassName="!bg-surface text-body-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+                      Verification Status
+                    </label>
+                    <SearchableSelect
+                      value={formData.status}
+                      onChange={(val) => setFormData({ ...formData, status: val })}
+                      options={['Verified', 'In Review', 'Draft']}
+                      searchable={false}
+                      ariaLabel="Verification Status"
+                      triggerClassName="!bg-surface text-body-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+                      Phone / Mobile Number <span className="text-red-600 font-bold">*</span>
+                    </label>
+                    <div className="relative">
+                      <span className="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-outline text-[18px]">
+                        call
+                      </span>
+                      <input
+                        type="tel"
+                        required
+                        placeholder="e.g. +91 9841044219"
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: formatPhoneInput(e.target.value) })}
+                        className="w-full rounded border border-outline-variant bg-surface pl-9 pr-3 py-2 font-mono text-[13px] text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+                      Email Address
+                    </label>
+                    <div className="relative">
+                      <span className="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-outline text-[18px]">
+                        mail
+                      </span>
+                      <input
+                        type="email"
+                        placeholder="e.g. client@example.com"
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        className="w-full rounded border border-outline-variant bg-surface pl-9 pr-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+                      PAN Number <span className="text-red-600 font-bold">*</span>
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="text"
+                        required
+                        maxLength={10}
+                        placeholder="e.g. ABCDE1234F"
+                        value={formData.panNumber}
+                        onChange={(e) => setFormData({ ...formData, panNumber: formatPanInput(e.target.value) })}
+                        className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-mono text-[13px] text-primary font-bold uppercase tracking-wider focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                      />
+                      <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 text-[11px] font-mono">
+                        10 CHARS
+                      </span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+                      Aadhaar Number {formData.clientType === 'Individual' && <span className="text-red-600 font-bold">*</span>}
+                      <span className="text-gray-400 font-normal ml-1">(12 Digits)</span>
+                    </label>
+                    <input
+                      type="text"
+                      maxLength={14}
+                      placeholder="e.g. 1234 5678 9012"
+                      value={formData.aadharNumber}
+                      onChange={(e) => setFormData({ ...formData, aadharNumber: formatAadhaarInput(e.target.value) })}
+                      className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-mono text-[13px] text-on-surface tracking-wider focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                    />
+                  </div>
+
+                  <div className="sm:col-span-2">
+                    <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+                      Postal Address <span className="text-red-600 font-bold">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. Plot No. 14, Sri Sai Nagar Main Road, Kelambakkam"
+                      value={formData.address}
+                      onChange={(e) => setFormData({ ...formData, address: e.target.value })}
+                      className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+                      City / District <span className="text-red-600 font-bold">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. Chengalpattu or Chennai"
+                      value={formData.city}
+                      onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                      className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+                      State <span className="text-red-600 font-bold">*</span>
+                    </label>
+                    <SearchableSelect
+                      value={formData.state}
+                      onChange={(val) => setFormData({ ...formData, state: val })}
+                      options={stateOptions}
+                      searchPlaceholder="Search state..."
+                      ariaLabel="State"
+                      triggerClassName="!bg-surface text-body-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+                      Pincode <span className="text-red-600 font-bold">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      maxLength={6}
+                      placeholder="e.g. 603103"
+                      value={formData.pincode}
+                      onChange={(e) => setFormData({ ...formData, pincode: e.target.value.replace(/\D/g, '').slice(0, 6) })}
+                      className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-mono text-[13px] text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+                      GSTIN <span className="text-gray-400 font-normal">(Optional for firms)</span>
+                    </label>
+                    <input
+                      type="text"
+                      maxLength={15}
+                      placeholder="e.g. 33AAACL7781E1Z8"
+                      value={formData.gstin}
+                      onChange={(e) => setFormData({ ...formData, gstin: e.target.value.toUpperCase() })}
+                      className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-mono text-[13px] text-on-surface uppercase focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                    />
+                  </div>
+
+                  <div className="sm:col-span-2">
+                    <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+                      Notes &amp; Valuation Reference
+                    </label>
+                    <textarea
+                      rows={2}
+                      placeholder="e.g. Borrower for Mortgage / Collateral Security valuation..."
+                      value={formData.notes}
+                      onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                      className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-outline-variant flex items-center justify-end gap-2.5">
+                  <button
+                    type="button"
+                    onClick={handleCloseClientForm}
+                    className="px-4 py-2 rounded border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-low transition-colors cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className={[
+                      'inline-flex items-center gap-1.5 px-4 py-2 rounded font-label text-label-md hover:opacity-95 font-semibold transition-opacity shadow-xs cursor-pointer',
+                      isEditMode ? 'bg-primary text-white' : 'bg-tertiary text-on-tertiary',
+                    ].join(' ')}
+                  >
+                    <span className="material-symbols-outlined text-[18px]">
+                      {isEditMode ? 'save' : 'check'}
+                    </span>
+                    <span>{isEditMode ? 'Update Client Record' : 'Save Client Record'}</span>
+                  </button>
+                </div>
+              </form>
+            </main>
+          </>
+        ) : (
+          <>
         {/* Top Action Bar (Exact Layout & Spacing as Valuation Page) */}
         <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-5 lg:px-6 2xl:px-8 py-3.5 shrink-0">
           <div className="max-w-[1760px] w-full mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
@@ -345,15 +670,7 @@ export default function CompanyClientMasterPage() {
           </div>
         </header>
 
-        {/* Toast Feedback */}
-        {toastMessage && (
-          <div className="fixed top-4 right-4 z-50 bg-secondary text-on-secondary px-4 py-2.5 rounded shadow-lg text-[13px] font-medium flex items-center gap-2 animate-in fade-in slide-in-from-top duration-200">
-            <span className="material-symbols-outlined text-[18px]">check_circle</span>
-            <span>{toastMessage}</span>
-          </div>
-        )}
-
-        <main className="p-3 sm:p-4 lg:p-5 2xl:p-6 flex-1 flex flex-col gap-3 max-w-[1760px] w-full mx-auto min-w-0">
+<main className="p-3 sm:p-4 lg:p-5 2xl:p-6 flex-1 flex flex-col gap-3 max-w-[1760px] w-full mx-auto min-w-0">
           {/* Clients Table Card (Exact Proportions & Clean Single-Line Cells as Valuation Table) */}
           <section className="bg-surface-container-lowest border border-outline-variant rounded-md shadow-sm overflow-hidden">
             <div className="px-3.5 sm:px-4 py-3 border-b border-outline-variant flex flex-wrap items-center justify-between gap-3">
@@ -476,495 +793,9 @@ export default function CompanyClientMasterPage() {
             </div>
           </section>
         </main>
+          </>
+        )}
       </div>
-
-      {/* ========================================================================= */}
-      {/* ADD NEW CLIENT MODAL                                                      */}
-      {/* ========================================================================= */}
-      {isAddModalOpen && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-200">
-          <div className="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-2xl xl:max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col my-auto">
-            <div className="px-5 py-4 border-b border-outline-variant flex items-center justify-between sticky top-0 bg-surface-container-lowest z-10">
-              <div className="flex items-center gap-3">
-                <span className="w-9 h-9 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-[20px]">person_add</span>
-                </span>
-                <div>
-                  <h3 className="font-headline text-headline-sm text-primary font-semibold">
-                    Add New Client Record
-                  </h3>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsAddModalOpen(false)}
-                className="w-8 h-8 rounded hover:bg-surface-container-low text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center cursor-pointer"
-                aria-label="Close modal"
-              >
-                <span className="material-symbols-outlined text-[20px]">close</span>
-              </button>
-            </div>
-
-            <form onSubmit={handleSaveNewClient} className="p-5 flex flex-col gap-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="sm:col-span-2">
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Client / Entity Name <span className="text-red-600 font-bold">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g. Raghavan Nair or Sri Lakshmi Developers"
-                    value={formData.clientName}
-                    onChange={(e) => setFormData({ ...formData, clientName: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Client Type <span className="text-red-600 font-bold">*</span>
-                  </label>
-                  <SearchableSelect
-                    value={formData.clientType}
-                    onChange={(val) => setFormData({ ...formData, clientType: val })}
-                    options={[
-                      'Individual',
-                      'Corporate / Pvt Ltd',
-                      'Partnership Firm',
-                      'Proprietorship',
-                      'Builder / Developer',
-                      'Trust / Society',
-                    ]}
-                    searchable={false}
-                    ariaLabel="Client Type"
-                    triggerClassName="!bg-surface text-body-sm"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Verification Status
-                  </label>
-                  <SearchableSelect
-                    value={formData.status}
-                    onChange={(val) => setFormData({ ...formData, status: val })}
-                    options={['Verified', 'In Review', 'Draft']}
-                    searchable={false}
-                    ariaLabel="Verification Status"
-                    triggerClassName="!bg-surface text-body-sm"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Phone / Mobile Number <span className="text-red-600 font-bold">*</span>
-                  </label>
-                  <div className="relative">
-                    <span className="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-outline text-[18px]">
-                      call
-                    </span>
-                    <input
-                      type="tel"
-                      required
-                      placeholder="e.g. +91 9841044219"
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: formatPhoneInput(e.target.value) })}
-                      className="w-full rounded border border-outline-variant bg-surface pl-9 pr-3 py-2 font-mono text-[13px] text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Email Address
-                  </label>
-                  <div className="relative">
-                    <span className="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-outline text-[18px]">
-                      mail
-                    </span>
-                    <input
-                      type="email"
-                      placeholder="e.g. client@example.com"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full rounded border border-outline-variant bg-surface pl-9 pr-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    PAN Number <span className="text-red-600 font-bold">*</span>
-                  </label>
-                  <div className="relative">
-                    <input
-                      type="text"
-                      required
-                      maxLength={10}
-                      placeholder="e.g. ABCDE1234F"
-                      value={formData.panNumber}
-                      onChange={(e) => setFormData({ ...formData, panNumber: formatPanInput(e.target.value) })}
-                      className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-mono text-[13px] text-primary font-bold uppercase tracking-wider focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                    />
-                    <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 text-[11px] font-mono">
-                      10 CHARS
-                    </span>
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Aadhaar Number {formData.clientType === 'Individual' && <span className="text-red-600 font-bold">*</span>}
-                    <span className="text-gray-400 font-normal ml-1">(12 Digits)</span>
-                  </label>
-                  <input
-                    type="text"
-                    maxLength={14}
-                    placeholder="e.g. 1234 5678 9012"
-                    value={formData.aadharNumber}
-                    onChange={(e) => setFormData({ ...formData, aadharNumber: formatAadhaarInput(e.target.value) })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-mono text-[13px] text-on-surface tracking-wider focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Postal Address <span className="text-red-600 font-bold">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g. Plot No. 14, Sri Sai Nagar Main Road, Kelambakkam"
-                    value={formData.address}
-                    onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    City / District <span className="text-red-600 font-bold">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g. Chengalpattu or Chennai"
-                    value={formData.city}
-                    onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    State <span className="text-red-600 font-bold">*</span>
-                  </label>
-                  <SearchableSelect
-                    value={formData.state}
-                    onChange={(val) => setFormData({ ...formData, state: val })}
-                    options={stateOptions}
-                    searchPlaceholder="Search state..."
-                    ariaLabel="State"
-                    triggerClassName="!bg-surface text-body-sm"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Pincode <span className="text-red-600 font-bold">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    maxLength={6}
-                    placeholder="e.g. 603103"
-                    value={formData.pincode}
-                    onChange={(e) => setFormData({ ...formData, pincode: e.target.value.replace(/\D/g, '').slice(0, 6) })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-mono text-[13px] text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    GSTIN <span className="text-gray-400 font-normal">(Optional for firms)</span>
-                  </label>
-                  <input
-                    type="text"
-                    maxLength={15}
-                    placeholder="e.g. 33AAACL7781E1Z8"
-                    value={formData.gstin}
-                    onChange={(e) => setFormData({ ...formData, gstin: e.target.value.toUpperCase() })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-mono text-[13px] text-on-surface uppercase focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Notes &amp; Valuation Reference
-                  </label>
-                  <textarea
-                    rows={2}
-                    placeholder="e.g. Borrower for Mortgage / Collateral Security valuation..."
-                    value={formData.notes}
-                    onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div className="pt-3 border-t border-outline-variant flex items-center justify-end gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setIsAddModalOpen(false)}
-                  className="px-4 py-2 rounded border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-low transition-colors cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-tertiary text-on-tertiary font-label text-label-md hover:opacity-95 font-semibold transition-opacity shadow-xs cursor-pointer"
-                >
-                  <span className="material-symbols-outlined text-[18px]">check</span>
-                  <span>Save Client Record</span>
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* ========================================================================= */}
-      {/* EDIT CLIENT MODAL                                                         */}
-      {/* ========================================================================= */}
-      {isEditModalOpen && selectedClient && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-200">
-          <div className="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-2xl xl:max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col my-auto">
-            <div className="px-5 py-4 border-b border-outline-variant flex items-center justify-between sticky top-0 bg-surface-container-lowest z-10">
-              <div className="flex items-center gap-3">
-                <span className="w-9 h-9 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-[20px]">edit</span>
-                </span>
-                <div>
-                  <h3 className="font-headline text-headline-sm text-primary font-semibold">
-                    Edit Client — {selectedClient.code}
-                  </h3>
-                  <p className="font-body text-body-xs text-on-surface-variant">
-                    Update borrower KYC particulars, phone, PAN, Aadhaar, and address details.
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsEditModalOpen(false)}
-                className="w-8 h-8 rounded hover:bg-surface-container-low text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center cursor-pointer"
-              >
-                <span className="material-symbols-outlined text-[20px]">close</span>
-              </button>
-            </div>
-
-            <form onSubmit={handleSaveEditClient} className="p-5 flex flex-col gap-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="sm:col-span-2">
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Client / Entity Name <span className="text-red-600 font-bold">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.clientName}
-                    onChange={(e) => setFormData({ ...formData, clientName: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Client Type
-                  </label>
-                  <SearchableSelect
-                    value={formData.clientType}
-                    onChange={(val) => setFormData({ ...formData, clientType: val })}
-                    options={[
-                      'Individual',
-                      'Corporate / Pvt Ltd',
-                      'Partnership Firm',
-                      'Proprietorship',
-                      'Builder / Developer',
-                      'Trust / Society',
-                    ]}
-                    searchable={false}
-                    ariaLabel="Client Type"
-                    triggerClassName="!bg-surface text-body-sm"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Verification Status
-                  </label>
-                  <SearchableSelect
-                    value={formData.status}
-                    onChange={(val) => setFormData({ ...formData, status: val })}
-                    options={['Verified', 'In Review', 'Draft']}
-                    searchable={false}
-                    ariaLabel="Verification Status"
-                    triggerClassName="!bg-surface text-body-sm"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Phone / Mobile Number <span className="text-red-600 font-bold">*</span>
-                  </label>
-                  <input
-                    type="tel"
-                    required
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: formatPhoneInput(e.target.value) })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-mono text-[13px] text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Email Address
-                  </label>
-                  <input
-                    type="email"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    PAN Number <span className="text-red-600 font-bold">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    maxLength={10}
-                    value={formData.panNumber}
-                    onChange={(e) => setFormData({ ...formData, panNumber: formatPanInput(e.target.value) })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-mono text-[13px] text-primary font-bold uppercase focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Aadhaar Number
-                  </label>
-                  <input
-                    type="text"
-                    maxLength={14}
-                    value={formData.aadharNumber}
-                    onChange={(e) => setFormData({ ...formData, aadharNumber: formatAadhaarInput(e.target.value) })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-mono text-[13px] text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Postal Address <span className="text-red-600 font-bold">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.address}
-                    onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    City / District <span className="text-red-600 font-bold">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.city}
-                    onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    State
-                  </label>
-                  <SearchableSelect
-                    value={formData.state}
-                    onChange={(val) => setFormData({ ...formData, state: val })}
-                    options={stateOptions}
-                    searchPlaceholder="Search state..."
-                    ariaLabel="State"
-                    triggerClassName="!bg-surface text-body-sm"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Pincode <span className="text-red-600 font-bold">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    maxLength={6}
-                    value={formData.pincode}
-                    onChange={(e) => setFormData({ ...formData, pincode: e.target.value.replace(/\D/g, '').slice(0, 6) })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-mono text-[13px] text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    GSTIN
-                  </label>
-                  <input
-                    type="text"
-                    maxLength={15}
-                    value={formData.gstin}
-                    onChange={(e) => setFormData({ ...formData, gstin: e.target.value.toUpperCase() })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-mono text-[13px] text-on-surface uppercase focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Notes &amp; Valuation Reference
-                  </label>
-                  <textarea
-                    rows={2}
-                    value={formData.notes}
-                    onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div className="pt-3 border-t border-outline-variant flex items-center justify-end gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setIsEditModalOpen(false)}
-                  className="px-4 py-2 rounded border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-low transition-colors cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-primary text-white font-label text-label-md hover:bg-primary/90 font-semibold transition-colors shadow-xs cursor-pointer"
-                >
-                  <span className="material-symbols-outlined text-[18px]">save</span>
-                  <span>Update Client Record</span>
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
 
       {/* ========================================================================= */}
       {/* VIEW CLIENT DETAILS MODAL                                                 */}

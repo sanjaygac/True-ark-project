@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSidebar';
 import SearchableSelect from '../../components/common/SearchableSelect';
 import ActionMenu from '../../components/common/ActionMenu';
@@ -24,6 +24,7 @@ const typeFilterOptions = [
 
 export default function CompanyPropertyMasterPage() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const workspaceRef = useRef(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('All Status');
   const [typeFilter, setTypeFilter] = useState('All Types');
@@ -143,7 +144,9 @@ export default function CompanyPropertyMasterPage() {
       dimensions: JSON.parse(JSON.stringify(DEFAULT_DIMENSIONS)),
     });
     setGeoNotice('');
+    setIsEditModalOpen(false);
     setIsAddModalOpen(true);
+    workspaceRef.current?.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   const handleOpenEditModal = (prop) => {
@@ -181,7 +184,15 @@ export default function CompanyPropertyMasterPage() {
           : JSON.parse(JSON.stringify(DEFAULT_DIMENSIONS)),
     });
     setGeoNotice('');
+    setIsAddModalOpen(false);
     setIsEditModalOpen(true);
+    workspaceRef.current?.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
+  const handleClosePropertyForm = () => {
+    setIsAddModalOpen(false);
+    setIsEditModalOpen(false);
+    workspaceRef.current?.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   const handleSelectClientFromMaster = (client) => {
@@ -394,9 +405,9 @@ export default function CompanyPropertyMasterPage() {
   });
 
   const renderPropertyFormFields = () => (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
       {/* Client Selection from Client Master */}
-      <div className="sm:col-span-2">
+      <div className="sm:col-span-2 xl:col-span-3">
         <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
           Client (Client Master) <span className="text-red-600 font-bold">*</span>
         </label>
@@ -436,7 +447,7 @@ export default function CompanyPropertyMasterPage() {
       </div>
 
       {/* Property / Survey No. */}
-      <div className="sm:col-span-2">
+      <div className="sm:col-span-2 xl:col-span-1">
         <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
           Property / Survey No. <span className="text-red-600 font-bold">*</span>
         </label>
@@ -537,7 +548,7 @@ export default function CompanyPropertyMasterPage() {
       </div>
 
       {geoNotice && (
-        <div className="sm:col-span-2 text-[12px] font-medium text-primary flex items-center gap-1.5 -mt-1">
+        <div className="sm:col-span-2 xl:col-span-3 text-[12px] font-medium text-primary flex items-center gap-1.5 -mt-1">
           <span className="material-symbols-outlined text-[16px]">info</span>
           <span>{geoNotice}</span>
         </div>
@@ -613,7 +624,7 @@ export default function CompanyPropertyMasterPage() {
       </div>
 
       {/* Postal Address of Property */}
-      <div className="sm:col-span-2">
+      <div className="sm:col-span-2 xl:col-span-3">
         <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
           Postal Address of Property
           <span className="text-gray-400 font-normal ml-1">(Autofilled from Lat &amp; Long)</span>
@@ -671,7 +682,7 @@ export default function CompanyPropertyMasterPage() {
       </div>
 
       {/* Landmark */}
-      <div>
+      <div className="sm:col-span-1 xl:col-span-3">
         <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
           Landmark &amp; Connectivity Notes
         </label>
@@ -685,7 +696,7 @@ export default function CompanyPropertyMasterPage() {
       </div>
 
       {/* Site Dimensions Comparison Table */}
-      <div className="sm:col-span-2 rounded-lg border border-outline-variant bg-surface-container-low/40 p-3.5 space-y-3">
+      <div className="sm:col-span-2 xl:col-span-3 rounded-lg border border-outline-variant bg-surface-container-low/40 p-3.5 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="w-7 h-7 rounded bg-primary/10 text-primary flex items-center justify-center shrink-0">
@@ -760,13 +771,122 @@ export default function CompanyPropertyMasterPage() {
     </div>
   );
 
+  const isEditMode = Boolean(isEditModalOpen && selectedProperty);
+  const isFormViewOpen = isAddModalOpen || isEditMode;
+
   return (
     <div className="h-screen flex bg-surface text-on-surface font-body antialiased overflow-hidden relative">
       {/* Left Sidebar (Company Admin Portal) */}
       <CompanyAdminSidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-      {/* Main Workspace */}
-      <div className="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto overflow-x-hidden">
+      {/* Main Workspace (Right-side Full Screen for List or Form; expands cleanly when Sidebar collapses) */}
+      <div
+        ref={workspaceRef}
+        className="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto overflow-x-hidden"
+      >
+        {/* Toast Feedback */}
+        {toastMessage && (
+          <div className="fixed top-4 right-4 z-50 bg-secondary text-on-secondary px-4 py-2.5 rounded shadow-lg text-[13px] font-medium flex items-center gap-2 animate-in fade-in slide-in-from-top duration-200">
+            <span className="material-symbols-outlined text-[18px]">check_circle</span>
+            <span>{toastMessage}</span>
+          </div>
+        )}
+
+        {isFormViewOpen ? (
+          <>
+            {/* Sticky Contextual Form Header */}
+            <header className="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-5 lg:px-6 2xl:px-8 py-3 shrink-0">
+              <div className="max-w-[1600px] w-full mx-auto flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <button
+                    type="button"
+                    onClick={() => setSidebarOpen((prev) => !prev)}
+                    className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change shrink-0 cursor-pointer"
+                    aria-label="Open sidebar menu"
+                  >
+                    <span className="material-symbols-outlined text-[20px]">menu</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleClosePropertyForm}
+                    className="inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface-container-lowest text-primary glow-hover-green transition-colors cursor-pointer shrink-0"
+                    title="Back to Property Master"
+                    aria-label="Back to Property Master"
+                  >
+                    <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+                  </button>
+                  <span className="w-9 h-9 rounded-md bg-primary-container text-primary hidden sm:flex items-center justify-center shrink-0">
+                    <span className="material-symbols-outlined text-[20px]">
+                      {isEditMode ? 'edit_location_alt' : 'home_work'}
+                    </span>
+                  </span>
+                  <div className="min-w-0">
+                    <h1 className="font-headline text-[15px] sm:text-[16px] lg:text-[17px] font-semibold text-primary truncate">
+                      {isEditMode ? ('Edit Property Record — ' + selectedProperty.code) : 'Add New Property Record'}
+                    </h1>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={handleClosePropertyForm}
+                    className="h-9 px-4 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md hover:bg-surface-container-low transition-colors cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    form="property-record-form"
+                    className={[
+                      'h-9 inline-flex items-center gap-1.5 px-4 rounded font-label text-label-md hover:opacity-95 font-semibold transition-opacity shadow-xs cursor-pointer',
+                      isEditMode ? 'bg-primary text-white' : 'bg-tertiary text-on-tertiary',
+                    ].join(' ')}
+                  >
+                    <span className="material-symbols-outlined text-[18px]">
+                      {isEditMode ? 'save' : 'check'}
+                    </span>
+                    <span>{isEditMode ? 'Update Property Record' : 'Save Property Record'}</span>
+                  </button>
+                </div>
+              </div>
+            </header>
+
+            {/* Full Right-Side Property Form Canvas */}
+            <main className="p-3 sm:p-5 lg:p-6 2xl:p-8 flex-1 flex flex-col gap-4 max-w-[1600px] w-full mx-auto min-w-0">
+              <form
+                id="property-record-form"
+                onSubmit={isEditMode ? handleUpdateProperty : handleSaveNewProperty}
+                className="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-xs p-4 sm:p-6 xl:p-7 flex flex-col gap-5 w-full"
+              >
+                {renderPropertyFormFields()}
+
+                <div className="pt-4 border-t border-outline-variant flex items-center justify-end gap-2.5">
+                  <button
+                    type="button"
+                    onClick={handleClosePropertyForm}
+                    className="px-4 py-2 rounded border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-low transition-colors cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className={[
+                      'inline-flex items-center gap-1.5 px-4 py-2 rounded font-label text-label-md hover:opacity-95 font-semibold transition-opacity shadow-xs cursor-pointer',
+                      isEditMode ? 'bg-primary text-white' : 'bg-tertiary text-on-tertiary',
+                    ].join(' ')}
+                  >
+                    <span className="material-symbols-outlined text-[18px]">
+                      {isEditMode ? 'save' : 'check'}
+                    </span>
+                    <span>{isEditMode ? 'Update Property Record' : 'Save Property Record'}</span>
+                  </button>
+                </div>
+              </form>
+            </main>
+          </>
+        ) : (
+          <>
         {/* Top Action Bar (Exact Styling as Valuation Page) */}
         <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-5 lg:px-6 2xl:px-8 py-3.5 shrink-0">
           <div className="max-w-[1760px] w-full mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
@@ -843,15 +963,7 @@ export default function CompanyPropertyMasterPage() {
           </div>
         </header>
 
-        {/* Toast Feedback */}
-        {toastMessage && (
-          <div className="fixed top-4 right-4 z-50 bg-secondary text-on-secondary px-4 py-2.5 rounded shadow-lg text-[13px] font-medium flex items-center gap-2 animate-in fade-in slide-in-from-top duration-200">
-            <span className="material-symbols-outlined text-[18px]">check_circle</span>
-            <span>{toastMessage}</span>
-          </div>
-        )}
-
-        <main className="p-3 sm:p-4 lg:p-5 2xl:p-6 flex-1 flex flex-col gap-3 max-w-[1760px] w-full mx-auto min-w-0">
+<main className="p-3 sm:p-4 lg:p-5 2xl:p-6 flex-1 flex flex-col gap-3 max-w-[1760px] w-full mx-auto min-w-0">
           {/* Properties Table Card */}
           <section className="bg-surface-container-lowest border border-outline-variant rounded-md shadow-sm overflow-hidden">
             <div className="px-3.5 sm:px-4 py-3 border-b border-outline-variant flex flex-wrap items-center justify-between gap-3">
@@ -964,123 +1076,9 @@ export default function CompanyPropertyMasterPage() {
             </div>
           </section>
         </main>
+          </>
+        )}
       </div>
-
-      {/* ========================================================================= */}
-      {/* ADD NEW PROPERTY MODAL (Unified Client Master Form UI)                    */}
-      {/* ========================================================================= */}
-      {isAddModalOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-200"
-        >
-          <div
-            className="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-2xl xl:max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col my-auto"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="px-5 py-4 border-b border-outline-variant flex items-center justify-between sticky top-0 bg-surface-container-lowest z-10">
-              <div className="flex items-center gap-3">
-                <span className="w-9 h-9 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-[20px]">home_work</span>
-                </span>
-                <div>
-                  <h3 className="font-headline text-headline-sm text-primary font-semibold">
-                    Add New Property Record
-                  </h3>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsAddModalOpen(false)}
-                className="w-8 h-8 rounded hover:bg-surface-container-low text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center cursor-pointer"
-                aria-label="Close modal"
-              >
-                <span className="material-symbols-outlined text-[20px]">close</span>
-              </button>
-            </div>
-
-            <form onSubmit={handleSaveNewProperty} className="p-5 flex flex-col gap-4">
-              {renderPropertyFormFields()}
-
-              <div className="pt-3 border-t border-outline-variant flex items-center justify-end gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setIsAddModalOpen(false)}
-                  className="px-4 py-2 rounded border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-low transition-colors cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-tertiary text-on-tertiary font-label text-label-md hover:opacity-95 font-semibold transition-opacity shadow-xs cursor-pointer"
-                >
-                  <span className="material-symbols-outlined text-[18px]">check</span>
-                  <span>Save Property Record</span>
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* ========================================================================= */}
-      {/* EDIT PROPERTY MODAL (Unified Client Master Form UI)                       */}
-      {/* ========================================================================= */}
-      {isEditModalOpen && selectedProperty && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-200"
-        >
-          <div
-            className="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-2xl xl:max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col my-auto"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="px-5 py-4 border-b border-outline-variant flex items-center justify-between sticky top-0 bg-surface-container-lowest z-10">
-              <div className="flex items-center gap-3">
-                <span className="w-9 h-9 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-[20px]">edit_location_alt</span>
-                </span>
-                <div>
-                  <h3 className="font-headline text-headline-sm text-primary font-semibold">
-                    Edit Property Record — {selectedProperty.code}
-                  </h3>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsEditModalOpen(false)}
-                className="w-8 h-8 rounded hover:bg-surface-container-low text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center cursor-pointer"
-                aria-label="Close modal"
-              >
-                <span className="material-symbols-outlined text-[20px]">close</span>
-              </button>
-            </div>
-
-            <form onSubmit={handleUpdateProperty} className="p-5 flex flex-col gap-4">
-              {renderPropertyFormFields()}
-
-              <div className="pt-3 border-t border-outline-variant flex items-center justify-end gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setIsEditModalOpen(false)}
-                  className="px-4 py-2 rounded border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-low transition-colors cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-primary text-white font-label text-label-md hover:bg-primary/90 font-semibold transition-colors shadow-xs cursor-pointer"
-                >
-                  <span className="material-symbols-outlined text-[18px]">save</span>
-                  <span>Update Property Record</span>
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
 
       {/* ========================================================================= */}
       {/* CLIENT MASTER PICKER MODAL                                                */}
