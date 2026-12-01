@@ -720,7 +720,7 @@ export default function ValuationFormPartAPage() {
               </label>
 
               <label className="flex flex-col gap-1.5">
-                <span className="font-label text-label-md text-on-surface">Borrower / Applicant Name</span>
+                <span className="font-label text-label-md text-on-surface">Applicant Name</span>
                 <input
                   type="text"
                   value={borrowerName}
@@ -771,13 +771,13 @@ export default function ValuationFormPartAPage() {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <span className="font-label text-label-md text-on-surface">Tenure / Ownership Type</span>
+                <span className="font-label text-label-md text-on-surface">Ownership Type</span>
                 <SearchableSelect
                   value={tenure}
                   onChange={setTenure}
                   options={['Freehold (Absolute Title)', 'Leasehold']}
                   searchable={false}
-                  ariaLabel="Tenure / Ownership Type"
+                  ariaLabel="Ownership Type"
                 />
               </div>
 
