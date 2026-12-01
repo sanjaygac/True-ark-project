@@ -200,31 +200,14 @@ export default function ValuationFormDeclarationPage() {
                 <span className="material-symbols-outlined text-[20px]">menu</span>
               </button>
 
-              <button
-                id="save-draft-btn"
-                type="button"
-                onClick={handleSaveDraft}
-                className={`inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change cursor-pointer shrink-0 ${draftSaved ? 'text-secondary border-secondary' : 'text-primary'}`}
-                title={draftSaved ? 'Draft Saved' : 'Save Draft'}
-                aria-label={draftSaved ? 'Draft Saved' : 'Save Draft'}
+              <Link
+                to={`/company-admin/valuation/new/part-f?bank=${encodeURIComponent(bankName)}`}
+                className="inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface-container-lowest text-primary glow-hover-green transition-colors cursor-pointer shrink-0"
+                title="Previous: Part F Summary"
+                aria-label="Previous: Part F Summary"
               >
-                <span className="material-symbols-outlined text-[18px]">
-                  {draftSaved ? 'check_circle' : 'save'}
-                </span>
-              </button>
-
-              <button
-                id="preview-doc-btn"
-                type="button"
-                onClick={handlePreviewWord}
-                className="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-white hover:bg-primary/90 transition-colors duration-state-change cursor-pointer shadow-xs shrink-0"
-                title="Preview Document"
-                aria-label="Preview Document"
-              >
-                <span className="material-symbols-outlined text-[16px]">visibility</span>
-              </button>
-
-              <span className="h-5 sm:h-6 w-px bg-outline-variant shrink-0 hidden sm:inline-block" aria-hidden="true" />
+                <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+              </Link>
 
               <div className="min-w-0">
                 <span className="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-mono text-[11px] sm:text-[12px] text-on-surface-variant tabular-nums">
@@ -234,14 +217,29 @@ export default function ValuationFormDeclarationPage() {
             </div>
 
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            <Link
-              to={`/company-admin/valuation/new/part-f?bank=${encodeURIComponent(bankName)}`}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface-variant glow-hover-green cursor-pointer shrink-0"
-              title="Previous: Part F Summary"
-              aria-label="Previous: Part F Summary"
+            <button
+              id="save-draft-btn"
+              type="button"
+              onClick={handleSaveDraft}
+              className={`inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change cursor-pointer shrink-0 ${draftSaved ? 'text-secondary border-secondary' : 'text-primary'}`}
+              title={draftSaved ? 'Draft Saved' : 'Save Draft'}
+              aria-label={draftSaved ? 'Draft Saved' : 'Save Draft'}
             >
-              <span className="material-symbols-outlined text-[19px]">arrow_back</span>
-            </Link>
+              <span className="material-symbols-outlined text-[18px]">
+                {draftSaved ? 'check_circle' : 'save'}
+              </span>
+            </button>
+
+            <button
+              id="preview-doc-btn"
+              type="button"
+              onClick={handlePreviewWord}
+              className="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-white hover:bg-primary/90 transition-colors duration-state-change cursor-pointer shadow-xs shrink-0"
+              title="Preview Document"
+              aria-label="Preview Document"
+            >
+              <span className="material-symbols-outlined text-[16px]">visibility</span>
+            </button>
 
             <button
               type="button"
