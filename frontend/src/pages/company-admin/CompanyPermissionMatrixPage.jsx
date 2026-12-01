@@ -308,7 +308,8 @@ export default function CompanyPermissionMatrixPage() {
       {/* Main Workspace */}
       <div className="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto overflow-x-hidden">
         {/* Top Header Bar */}
-        <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-5 lg:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 sm:gap-4 shrink-0">
+        <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-5 lg:px-6 2xl:px-8 py-3.5 shrink-0">
+          <div className="max-w-[1760px] w-full mx-auto flex flex-wrap items-center justify-between gap-3 sm:gap-4">
           <div className="flex items-start gap-2 sm:gap-2.5 min-w-0">
             <button
               type="button"
@@ -355,9 +356,10 @@ export default function CompanyPermissionMatrixPage() {
               </span>
             </button>
           </div>
+          </div>
         </header>
 
-        <main className="p-3 sm:p-4 lg:p-5 flex-1 flex flex-col gap-4 min-w-0">
+        <main className="p-3 sm:p-4 lg:p-5 2xl:p-6 flex-1 flex flex-col gap-4 max-w-[1760px] w-full mx-auto min-w-0">
           {/* Save Feedback Banner */}
           {saveBannerRole && (
             <div

@@ -31,7 +31,7 @@ export default function SaasAdminOverviewPage() {
         />
 
         {/* Main Workspace - fitted cleanly on desktop, scrollable on mobile */}
-        <main className="p-3 sm:p-3.5 lg:p-4 flex-1 flex flex-col gap-2.5 sm:gap-3 overflow-y-auto lg:overflow-hidden lg:justify-between">
+        <main className="p-3 sm:p-3.5 lg:p-5 2xl:p-6 flex-1 flex flex-col gap-2.5 sm:gap-3 xl:gap-4 overflow-y-auto lg:overflow-hidden lg:justify-between max-w-[1760px] w-full mx-auto">
           {/* Top KPI Row (4 Compact Cards) */}
           <section aria-label="Platform Key Metrics" className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 items-stretch shrink-0">
             {/* Active Organizations */}
@@ -95,7 +95,7 @@ export default function SaasAdminOverviewPage() {
               </div>
 
               {/* Crisp SVG Combo Bar & Line Chart without empty top gap */}
-              <div className="w-full h-[145px] sm:h-[155px] lg:h-[150px] flex items-center justify-center">
+              <div className="w-full h-[145px] sm:h-[155px] lg:h-[150px] xl:h-[190px] 2xl:h-[220px] flex items-center justify-center">
                 <svg
                   viewBox="0 0 580 145"
                   className="w-full h-full"
@@ -183,7 +183,7 @@ export default function SaasAdminOverviewPage() {
               </div>
 
               {/* Crisp SVG Gradient Area & Trend Chart */}
-              <div className="w-full h-[145px] sm:h-[155px] lg:h-[150px] flex items-center justify-center">
+              <div className="w-full h-[145px] sm:h-[155px] lg:h-[150px] xl:h-[190px] 2xl:h-[220px] flex items-center justify-center">
                 <svg
                   viewBox="0 0 580 145"
                   className="w-full h-full"

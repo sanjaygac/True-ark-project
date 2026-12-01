@@ -102,7 +102,8 @@ export default function CompanyAdminDashboardPage() {
       {/* Main Workspace */}
       <div className="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto">
         {/* Top Action Bar */}
-        <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-4 shrink-0">
+        <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-6 lg:px-8 2xl:px-10 py-4 shrink-0">
+          <div className="max-w-[1760px] w-full mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-4">
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -146,9 +147,10 @@ export default function CompanyAdminDashboardPage() {
               <span>Start New Valuation</span>
             </Link>
           </div>
+          </div>
         </header>
 
-        <main className="p-3 sm:p-5 lg:p-6 flex-1 flex flex-col gap-4 sm:gap-5">
+        <main className="p-3 sm:p-5 lg:p-6 2xl:p-8 flex-1 flex flex-col gap-4 sm:gap-5 2xl:gap-6 max-w-[1760px] w-full mx-auto">
           {/* KPI Summary Row (4 Cards) */}
           <section aria-label="Valuation Summary Metrics" className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 items-stretch">
             <article className="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-3 sm:p-4 shadow-sm flex flex-col justify-between gap-2">

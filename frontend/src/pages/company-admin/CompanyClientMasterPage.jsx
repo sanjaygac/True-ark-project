@@ -282,7 +282,8 @@ export default function CompanyClientMasterPage() {
       {/* Main Workspace */}
       <div className="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto overflow-x-hidden">
         {/* Top Action Bar (Exact Layout & Spacing as Valuation Page) */}
-        <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-5 lg:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 shrink-0">
+        <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-5 lg:px-6 2xl:px-8 py-3.5 shrink-0">
+          <div className="max-w-[1760px] w-full mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
             <button
               type="button"
@@ -341,6 +342,7 @@ export default function CompanyClientMasterPage() {
               </button>
             </div>
           </div>
+          </div>
         </header>
 
         {/* Toast Feedback */}
@@ -351,7 +353,7 @@ export default function CompanyClientMasterPage() {
           </div>
         )}
 
-        <main className="p-3 sm:p-4 flex-1 flex flex-col gap-3 min-w-0">
+        <main className="p-3 sm:p-4 lg:p-5 2xl:p-6 flex-1 flex flex-col gap-3 max-w-[1760px] w-full mx-auto min-w-0">
           {/* Clients Table Card (Exact Proportions & Clean Single-Line Cells as Valuation Table) */}
           <section className="bg-surface-container-lowest border border-outline-variant rounded-md shadow-sm overflow-hidden">
             <div className="px-3.5 sm:px-4 py-3 border-b border-outline-variant flex flex-wrap items-center justify-between gap-3">
@@ -481,7 +483,7 @@ export default function CompanyClientMasterPage() {
       {/* ========================================================================= */}
       {isAddModalOpen && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-200">
-          <div className="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col my-auto">
+          <div className="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-2xl xl:max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col my-auto">
             <div className="px-5 py-4 border-b border-outline-variant flex items-center justify-between sticky top-0 bg-surface-container-lowest z-10">
               <div className="flex items-center gap-3">
                 <span className="w-9 h-9 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
@@ -737,7 +739,7 @@ export default function CompanyClientMasterPage() {
       {/* ========================================================================= */}
       {isEditModalOpen && selectedClient && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-200">
-          <div className="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col my-auto">
+          <div className="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-2xl xl:max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col my-auto">
             <div className="px-5 py-4 border-b border-outline-variant flex items-center justify-between sticky top-0 bg-surface-container-lowest z-10">
               <div className="flex items-center gap-3">
                 <span className="w-9 h-9 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
@@ -969,7 +971,7 @@ export default function CompanyClientMasterPage() {
       {/* ========================================================================= */}
       {isViewModalOpen && selectedClient && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-200">
-          <div className="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-xl w-full shadow-2xl flex flex-col my-auto">
+          <div className="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-xl xl:max-w-2xl w-full shadow-2xl flex flex-col my-auto">
             <div className="px-5 py-4 border-b border-outline-variant flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <span className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">

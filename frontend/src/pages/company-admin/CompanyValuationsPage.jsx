@@ -128,7 +128,8 @@ export default function CompanyValuationsPage() {
       {/* Main Workspace */}
       <div className="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto overflow-x-hidden">
         {/* Top Action Bar */}
-        <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-5 lg:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 shrink-0">
+        <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-5 lg:px-6 2xl:px-8 py-3.5 shrink-0">
+          <div className="max-w-[1760px] w-full mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
             <button
               type="button"
@@ -182,13 +183,14 @@ export default function CompanyValuationsPage() {
                 <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
                   add
                 </span>
-                <span>Start New Valuation</span>
+                <span>Add New Valuation</span>
               </Link>
             </div>
           </div>
+          </div>
         </header>
 
-        <main className="p-3 sm:p-4 flex-1 flex flex-col gap-3 min-w-0">
+        <main className="p-3 sm:p-4 lg:p-5 2xl:p-6 flex-1 flex flex-col gap-3 max-w-[1760px] w-full mx-auto min-w-0">
           {/* Valuations Table Card */}
           <section className="bg-surface-container-lowest border border-outline-variant rounded-md shadow-sm overflow-hidden">
             <div className="px-3.5 sm:px-4 py-3 border-b border-outline-variant flex flex-wrap items-center justify-between gap-3">

@@ -143,7 +143,8 @@ export default function CompanyViewPage() {
       {/* Main Content Column */}
       <div className="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto">
         {/* Contextual Header */}
-        <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+        <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-6 lg:px-8 2xl:px-10 py-4 shrink-0">
+          <div className="max-w-[1440px] w-full mx-auto flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-col gap-1">
             <Link
               to="/saas-admin/company-master"
@@ -179,10 +180,11 @@ export default function CompanyViewPage() {
               <span>Edit Company</span>
             </Link>
           </div>
+          </div>
         </header>
 
         {/* Main Workspace */}
-        <main className="p-6 lg:p-8 flex-1 flex flex-col gap-6 max-w-6xl">
+        <main className="p-6 lg:p-8 2xl:p-10 flex-1 flex flex-col gap-6 max-w-[1440px] w-full mx-auto">
           {/* Summary Metrics Row */}
           <section aria-label="Tenant Summary Metrics" className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
             <article className="bg-surface-container-lowest border border-outline-variant rounded-md shadow-sm p-5 flex flex-col justify-between gap-2 h-full">

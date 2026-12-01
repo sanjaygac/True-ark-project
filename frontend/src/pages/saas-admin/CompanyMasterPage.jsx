@@ -141,7 +141,8 @@ export default function CompanyMasterPage() {
       {/* Main Content Column */}
       <div className="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto">
         {/* Top Header */}
-        <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-4 lg:px-5 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 sm:gap-3">
+        <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-4 lg:px-5 2xl:px-8 py-3 shrink-0">
+          <div className="max-w-[1760px] w-full mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 sm:gap-3">
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -200,10 +201,11 @@ export default function CompanyMasterPage() {
               </Link>
             </div>
           </div>
+          </div>
         </header>
 
         {/* Main Workspace */}
-        <main className="p-3 sm:p-4 flex-1 flex flex-col gap-3" ref={tableRef}>
+        <main className="p-3 sm:p-4 lg:p-5 2xl:p-6 flex-1 flex flex-col gap-3 max-w-[1760px] w-full mx-auto" ref={tableRef}>
           {/* Main Data Table Card */}
           <section className="bg-surface-container-lowest border border-outline-variant rounded-md shadow-sm overflow-visible">
             <div className="rounded-md overflow-x-auto lg:overflow-visible">

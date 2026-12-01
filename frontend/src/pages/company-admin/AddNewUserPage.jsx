@@ -97,7 +97,8 @@ export default function AddNewUserPage() {
         className="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto overflow-x-hidden"
       >
         {/* Top Contextual Header (matching compact spacing of Company & Plan Master) */}
-        <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-4 lg:px-5 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-4 lg:px-5 2xl:px-8 py-3 shrink-0">
+          <div className="max-w-[1440px] w-full mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-col gap-1 min-w-0">
             <Link
               to="/company-admin/masters/user"
@@ -147,11 +148,12 @@ export default function AddNewUserPage() {
               )}
             </button>
           </div>
+          </div>
         </header>
 
         {/* Main Workspace (same gap size as Company Master & Plan Master) */}
-        <main className="p-3 sm:p-4 flex-1 flex flex-col gap-3 min-w-0">
-          <form id="add-user-form" className="max-w-4xl flex flex-col gap-3" onSubmit={handleSubmit}>
+        <main className="p-3 sm:p-4 lg:p-5 2xl:p-6 flex-1 flex flex-col gap-3 max-w-[1440px] w-full mx-auto min-w-0">
+          <form id="add-user-form" className="w-full flex flex-col gap-3" onSubmit={handleSubmit}>
             {/* Save Feedback Banner */}
             {bannerVisible && (
               <div

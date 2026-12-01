@@ -310,7 +310,8 @@ export default function CompanyReportViewPage() {
       {/* Main Column */}
       <div className="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto">
         {/* Top Sticky Toolbar */}
-        <header className="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3 sm:gap-4 shrink-0">
+        <header className="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-6 lg:px-8 2xl:px-10 py-3.5 shrink-0">
+          <div className="max-w-[1600px] w-full mx-auto flex flex-wrap items-center justify-between gap-3 sm:gap-4">
           <div className="flex flex-col gap-1 min-w-0">
             <Link
               to="/company-admin"
@@ -385,6 +386,7 @@ export default function CompanyReportViewPage() {
               <span>{isDownloading ? 'Generating PDF...' : 'Download Official PDF'}</span>
             </button>
           </div>
+          </div>
         </header>
 
         {/* Inline Edit Inputs Bar (when Edit Inputs clicked) */}
@@ -404,7 +406,7 @@ export default function CompanyReportViewPage() {
         <main className="flex-1 py-6 sm:py-8 lg:py-10 px-3 sm:px-6 flex justify-center items-start">
           <article
             ref={reportRef}
-            className="w-full max-w-[820px] bg-surface-container-lowest border border-outline-variant rounded-sm shadow-xl shadow-shadow/10 p-6 sm:p-10 md:p-12 flex flex-col gap-8"
+            className="w-full max-w-[820px] xl:max-w-[920px] bg-surface-container-lowest border border-outline-variant rounded-sm shadow-xl shadow-shadow/10 p-6 sm:p-10 md:p-12 flex flex-col gap-8"
           >
             {/* A4 Document Header */}
             <header className="flex flex-col sm:flex-row items-start justify-between gap-6 pb-6 border-b-2 border-primary">

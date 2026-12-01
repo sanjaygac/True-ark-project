@@ -84,7 +84,8 @@ export default function AddNewCompanyPage() {
       {/* Main Content Column */}
       <div className="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto">
         {/* Contextual Header */}
-        <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+        <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-6 lg:px-8 2xl:px-10 py-4 shrink-0">
+          <div className="max-w-[1440px] w-full mx-auto flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-col gap-1">
             <Link
               to="/saas-admin/company-master"
@@ -126,11 +127,12 @@ export default function AddNewCompanyPage() {
               <span>Save Company</span>
             </button>
           </div>
+          </div>
         </header>
 
         {/* Main Form Workspace */}
-        <main className="p-6 lg:p-8 flex-1">
-          <form id="add-company-form" className="max-w-5xl flex flex-col gap-6" onSubmit={handleSubmit}>
+        <main className="p-6 lg:p-8 2xl:p-10 flex-1 max-w-[1440px] w-full mx-auto">
+          <form id="add-company-form" className="w-full flex flex-col gap-6" onSubmit={handleSubmit}>
             {/* 1. Basic Identity */}
             <section className="bg-surface-container-lowest border border-outline-variant rounded-md shadow-sm p-6 flex flex-col gap-5">
               <div className="pb-3 border-b border-outline-variant">
