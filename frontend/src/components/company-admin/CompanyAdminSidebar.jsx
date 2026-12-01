@@ -25,18 +25,29 @@ export default function CompanyAdminSidebar({ isOpen, onClose }) {
   const isMastersActive = location.pathname.startsWith('/company-admin/masters');
   const [mastersOpen, setMastersOpen] = useState(isMastersActive);
 
-  // Persistent Collapsed state for desktop
+  // Persistent Collapsed state for desktop (synced with top navbar toggle)
   const [isCollapsed, setIsCollapsed] = useState(() => {
     return localStorage.getItem('trueark_company_sidebar_collapsed') === 'true';
   });
 
-  const toggleCollapse = () => {
-    setIsCollapsed((prev) => {
-      const next = !prev;
-      localStorage.setItem('trueark_company_sidebar_collapsed', String(next));
-      return next;
-    });
-  };
+  useEffect(() => {
+    const handleSync = (e) => {
+      if (e.detail?.portal === 'company') {
+        setIsCollapsed(Boolean(e.detail.collapsed));
+      }
+    };
+    const handleStorage = (e) => {
+      if (e.key === 'trueark_company_sidebar_collapsed') {
+        setIsCollapsed(e.newValue === 'true');
+      }
+    };
+    window.addEventListener('trueark-sidebar-collapse-change', handleSync);
+    window.addEventListener('storage', handleStorage);
+    return () => {
+      window.removeEventListener('trueark-sidebar-collapse-change', handleSync);
+      window.removeEventListener('storage', handleStorage);
+    };
+  }, []);
 
   useEffect(() => {
     if (isMastersActive) {
@@ -46,7 +57,7 @@ export default function CompanyAdminSidebar({ isOpen, onClose }) {
 
   const navLinkClass = ({ isActive }) =>
     `flex items-center ${
-      isCollapsed ? 'justify-center p-2.5' : 'gap-3 px-3 py-2.5'
+      isCollapsed ? 'justify-center p-2' : 'gap-2.5 px-2 py-2'
     } rounded font-label text-label-md transition-colors duration-state-change ${
       isActive
         ? 'bg-primary text-on-primary'
@@ -70,14 +81,14 @@ export default function CompanyAdminSidebar({ isOpen, onClose }) {
           fixed inset-y-0 left-0 z-40 shrink-0 bg-surface-container-lowest border-r border-outline-variant
           flex flex-col overflow-y-auto overflow-x-hidden
           transform transition-all duration-300 ease-in-out
-          ${isOpen ? 'translate-x-0 w-60 p-5' : '-translate-x-full w-60 p-5'}
+          ${isOpen ? 'translate-x-0 w-56 px-2.5 py-4' : '-translate-x-full w-56 px-2.5 py-4'}
           lg:static lg:translate-x-0 lg:z-20
-          ${isCollapsed ? 'lg:w-[68px] lg:px-2.5 lg:py-4' : 'lg:w-60 lg:p-5'}
+          ${isCollapsed ? 'lg:w-[60px] lg:px-1.5 lg:py-4' : 'lg:w-56 lg:px-2.5 lg:py-4'}
         `}
       >
-        <div className="flex flex-col gap-5">
-          {/* Brand Logo & Hamburger Top-Right */}
-          <div className="px-1 pt-1">
+        <div className="flex flex-col gap-4">
+          {/* Brand Logo */}
+          <div className="px-1.5 pt-0.5">
             {/* Desktop Expanded View & Mobile View */}
             <div className={`flex items-center justify-between w-full ${isCollapsed ? 'lg:hidden' : ''}`}>
               <Link
@@ -92,33 +103,19 @@ export default function CompanyAdminSidebar({ isOpen, onClose }) {
                   className="h-8 w-auto object-contain hover:opacity-90 transition-opacity"
                 />
               </Link>
-              <div className="flex items-center gap-1">
-                {/* Desktop Hamburger button on top right to hide sidebar */}
-                <button
-                  type="button"
-                  onClick={toggleCollapse}
-                  className="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors cursor-pointer"
-                  title="Hide Sidebar"
-                  aria-label="Hide Sidebar"
-                >
-                  <span className="material-symbols-outlined text-[20px]">menu_open</span>
-                </button>
-                {/* Mobile close button */}
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="lg:hidden inline-flex items-center justify-center w-7 h-7 rounded text-on-surface-variant hover:bg-surface-container-low cursor-pointer"
-                  aria-label="Close sidebar"
-                >
-                  <span className="material-symbols-outlined text-[18px]">close</span>
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                className="lg:hidden inline-flex items-center justify-center w-7 h-7 rounded text-on-surface-variant hover:bg-surface-container-low cursor-pointer"
+                aria-label="Close sidebar"
+              >
+                <span className="material-symbols-outlined text-[18px]">close</span>
+              </button>
             </div>
 
-            {/* Desktop Collapsed View (Arrow mark at the top + Hamburger menu UNDER our logo) */}
+            {/* Desktop Collapsed View (Arrow mark at the top) */}
             {isCollapsed && (
-              <div className="hidden lg:flex flex-col items-center gap-3 w-full">
-                {/* Arrow logo only at top, TrueArk text is hidden */}
+              <div className="hidden lg:flex flex-col items-center w-full">
                 <Link
                   to="/company-admin"
                   onClick={onClose}
@@ -132,17 +129,6 @@ export default function CompanyAdminSidebar({ isOpen, onClose }) {
                     className="h-8 w-auto object-contain hover:scale-105 transition-transform"
                   />
                 </Link>
-
-                {/* Hamburger menu under Our logo */}
-                <button
-                  type="button"
-                  onClick={toggleCollapse}
-                  className="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors cursor-pointer"
-                  title="Show Sidebar"
-                  aria-label="Show Sidebar"
-                >
-                  <span className="material-symbols-outlined text-[20px]">menu</span>
-                </button>
               </div>
             )}
           </div>
@@ -173,14 +159,14 @@ export default function CompanyAdminSidebar({ isOpen, onClose }) {
                 aria-expanded={mastersOpen}
                 title={isCollapsed ? 'Masters' : undefined}
                 className={`w-full flex items-center ${
-                  isCollapsed ? 'justify-center p-2.5' : 'justify-between gap-2 px-3 py-2.5'
+                  isCollapsed ? 'justify-center p-2' : 'justify-between gap-2 px-2 py-2'
                 } rounded font-label text-label-md transition-colors duration-state-change cursor-pointer ${
                   isMastersActive
                     ? 'bg-primary-container text-primary font-semibold'
                     : 'text-on-surface-variant hover:bg-surface-container-low hover:text-primary'
                 }`}
               >
-                <span className={`flex items-center ${isCollapsed ? 'justify-center' : 'gap-3'}`}>
+                <span className={`flex items-center ${isCollapsed ? 'justify-center' : 'gap-2.5'}`}>
                   <span className="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">
                     folder_managed
                   </span>
@@ -201,7 +187,7 @@ export default function CompanyAdminSidebar({ isOpen, onClose }) {
               {mastersOpen && (
                 <div
                   className={`mt-1 flex flex-col gap-1 ${
-                    isCollapsed ? 'items-center pt-1' : 'ml-3 pl-3 border-l border-outline-variant'
+                    isCollapsed ? 'items-center pt-1' : 'ml-2.5 pl-2 border-l border-outline-variant'
                   }`}
                 >
                   {masterSubItems.map((sub) => {
@@ -214,7 +200,7 @@ export default function CompanyAdminSidebar({ isOpen, onClose }) {
                         onClick={onClose}
                         title={isCollapsed ? sub.label : undefined}
                         className={`flex items-center ${
-                          isCollapsed ? 'justify-center w-9 h-9 p-0' : 'gap-2.5 px-2.5 py-2'
+                          isCollapsed ? 'justify-center w-9 h-9 p-0' : 'gap-2 px-2 py-1.5'
                         } rounded font-label text-label-md transition-colors duration-state-change ${
                           isSubActive
                             ? 'bg-primary text-on-primary'

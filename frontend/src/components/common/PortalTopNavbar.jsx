@@ -103,6 +103,35 @@ export default function PortalTopNavbar({ portal = 'company', onMenuToggle }) {
   const [notifPos, setNotifPos] = useState(null);
   const [userPos, setUserPos] = useState(null);
 
+  const sidebarStorageKey =
+    portal === 'saas' ? 'trueark_saas_sidebar_collapsed' : 'trueark_company_sidebar_collapsed';
+
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return localStorage.getItem(sidebarStorageKey) === 'true';
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    setSidebarCollapsed(localStorage.getItem(sidebarStorageKey) === 'true');
+    const handleSidebarSync = (e) => {
+      if (e.detail?.portal === portal) {
+        setSidebarCollapsed(Boolean(e.detail.collapsed));
+      }
+    };
+    window.addEventListener('trueark-sidebar-collapse-change', handleSidebarSync);
+    return () => window.removeEventListener('trueark-sidebar-collapse-change', handleSidebarSync);
+  }, [portal, sidebarStorageKey]);
+
+  const handleToggleSidebarCollapse = () => {
+    const next = !sidebarCollapsed;
+    setSidebarCollapsed(next);
+    localStorage.setItem(sidebarStorageKey, String(next));
+    window.dispatchEvent(
+      new CustomEvent('trueark-sidebar-collapse-change', { detail: { portal, collapsed: next } })
+    );
+  };
+
   const searchContainerRef = useRef(null);
   const searchInputRef = useRef(null);
   const searchPortalRef = useRef(null);
@@ -295,9 +324,9 @@ export default function PortalTopNavbar({ portal = 'company', onMenuToggle }) {
 
   return (
     <div className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-5 lg:px-6 2xl:px-8 py-2 shrink-0 z-40 relative">
-      <div className="max-w-[1760px] w-full mx-auto grid grid-cols-[auto_1fr_auto] sm:grid-cols-[1fr_minmax(220px,460px)_1fr] md:grid-cols-[1fr_minmax(280px,500px)_1fr] items-center gap-2.5 sm:gap-4">
-        {/* Left: Mobile Sidebar Toggle (balances center column on desktop) */}
-        <div className="flex items-center">
+      <div className="max-w-[1760px] w-full mx-auto flex items-center justify-between gap-2.5 sm:gap-4">
+        {/* Left: Sidebar Toggle Controls + Universal Search Bar */}
+        <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
           {onMenuToggle && (
             <button
               type="button"
@@ -308,42 +337,56 @@ export default function PortalTopNavbar({ portal = 'company', onMenuToggle }) {
               <span className="material-symbols-outlined text-[20px]">menu</span>
             </button>
           )}
-        </div>
 
-        {/* Center: Universal Search Bar */}
-        <div ref={searchContainerRef} className="relative w-full">
-          <span
-            aria-hidden="true"
-            className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px] select-none pointer-events-none"
+          {/* Desktop Sidebar Collapse Toggle */}
+          <button
+            type="button"
+            onClick={handleToggleSidebarCollapse}
+            className="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors shrink-0 cursor-pointer"
+            title={sidebarCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
+            aria-label={sidebarCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
+            aria-pressed={sidebarCollapsed}
           >
-            search
-          </span>
-          <input
-            ref={searchInputRef}
-            type="search"
-            value={searchQuery}
-            onFocus={handleFocusSearch}
-            onChange={(e) => {
-              setSearchQuery(e.target.value);
-              handleFocusSearch();
-            }}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && searchResults.length > 0) {
-                e.preventDefault();
-                handleSelectResult(searchResults[0]);
+            <span className="material-symbols-outlined text-[20px]">
+              {sidebarCollapsed ? 'menu' : 'menu_open'}
+            </span>
+          </button>
+
+          {/* Universal Search Bar (aligned left beside sidebar toggle) */}
+          <div ref={searchContainerRef} className="relative flex-1 max-w-md lg:max-w-lg">
+            <span
+              aria-hidden="true"
+              className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px] select-none pointer-events-none"
+            >
+              search
+            </span>
+            <input
+              ref={searchInputRef}
+              type="search"
+              value={searchQuery}
+              onFocus={handleFocusSearch}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                handleFocusSearch();
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && searchResults.length > 0) {
+                  e.preventDefault();
+                  handleSelectResult(searchResults[0]);
+                }
+              }}
+              placeholder={
+                portal === 'saas'
+                  ? 'Universal search: companies, plans, billing...'
+                  : 'Universal search: valuations, clients, properties, screens...'
               }
-            }}
-            placeholder={
-              portal === 'saas'
-                ? 'Universal search: companies, plans, billing...'
-                : 'Universal search: valuations, clients, properties, screens...'
-            }
-            aria-label="Universal Search"
-            className="w-full h-9 rounded-md border border-outline-variant bg-surface pl-9 pr-14 font-body text-[12.5px] text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/15 focus:outline-none transition-colors"
-          />
-          <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded border border-outline-variant bg-surface-container-lowest text-[10.5px] font-mono text-outline absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none select-none">
-            Ctrl K
-          </span>
+              aria-label="Universal Search"
+              className="w-full h-9 rounded-md border border-outline-variant bg-surface pl-9 pr-14 font-body text-[12.5px] text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/15 focus:outline-none transition-colors"
+            />
+            <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded border border-outline-variant bg-surface-container-lowest text-[10.5px] font-mono text-outline absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none select-none">
+              Ctrl K
+            </span>
+          </div>
         </div>
 
         {/* Right: Notification Icon & User Account Dropdown (with Logout) */}
