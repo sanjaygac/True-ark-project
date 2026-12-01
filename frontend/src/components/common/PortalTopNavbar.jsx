@@ -413,40 +413,42 @@ export default function PortalTopNavbar({ portal = 'company', onMenuToggle }) {
             )}
           </button>
 
-          {/* User Icon & Name with Account Logout Trigger */}
-          <button
-            ref={userBtnRef}
-            type="button"
-            onClick={handleToggleUserMenu}
-            aria-label="User profile and logout"
-            aria-haspopup="menu"
-            aria-expanded={userMenuOpen}
-            className={`inline-flex items-center gap-2 rounded-full border p-0.5 sm:pr-2.5 transition-colors cursor-pointer ${
-              userMenuOpen
-                ? 'bg-surface-container-low border-primary/50 text-primary'
-                : 'bg-surface-container-lowest border-outline-variant hover:bg-surface-container-low hover:border-primary/40 text-primary'
-            }`}
-            title={`${userProfile.name} (${userProfile.role})`}
-          >
-            <span
-              className={`inline-flex items-center justify-center w-8 h-8 rounded-full shrink-0 transition-colors ${
-                userMenuOpen ? 'bg-primary text-on-primary' : 'bg-primary-container text-primary'
+          {/* Separate User Icon & Name with Account Logout Trigger */}
+          <div ref={userBtnRef} className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={handleToggleUserMenu}
+              aria-label="User profile and logout"
+              aria-haspopup="menu"
+              aria-expanded={userMenuOpen}
+              className={`inline-flex items-center justify-center w-9 h-9 rounded-full border transition-colors cursor-pointer shrink-0 ${
+                userMenuOpen
+                  ? 'bg-primary text-on-primary border-primary'
+                  : 'bg-primary-container text-primary border-outline-variant hover:border-primary/40 hover:bg-primary hover:text-on-primary'
               }`}
+              title={`${userProfile.name} (${userProfile.role})`}
             >
-              <span className="material-symbols-outlined text-[19px]">person</span>
-            </span>
-            <span className="hidden sm:inline font-label text-[13px] font-medium text-primary whitespace-nowrap">
-              {userProfile.name}
-            </span>
-            <span
-              className={`hidden sm:inline material-symbols-outlined text-[16px] text-on-surface-variant transition-transform duration-150 ${
-                userMenuOpen ? 'rotate-180' : ''
-              }`}
-              aria-hidden="true"
+              <span className="material-symbols-outlined text-[20px]">person</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleToggleUserMenu}
+              aria-haspopup="menu"
+              aria-expanded={userMenuOpen}
+              className="hidden sm:inline-flex items-center gap-0.5 font-label text-[13px] font-medium text-primary hover:text-tertiary transition-colors whitespace-nowrap cursor-pointer"
             >
-              expand_more
-            </span>
-          </button>
+              <span>{userProfile.name}</span>
+              <span
+                className={`material-symbols-outlined text-[16px] text-on-surface-variant transition-transform duration-150 ${
+                  userMenuOpen ? 'rotate-180' : ''
+                }`}
+                aria-hidden="true"
+              >
+                expand_more
+              </span>
+            </button>
+          </div>
         </div>
       </div>
 
