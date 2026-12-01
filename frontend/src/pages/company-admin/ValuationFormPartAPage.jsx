@@ -424,12 +424,11 @@ export default function ValuationFormPartAPage() {
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <Link
               to="/company-admin/valuation"
-              className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 sm:px-4 rounded bg-red-600 text-white font-label text-label-md hover:bg-red-700 transition-colors duration-state-change whitespace-nowrap cursor-pointer shadow-xs shrink-0"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface-variant glow-hover-green cursor-pointer shrink-0"
               title="Back to Valuations"
               aria-label="Back to Valuations"
             >
-              <span className="material-symbols-outlined text-[16px]">arrow_back</span>
-              <span>Back</span>
+              <span className="material-symbols-outlined text-[19px]">arrow_back</span>
             </Link>
 
             <button
