@@ -31,3 +31,20 @@
 select:not([multiple]):not([size]) {
   padding-right: 2.25rem !important;
 }
+
+/* Remove @tailwindcss/forms background SVG chevron when appearance-none is used with a custom arrow icon */
+select.appearance-none:not([multiple]):not([size]) {
+  background-image: none !important;
+}
+
+/* Unified font family, weight, size, and casing for all input & textarea placeholder texts */
+input::placeholder,
+textarea::placeholder {
+  font-family: "Reddit Sans", sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: #94a3b8 !important;
+  opacity: 1 !important;
+}
