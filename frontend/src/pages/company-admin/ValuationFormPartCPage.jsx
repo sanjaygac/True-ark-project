@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSidebar';
 import WordDocumentPreviewModal from '../../components/company-admin/WordDocumentPreviewModal';
+import SearchableSelect from '../../components/common/SearchableSelect';
 
 const initialFloors = [
   {
@@ -321,18 +322,20 @@ export default function ValuationFormPartCPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
               {/* Type of Construction */}
-              <label className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">Type of Construction</span>
-                <select
+                <SearchableSelect
                   value={constructionType}
-                  onChange={(e) => setConstructionType(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-                >
-                  <option value="RCC Framed Structure">RCC Framed Structure</option>
-                  <option value="Load-Bearing Brick Masonry">Load-Bearing Brick Masonry</option>
-                  <option value="Pre-Engineered Steel Shed">Pre-Engineered Steel Shed</option>
-                </select>
-              </label>
+                  onChange={setConstructionType}
+                  options={[
+                    'RCC Framed Structure',
+                    'Load-Bearing Brick Masonry',
+                    'Pre-Engineered Steel Shed',
+                  ]}
+                  searchable={false}
+                  ariaLabel="Type of Construction"
+                />
+              </div>
 
               {/* Number of Floors */}
               <label className="flex flex-col gap-1.5">
@@ -389,19 +392,21 @@ export default function ValuationFormPartCPage() {
               </label>
 
               {/* Condition of Exterior & Interior */}
-              <label className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">Condition of Exterior &amp; Interior</span>
-                <select
+                <SearchableSelect
                   value={condition}
-                  onChange={(e) => setCondition(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-                >
-                  <option value="Good (Well Maintained)">Good (Well Maintained)</option>
-                  <option value="Very Good / Newly Constructed">Very Good / Newly Constructed</option>
-                  <option value="Fair / Needs Minor Repairs">Fair / Needs Minor Repairs</option>
-                  <option value="Poor / Dilapidated">Poor / Dilapidated</option>
-                </select>
-              </label>
+                  onChange={setCondition}
+                  options={[
+                    'Good (Well Maintained)',
+                    'Very Good / Newly Constructed',
+                    'Fair / Needs Minor Repairs',
+                    'Poor / Dilapidated',
+                  ]}
+                  searchable={false}
+                  ariaLabel="Condition of Exterior and Interior"
+                />
+              </div>
 
               {/* Flooring & Staircase */}
               <label className="flex flex-col gap-1.5">

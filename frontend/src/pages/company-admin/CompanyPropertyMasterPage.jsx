@@ -681,22 +681,20 @@ export default function CompanyPropertyMasterPage() {
                   <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
                     Property Type
                   </label>
-                  <div className="relative">
-                    <select
-                      value={formData.propertyType}
-                      onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
-                      className="w-full appearance-none rounded border border-outline-variant bg-surface pl-3 pr-9 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer"
-                    >
-                      <option value="Residential Plot">Residential Plot</option>
-                      <option value="Residential Building">Residential Building</option>
-                      <option value="Commercial">Commercial</option>
-                      <option value="Industrial">Industrial</option>
-                      <option value="Agricultural">Agricultural</option>
-                    </select>
-                    <span className="material-symbols-outlined text-[20px] text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none select-none">
-                      expand_more
-                    </span>
-                  </div>
+                  <SearchableSelect
+                    value={formData.propertyType}
+                    onChange={(val) => setFormData({ ...formData, propertyType: val })}
+                    options={[
+                      'Residential Plot',
+                      'Residential Building',
+                      'Commercial',
+                      'Industrial',
+                      'Agricultural',
+                    ]}
+                    searchable={false}
+                    ariaLabel="Property Type"
+                    triggerClassName="!bg-surface text-body-sm"
+                  />
                 </div>
 
                 {/* Postal Address of Property (Auto-filled by Lat/Long) */}
@@ -783,21 +781,15 @@ export default function CompanyPropertyMasterPage() {
                       onChange={(e) => setFormData({ ...formData, extentRaw: e.target.value })}
                       className="flex-1 rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
                     />
-                    <div className="relative shrink-0">
-                      <select
-                        value={formData.unit}
-                        onChange={(e) => setFormData({ ...formData, unit: e.target.value })}
-                        className="w-28 appearance-none rounded border border-outline-variant bg-surface pl-3 pr-8 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer"
-                      >
-                        <option value="Sq.ft">Sq.ft</option>
-                        <option value="Acres">Acres</option>
-                        <option value="Cent">Cent</option>
-                        <option value="Sq.yd">Sq.yd</option>
-                      </select>
-                      <span className="material-symbols-outlined text-[18px] text-on-surface-variant absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none select-none">
-                        expand_more
-                      </span>
-                    </div>
+                    <SearchableSelect
+                      value={formData.unit}
+                      onChange={(val) => setFormData({ ...formData, unit: val })}
+                      options={['Sq.ft', 'Acres', 'Cent', 'Sq.yd']}
+                      searchable={false}
+                      ariaLabel="Extent Unit"
+                      className="w-28 shrink-0"
+                      triggerClassName="!bg-surface text-body-sm"
+                    />
                   </div>
                 </div>
 
@@ -820,20 +812,14 @@ export default function CompanyPropertyMasterPage() {
                   <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
                     Verification Status
                   </label>
-                  <div className="relative">
-                    <select
-                      value={formData.status}
-                      onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                      className="w-full appearance-none rounded border border-outline-variant bg-surface pl-3 pr-9 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer"
-                    >
-                      <option value="Verified">Verified</option>
-                      <option value="In Review">In Review</option>
-                      <option value="Draft">Draft</option>
-                    </select>
-                    <span className="material-symbols-outlined text-[20px] text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none select-none">
-                      expand_more
-                    </span>
-                  </div>
+                  <SearchableSelect
+                    value={formData.status}
+                    onChange={(val) => setFormData({ ...formData, status: val })}
+                    options={['Verified', 'In Review', 'Draft']}
+                    searchable={false}
+                    ariaLabel="Verification Status"
+                    triggerClassName="!bg-surface text-body-sm"
+                  />
                 </div>
 
                 {/* Landmark */}
@@ -1061,22 +1047,20 @@ export default function CompanyPropertyMasterPage() {
                   <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
                     Property Type
                   </label>
-                  <div className="relative">
-                    <select
-                      value={formData.propertyType}
-                      onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
-                      className="w-full appearance-none rounded border border-outline-variant bg-surface pl-3 pr-9 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer"
-                    >
-                      <option value="Residential Plot">Residential Plot</option>
-                      <option value="Residential Building">Residential Building</option>
-                      <option value="Commercial">Commercial</option>
-                      <option value="Industrial">Industrial</option>
-                      <option value="Agricultural">Agricultural</option>
-                    </select>
-                    <span className="material-symbols-outlined text-[20px] text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none select-none">
-                      expand_more
-                    </span>
-                  </div>
+                  <SearchableSelect
+                    value={formData.propertyType}
+                    onChange={(val) => setFormData({ ...formData, propertyType: val })}
+                    options={[
+                      'Residential Plot',
+                      'Residential Building',
+                      'Commercial',
+                      'Industrial',
+                      'Agricultural',
+                    ]}
+                    searchable={false}
+                    ariaLabel="Property Type"
+                    triggerClassName="!bg-surface text-body-sm"
+                  />
                 </div>
 
                 <div className="sm:col-span-2">
@@ -1151,21 +1135,15 @@ export default function CompanyPropertyMasterPage() {
                       onChange={(e) => setFormData({ ...formData, extentRaw: e.target.value })}
                       className="flex-1 rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
                     />
-                    <div className="relative shrink-0">
-                      <select
-                        value={formData.unit}
-                        onChange={(e) => setFormData({ ...formData, unit: e.target.value })}
-                        className="w-28 appearance-none rounded border border-outline-variant bg-surface pl-3 pr-8 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer"
-                      >
-                        <option value="Sq.ft">Sq.ft</option>
-                        <option value="Acres">Acres</option>
-                        <option value="Cent">Cent</option>
-                        <option value="Sq.yd">Sq.yd</option>
-                      </select>
-                      <span className="material-symbols-outlined text-[18px] text-on-surface-variant absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none select-none">
-                        expand_more
-                      </span>
-                    </div>
+                    <SearchableSelect
+                      value={formData.unit}
+                      onChange={(val) => setFormData({ ...formData, unit: val })}
+                      options={['Sq.ft', 'Acres', 'Cent', 'Sq.yd']}
+                      searchable={false}
+                      ariaLabel="Extent Unit"
+                      className="w-28 shrink-0"
+                      triggerClassName="!bg-surface text-body-sm"
+                    />
                   </div>
                 </div>
 
@@ -1185,20 +1163,14 @@ export default function CompanyPropertyMasterPage() {
                   <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
                     Verification Status
                   </label>
-                  <div className="relative">
-                    <select
-                      value={formData.status}
-                      onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                      className="w-full appearance-none rounded border border-outline-variant bg-surface pl-3 pr-9 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer"
-                    >
-                      <option value="Verified">Verified</option>
-                      <option value="In Review">In Review</option>
-                      <option value="Draft">Draft</option>
-                    </select>
-                    <span className="material-symbols-outlined text-[20px] text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none select-none">
-                      expand_more
-                    </span>
-                  </div>
+                  <SearchableSelect
+                    value={formData.status}
+                    onChange={(val) => setFormData({ ...formData, status: val })}
+                    options={['Verified', 'In Review', 'Draft']}
+                    searchable={false}
+                    ariaLabel="Verification Status"
+                    triggerClassName="!bg-surface text-body-sm"
+                  />
                 </div>
 
                 <div className="sm:col-span-2">

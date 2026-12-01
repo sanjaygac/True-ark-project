@@ -517,43 +517,35 @@ export default function CompanyClientMasterPage() {
                   <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
                     Client Type <span className="text-red-600 font-bold">*</span>
                   </label>
-                  <div className="relative">
-                    <select
-                      value={formData.clientType}
-                      onChange={(e) => setFormData({ ...formData, clientType: e.target.value })}
-                      className="w-full appearance-none rounded border border-outline-variant bg-surface pl-3 pr-9 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer"
-                    >
-                      <option value="Individual">Individual</option>
-                      <option value="Corporate / Pvt Ltd">Corporate / Pvt Ltd</option>
-                      <option value="Partnership Firm">Partnership Firm</option>
-                      <option value="Proprietorship">Proprietorship</option>
-                      <option value="Builder / Developer">Builder / Developer</option>
-                      <option value="Trust / Society">Trust / Society</option>
-                    </select>
-                    <span className="material-symbols-outlined text-[20px] text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none select-none">
-                      expand_more
-                    </span>
-                  </div>
+                  <SearchableSelect
+                    value={formData.clientType}
+                    onChange={(val) => setFormData({ ...formData, clientType: val })}
+                    options={[
+                      'Individual',
+                      'Corporate / Pvt Ltd',
+                      'Partnership Firm',
+                      'Proprietorship',
+                      'Builder / Developer',
+                      'Trust / Society',
+                    ]}
+                    searchable={false}
+                    ariaLabel="Client Type"
+                    triggerClassName="!bg-surface text-body-sm"
+                  />
                 </div>
 
                 <div>
                   <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
                     Verification Status
                   </label>
-                  <div className="relative">
-                    <select
-                      value={formData.status}
-                      onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                      className="w-full appearance-none rounded border border-outline-variant bg-surface pl-3 pr-9 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer"
-                    >
-                      <option value="Verified">Verified</option>
-                      <option value="In Review">In Review</option>
-                      <option value="Draft">Draft</option>
-                    </select>
-                    <span className="material-symbols-outlined text-[20px] text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none select-none">
-                      expand_more
-                    </span>
-                  </div>
+                  <SearchableSelect
+                    value={formData.status}
+                    onChange={(val) => setFormData({ ...formData, status: val })}
+                    options={['Verified', 'In Review', 'Draft']}
+                    searchable={false}
+                    ariaLabel="Verification Status"
+                    triggerClassName="!bg-surface text-body-sm"
+                  />
                 </div>
 
                 <div>
@@ -660,22 +652,14 @@ export default function CompanyClientMasterPage() {
                   <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
                     State <span className="text-red-600 font-bold">*</span>
                   </label>
-                  <div className="relative">
-                    <select
-                      value={formData.state}
-                      onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                      className="w-full appearance-none rounded border border-outline-variant bg-surface pl-3 pr-9 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer"
-                    >
-                      {stateOptions.map((st) => (
-                        <option key={st} value={st}>
-                          {st}
-                        </option>
-                      ))}
-                    </select>
-                    <span className="material-symbols-outlined text-[20px] text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none select-none">
-                      expand_more
-                    </span>
-                  </div>
+                  <SearchableSelect
+                    value={formData.state}
+                    onChange={(val) => setFormData({ ...formData, state: val })}
+                    options={stateOptions}
+                    searchPlaceholder="Search state..."
+                    ariaLabel="State"
+                    triggerClassName="!bg-surface text-body-sm"
+                  />
                 </div>
 
                 <div>
@@ -790,43 +774,35 @@ export default function CompanyClientMasterPage() {
                   <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
                     Client Type
                   </label>
-                  <div className="relative">
-                    <select
-                      value={formData.clientType}
-                      onChange={(e) => setFormData({ ...formData, clientType: e.target.value })}
-                      className="w-full appearance-none rounded border border-outline-variant bg-surface pl-3 pr-9 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer"
-                    >
-                      <option value="Individual">Individual</option>
-                      <option value="Corporate / Pvt Ltd">Corporate / Pvt Ltd</option>
-                      <option value="Partnership Firm">Partnership Firm</option>
-                      <option value="Proprietorship">Proprietorship</option>
-                      <option value="Builder / Developer">Builder / Developer</option>
-                      <option value="Trust / Society">Trust / Society</option>
-                    </select>
-                    <span className="material-symbols-outlined text-[20px] text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none select-none">
-                      expand_more
-                    </span>
-                  </div>
+                  <SearchableSelect
+                    value={formData.clientType}
+                    onChange={(val) => setFormData({ ...formData, clientType: val })}
+                    options={[
+                      'Individual',
+                      'Corporate / Pvt Ltd',
+                      'Partnership Firm',
+                      'Proprietorship',
+                      'Builder / Developer',
+                      'Trust / Society',
+                    ]}
+                    searchable={false}
+                    ariaLabel="Client Type"
+                    triggerClassName="!bg-surface text-body-sm"
+                  />
                 </div>
 
                 <div>
                   <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
                     Verification Status
                   </label>
-                  <div className="relative">
-                    <select
-                      value={formData.status}
-                      onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                      className="w-full appearance-none rounded border border-outline-variant bg-surface pl-3 pr-9 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer"
-                    >
-                      <option value="Verified">Verified</option>
-                      <option value="In Review">In Review</option>
-                      <option value="Draft">Draft</option>
-                    </select>
-                    <span className="material-symbols-outlined text-[20px] text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none select-none">
-                      expand_more
-                    </span>
-                  </div>
+                  <SearchableSelect
+                    value={formData.status}
+                    onChange={(val) => setFormData({ ...formData, status: val })}
+                    options={['Verified', 'In Review', 'Draft']}
+                    searchable={false}
+                    ariaLabel="Verification Status"
+                    triggerClassName="!bg-surface text-body-sm"
+                  />
                 </div>
 
                 <div>
@@ -911,22 +887,14 @@ export default function CompanyClientMasterPage() {
                   <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
                     State
                   </label>
-                  <div className="relative">
-                    <select
-                      value={formData.state}
-                      onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                      className="w-full appearance-none rounded border border-outline-variant bg-surface pl-3 pr-9 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer"
-                    >
-                      {stateOptions.map((st) => (
-                        <option key={st} value={st}>
-                          {st}
-                        </option>
-                      ))}
-                    </select>
-                    <span className="material-symbols-outlined text-[20px] text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none select-none">
-                      expand_more
-                    </span>
-                  </div>
+                  <SearchableSelect
+                    value={formData.state}
+                    onChange={(val) => setFormData({ ...formData, state: val })}
+                    options={stateOptions}
+                    searchPlaceholder="Search state..."
+                    ariaLabel="State"
+                    triggerClassName="!bg-surface text-body-sm"
+                  />
                 </div>
 
                 <div>

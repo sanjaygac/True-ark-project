@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSidebar';
 import WordDocumentPreviewModal from '../../components/company-admin/WordDocumentPreviewModal';
+import SearchableSelect from '../../components/common/SearchableSelect';
 import { getStoredProperties } from '../../utils/propertyStore';
 import { reverseGeocodeLocation, parseCoordinates, formatLat, formatLon } from '../../utils/geoUtils';
 
@@ -681,19 +682,21 @@ export default function ValuationFormPartAPage() {
             )}
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-              <label className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">Purpose of Valuation</span>
-                <select
+                <SearchableSelect
                   value={purpose}
-                  onChange={(e) => setPurpose(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-                >
-                  <option>Mortgage / Collateral Security</option>
-                  <option>Term Loan Renewal / Revaluation</option>
-                  <option>NPA / SARFAESI Reserve Price</option>
-                  <option>Capital Gains / Fair Market Assessment</option>
-                </select>
-              </label>
+                  onChange={setPurpose}
+                  options={[
+                    'Mortgage / Collateral Security',
+                    'Term Loan Renewal / Revaluation',
+                    'NPA / SARFAESI Reserve Price',
+                    'Capital Gains / Fair Market Assessment',
+                  ]}
+                  searchable={false}
+                  ariaLabel="Purpose of Valuation"
+                />
+              </div>
 
               <label className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">Date of Site Inspection</span>
@@ -750,31 +753,32 @@ export default function ValuationFormPartAPage() {
           {/* Subsection 2: Property Details, Survey & Location */}
           <div className="border-t border-outline-variant/80 pt-5">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-              <label className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">Property Classification</span>
-                <select
+                <SearchableSelect
                   value={classification}
-                  onChange={(e) => setClassification(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-                >
-                  <option>Residential Land &amp; Building (G+1)</option>
-                  <option>Vacant Residential Plot</option>
-                  <option>Commercial Complex</option>
-                  <option>Industrial Shed &amp; Land</option>
-                </select>
-              </label>
+                  onChange={setClassification}
+                  options={[
+                    'Residential Land & Building (G+1)',
+                    'Vacant Residential Plot',
+                    'Commercial Complex',
+                    'Industrial Shed & Land',
+                  ]}
+                  searchable={false}
+                  ariaLabel="Property Classification"
+                />
+              </div>
 
-              <label className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">Tenure / Ownership Type</span>
-                <select
+                <SearchableSelect
                   value={tenure}
-                  onChange={(e) => setTenure(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-                >
-                  <option>Freehold (Absolute Title)</option>
-                  <option>Leasehold</option>
-                </select>
-              </label>
+                  onChange={setTenure}
+                  options={['Freehold (Absolute Title)', 'Leasehold']}
+                  searchable={false}
+                  ariaLabel="Tenure / Ownership Type"
+                />
+              </div>
 
               <label className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">Sub-Registrar Office (SRO)</span>
@@ -828,50 +832,38 @@ export default function ValuationFormPartAPage() {
                 />
               </label>
 
-              <label className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">District</span>
-                <select
+                <SearchableSelect
                   value={selectedDistrict}
-                  onChange={handleDistrictChange}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none cursor-pointer"
-                >
-                  {districts.map((d) => (
-                    <option key={d} value={d}>
-                      {d}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                  onChange={(val) => handleDistrictChange({ target: { value: val } })}
+                  options={districts}
+                  searchPlaceholder="Search district..."
+                  ariaLabel="District"
+                />
+              </div>
 
-              <label className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">Taluk</span>
-                <select
+                <SearchableSelect
                   value={selectedTaluk}
-                  onChange={handleTalukChange}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none cursor-pointer"
-                >
-                  {taluks.map((t) => (
-                    <option key={t} value={t}>
-                      {t}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                  onChange={(val) => handleTalukChange({ target: { value: val } })}
+                  options={taluks}
+                  searchPlaceholder="Search taluk..."
+                  ariaLabel="Taluk"
+                />
+              </div>
 
-              <label className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">Village</span>
-                <select
+                <SearchableSelect
                   value={selectedVillage}
-                  onChange={(e) => setSelectedVillage(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none cursor-pointer"
-                >
-                  {villages.map((v) => (
-                    <option key={v} value={v}>
-                      {v}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                  onChange={setSelectedVillage}
+                  options={villages}
+                  searchPlaceholder="Search village..."
+                  ariaLabel="Village"
+                />
+              </div>
 
               <label className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">Latitude</span>

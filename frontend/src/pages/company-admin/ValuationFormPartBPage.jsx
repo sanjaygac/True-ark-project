@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSidebar';
 import WordDocumentPreviewModal from '../../components/company-admin/WordDocumentPreviewModal';
+import SearchableSelect from '../../components/common/SearchableSelect';
 import { getStoredProperties } from '../../utils/propertyStore';
 
 const initialDimensions = [
@@ -367,22 +368,15 @@ export default function ValuationFormPartBPage() {
                   onChange={(e) => setPlotExtent(e.target.value)}
                   className="w-24 rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-mono text-[13px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
-                <div className="relative shrink-0">
-                  <select
-                    id="plot-unit-select"
-                    aria-label="Plot Extent Unit"
-                    value={plotUnit}
-                    onChange={(e) => setPlotUnit(e.target.value)}
-                    className="w-28 appearance-none rounded border border-outline-variant bg-surface-container-lowest pl-3 pr-8 py-1 font-label text-label-sm text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none cursor-pointer"
-                  >
-                    <option value="Sq.ft">Sq.ft</option>
-                    <option value="Cent">Cent</option>
-                    <option value="Acre">Acre</option>
-                  </select>
-                  <span className="material-symbols-outlined text-[18px] text-primary absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none select-none">
-                    expand_more
-                  </span>
-                </div>
+                <SearchableSelect
+                  value={plotUnit}
+                  onChange={setPlotUnit}
+                  options={['Sq.ft', 'Cent', 'Acre']}
+                  searchable={false}
+                  ariaLabel="Plot Extent Unit"
+                  className="w-28 shrink-0"
+                  triggerClassName="!py-1 text-label-sm font-label text-primary"
+                />
               </div>
             </div>
 
@@ -474,20 +468,22 @@ export default function ValuationFormPartBPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
               {/* 1. Locality Character */}
-              <label className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">Locality Character</span>
-                <select
+                <SearchableSelect
                   value={localityCharacter}
-                  onChange={(e) => setLocalityCharacter(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-                >
-                  <option>Developing Residential</option>
-                  <option>Prime Commercial</option>
-                  <option>Mixed Residential &amp; Commercial</option>
-                  <option>Industrial / Warehouse</option>
-                  <option>Agricultural / Semi-Urban</option>
-                </select>
-              </label>
+                  onChange={setLocalityCharacter}
+                  options={[
+                    'Developing Residential',
+                    'Prime Commercial',
+                    'Mixed Residential & Commercial',
+                    'Industrial / Warehouse',
+                    'Agricultural / Semi-Urban',
+                  ]}
+                  searchable={false}
+                  ariaLabel="Locality Character"
+                />
+              </div>
 
               {/* 2. Classification Toggle */}
               <div className="flex flex-col gap-1.5">
@@ -533,34 +529,29 @@ export default function ValuationFormPartBPage() {
 
               {/* 4. Civic Amenities */}
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="civic-amenities-select" className="font-label text-label-md text-on-surface">
+                <span className="font-label text-label-md text-on-surface">
                   Civic Amenities
-                </label>
-                <div className="relative">
-                  <select
-                    id="civic-amenities-select"
-                    value={civicAmenitiesSelect}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      setCivicAmenitiesSelect(val);
-                      if (val !== 'Others') {
-                        setCivicAmenities(val);
-                      } else {
-                        setCivicAmenities(customCivicAmenities || '');
-                      }
-                    }}
-                    className="w-full appearance-none rounded border border-outline-variant bg-surface-container-lowest pl-3 pr-9 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none cursor-pointer"
-                  >
-                    <option value="All Available Within 1 km">All Available Within 1 km</option>
-                    <option value="Available Within 2–3 km">Available Within 2–3 km</option>
-                    <option value="Basic Amenities Only">Basic Amenities Only</option>
-                    <option value="Limited / Distant">Limited / Distant</option>
-                    <option value="Others">Others</option>
-                  </select>
-                  <span className="material-symbols-outlined text-[20px] text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none select-none">
-                    expand_more
-                  </span>
-                </div>
+                </span>
+                <SearchableSelect
+                  value={civicAmenitiesSelect}
+                  onChange={(val) => {
+                    setCivicAmenitiesSelect(val);
+                    if (val !== 'Others') {
+                      setCivicAmenities(val);
+                    } else {
+                      setCivicAmenities(customCivicAmenities || '');
+                    }
+                  }}
+                  options={[
+                    'All Available Within 1 km',
+                    'Available Within 2–3 km',
+                    'Basic Amenities Only',
+                    'Limited / Distant',
+                    'Others',
+                  ]}
+                  searchable={false}
+                  ariaLabel="Civic Amenities"
+                />
 
                 {civicAmenitiesSelect === 'Others' && (
                   <div className="relative mt-1 animate-in fade-in duration-150">
@@ -583,34 +574,38 @@ export default function ValuationFormPartBPage() {
               </div>
 
               {/* 5. Topography */}
-              <label className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">Topography</span>
-                <select
+                <SearchableSelect
                   value={topography}
-                  onChange={(e) => setTopography(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-                >
-                  <option>Level &amp; Above Road Grade</option>
-                  <option>Level with Road</option>
-                  <option>Low-Lying (Needs Filling)</option>
-                  <option>Sloping / Undulated</option>
-                </select>
-              </label>
+                  onChange={setTopography}
+                  options={[
+                    'Level & Above Road Grade',
+                    'Level with Road',
+                    'Low-Lying (Needs Filling)',
+                    'Sloping / Undulated',
+                  ]}
+                  searchable={false}
+                  ariaLabel="Topography"
+                />
+              </div>
 
               {/* 6. Land Shape */}
-              <label className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">Land Shape</span>
-                <select
+                <SearchableSelect
                   value={landShape}
-                  onChange={(e) => setLandShape(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-                >
-                  <option>Regular Rectangular</option>
-                  <option>Square</option>
-                  <option>Trapezoidal</option>
-                  <option>Irregular / L-Shaped</option>
-                </select>
-              </label>
+                  onChange={setLandShape}
+                  options={[
+                    'Regular Rectangular',
+                    'Square',
+                    'Trapezoidal',
+                    'Irregular / L-Shaped',
+                  ]}
+                  searchable={false}
+                  ariaLabel="Land Shape"
+                />
+              </div>
 
               {/* 7. Town-Planning Approved Layout Toggle */}
               <div className="flex flex-col gap-1.5">
@@ -634,18 +629,20 @@ export default function ValuationFormPartBPage() {
               </div>
 
               {/* 8. Corner / Intermittent Plot */}
-              <label className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">Corner / Intermittent Plot</span>
-                <select
+                <SearchableSelect
                   value={plotType}
-                  onChange={(e) => setPlotType(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-                >
-                  <option>Intermittent Plot (Single Frontage)</option>
-                  <option>Corner Plot (Two-Side Road)</option>
-                  <option>Through Plot (Front &amp; Rear Road)</option>
-                </select>
-              </label>
+                  onChange={setPlotType}
+                  options={[
+                    'Intermittent Plot (Single Frontage)',
+                    'Corner Plot (Two-Side Road)',
+                    'Through Plot (Front & Rear Road)',
+                  ]}
+                  searchable={false}
+                  ariaLabel="Corner or Intermittent Plot"
+                />
+              </div>
 
               {/* 9. Road Width Toggle */}
               <div className="flex flex-col gap-1.5">
@@ -690,32 +687,36 @@ export default function ValuationFormPartBPage() {
               </div>
 
               {/* 11. Water Potentiality */}
-              <label className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">Water Potentiality</span>
-                <select
+                <SearchableSelect
                   value={waterPotentiality}
-                  onChange={(e) => setWaterPotentiality(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-                >
-                  <option>Good (Municipal + Borewell at 85 ft)</option>
-                  <option>Moderate (Borewell Only)</option>
-                  <option>Scarce / Tanker Dependent</option>
-                </select>
-              </label>
+                  onChange={setWaterPotentiality}
+                  options={[
+                    'Good (Municipal + Borewell at 85 ft)',
+                    'Moderate (Borewell Only)',
+                    'Scarce / Tanker Dependent',
+                  ]}
+                  searchable={false}
+                  ariaLabel="Water Potentiality"
+                />
+              </div>
 
               {/* 12. Power Supply */}
-              <label className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">Power Supply</span>
-                <select
+                <SearchableSelect
                   value={powerSupply}
-                  onChange={(e) => setPowerSupply(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-                >
-                  <option>3-Phase EB Line Available</option>
-                  <option>Single-Phase EB Line</option>
-                  <option>Pole Extension Required</option>
-                </select>
-              </label>
+                  onChange={setPowerSupply}
+                  options={[
+                    '3-Phase EB Line Available',
+                    'Single-Phase EB Line',
+                    'Pole Extension Required',
+                  ]}
+                  searchable={false}
+                  ariaLabel="Power Supply"
+                />
+              </div>
 
               {/* 13. CRZ / Acquisition Remarks */}
               <label className="flex flex-col gap-1.5 md:col-span-2">
@@ -729,19 +730,21 @@ export default function ValuationFormPartBPage() {
               </label>
 
               {/* 14. Accessibility */}
-              <label className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">Accessibility</span>
-                <select
+                <SearchableSelect
                   value={accessibility}
-                  onChange={(e) => setAccessibility(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-                >
-                  <option>Tarred 30 ft Public Road</option>
-                  <option>Concrete 24 ft Layout Road</option>
-                  <option>WBM / Mud Road</option>
-                  <option>Private Right of Way</option>
-                </select>
-              </label>
+                  onChange={setAccessibility}
+                  options={[
+                    'Tarred 30 ft Public Road',
+                    'Concrete 24 ft Layout Road',
+                    'WBM / Mud Road',
+                    'Private Right of Way',
+                  ]}
+                  searchable={false}
+                  ariaLabel="Accessibility"
+                />
+              </div>
             </div>
           </div>
 
