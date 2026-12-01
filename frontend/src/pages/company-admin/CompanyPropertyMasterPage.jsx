@@ -1,10 +1,11 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSidebar';
 import PortalTopNavbar from '../../components/common/PortalTopNavbar';
 import SearchableSelect from '../../components/common/SearchableSelect';
 import ActionMenu from '../../components/common/ActionMenu';
 import { getStoredProperties, saveStoredProperties, DEFAULT_DIMENSIONS } from '../../utils/propertyStore';
 import { getStoredClients } from '../../utils/clientStore';
+import { LOCATION_DATA } from '../../utils/locationData';
 import { reverseGeocodeLocation, parseCoordinates, formatLat, formatLon } from '../../utils/geoUtils';
 
 const statusFilterOptions = [
@@ -381,6 +382,69 @@ export default function CompanyPropertyMasterPage() {
     showToast(`Property ${selectedProperty.code} updated successfully!`);
   };
 
+  const districtOptions = useMemo(() => {
+    const list = Object.keys(LOCATION_DATA);
+    if (formData.district && !list.includes(formData.district)) {
+      return [formData.district, ...list];
+    }
+    return list;
+  }, [formData.district]);
+
+  const talukOptions = useMemo(() => {
+    const list = formData.district && LOCATION_DATA[formData.district]
+      ? Object.keys(LOCATION_DATA[formData.district])
+      : Array.from(new Set(Object.values(LOCATION_DATA).flatMap((d) => Object.keys(d))));
+    if (formData.taluk && !list.includes(formData.taluk)) {
+      return [formData.taluk, ...list];
+    }
+    return list;
+  }, [formData.district, formData.taluk]);
+
+  const villageOptions = useMemo(() => {
+    let list = [];
+    if (formData.district && formData.taluk && LOCATION_DATA[formData.district]?.[formData.taluk]) {
+      list = LOCATION_DATA[formData.district][formData.taluk];
+    } else if (formData.taluk) {
+      const matched = Object.values(LOCATION_DATA).find((d) => d[formData.taluk]);
+      if (matched) list = matched[formData.taluk];
+    } else if (formData.district && LOCATION_DATA[formData.district]) {
+      list = Array.from(new Set(Object.values(LOCATION_DATA[formData.district]).flat()));
+    } else {
+      list = Array.from(new Set(Object.values(LOCATION_DATA).flatMap((d) => Object.values(d).flat())));
+    }
+    if (formData.village && !list.includes(formData.village)) {
+      return [formData.village, ...list];
+    }
+    return list;
+  }, [formData.district, formData.taluk, formData.village]);
+
+  const handleDistrictChange = (newDistrict) => {
+    const taluks = Object.keys(LOCATION_DATA[newDistrict] || {});
+    const defaultTaluk = taluks[0] || '';
+    const villages = (LOCATION_DATA[newDistrict] && LOCATION_DATA[newDistrict][defaultTaluk]) || [];
+    setFormData((prev) => ({
+      ...prev,
+      district: newDistrict,
+      taluk: defaultTaluk,
+      village: villages[0] || '',
+    }));
+  };
+
+  const handleTalukChange = (newTaluk) => {
+    let resolvedDistrict = formData.district;
+    if (!resolvedDistrict || !LOCATION_DATA[resolvedDistrict]?.[newTaluk]) {
+      const foundDistrict = Object.keys(LOCATION_DATA).find((dist) => LOCATION_DATA[dist][newTaluk]);
+      if (foundDistrict) resolvedDistrict = foundDistrict;
+    }
+    const villages = (LOCATION_DATA[resolvedDistrict] && LOCATION_DATA[resolvedDistrict][newTaluk]) || [];
+    setFormData((prev) => ({
+      ...prev,
+      district: resolvedDistrict,
+      taluk: newTaluk,
+      village: villages[0] || '',
+    }));
+  };
+
   const filteredClients = clients.filter((c) => {
     const q = clientSearchTerm.trim().toLowerCase();
     if (!q) return true;
@@ -633,12 +697,14 @@ export default function CompanyPropertyMasterPage() {
           District
           <span className="text-gray-400 font-normal ml-1">(Autofilled)</span>
         </label>
-        <input
-          type="text"
-          placeholder="e.g. Chengalpattu"
+        <SearchableSelect
           value={formData.district}
-          onChange={(e) => setFormData({ ...formData, district: e.target.value })}
-          className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+          onChange={handleDistrictChange}
+          options={districtOptions}
+          placeholder="Select district..."
+          searchPlaceholder="Search district..."
+          ariaLabel="District"
+          triggerClassName="!bg-surface text-body-sm"
         />
       </div>
 
@@ -647,12 +713,14 @@ export default function CompanyPropertyMasterPage() {
         <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
           Taluk
         </label>
-        <input
-          type="text"
-          placeholder="e.g. Thiruporur"
+        <SearchableSelect
           value={formData.taluk}
-          onChange={(e) => setFormData({ ...formData, taluk: e.target.value })}
-          className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+          onChange={handleTalukChange}
+          options={talukOptions}
+          placeholder="Select taluk..."
+          searchPlaceholder="Search taluk..."
+          ariaLabel="Taluk"
+          triggerClassName="!bg-surface text-body-sm"
         />
       </div>
 
@@ -661,12 +729,14 @@ export default function CompanyPropertyMasterPage() {
         <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
           Village
         </label>
-        <input
-          type="text"
-          placeholder="e.g. Kelambakkam"
+        <SearchableSelect
           value={formData.village}
-          onChange={(e) => setFormData({ ...formData, village: e.target.value })}
-          className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+          onChange={(val) => setFormData((prev) => ({ ...prev, village: val }))}
+          options={villageOptions}
+          placeholder="Select village..."
+          searchPlaceholder="Search village..."
+          ariaLabel="Village"
+          triggerClassName="!bg-surface text-body-sm"
         />
       </div>
 
