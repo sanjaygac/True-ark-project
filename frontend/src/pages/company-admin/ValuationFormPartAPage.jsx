@@ -541,453 +541,454 @@ export default function ValuationFormPartAPage() {
         </div>
       )}
 
-      {/* Main Form Content (same gap size as Company Master & Plan Master) */}
-      <main className="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-4 flex flex-col gap-3">
-        {/* Card 1: Purpose & Bank Reference */}
-        <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-4 sm:p-5 shadow-sm flex flex-col gap-3.5">
-          <div className="flex items-center gap-3 border-b border-outline-variant pb-2.5">
-            <span className="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-title-md">account_balance</span>
-            </span>
-            <div>
-              <h2 className="font-headline text-headline-sm text-primary">Purpose &amp; Bank Reference</h2>
-              <p className="font-body text-body-sm text-on-surface-variant">
-                Mandate details, inspection dates, borrower identity, and title holder particulars.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Purpose of Valuation</span>
-              <select
-                value={purpose}
-                onChange={(e) => setPurpose(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              >
-                <option>Mortgage / Collateral Security</option>
-                <option>Term Loan Renewal / Revaluation</option>
-                <option>NPA / SARFAESI Reserve Price</option>
-                <option>Capital Gains / Fair Market Assessment</option>
-              </select>
-            </label>
-
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Date of Site Inspection</span>
-              <input
-                type="date"
-                value={inspectionDate}
-                onChange={(e) => setInspectionDate(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              />
-            </label>
-
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Date of Valuation Report</span>
-              <input
-                type="date"
-                value={reportDate}
-                onChange={(e) => setReportDate(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              />
-            </label>
-
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Borrower / Applicant Name</span>
-              <input
-                type="text"
-                value={borrowerName}
-                onChange={(e) => setBorrowerName(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              />
-            </label>
-
-            <label className="flex flex-col gap-1.5 md:col-span-2">
-              <span className="font-label text-label-md text-on-surface">Registered Owner Name(s) as per Title Deed</span>
-              <input
-                type="text"
-                value={ownerName}
-                onChange={(e) => setOwnerName(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              />
-            </label>
-
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Person Met at Site</span>
-              <input
-                type="text"
-                value={personMetAtSite}
-                onChange={(e) => setPersonMetAtSite(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              />
-            </label>
-          </div>
-        </section>
-
-        {/* Card 2: Property Identification & Location */}
-        <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-4 sm:p-5 shadow-sm flex flex-col gap-3.5">
-          {/* Single Green Button to Select Property from Property Master */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-outline-variant/60">
-            <div className="relative" ref={propertyDropdownRef}>
-              <button
-                type="button"
-                onClick={() => setIsPropertyPickerOpen((prev) => !prev)}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded bg-tertiary text-on-tertiary font-label text-label-md hover:opacity-95 transition-colors duration-state-change whitespace-nowrap cursor-pointer shadow-xs"
-              >
-                <span className="material-symbols-outlined text-[18px]">home_work</span>
-                <span>Select Property from Property Master</span>
-                <span className={`material-symbols-outlined text-[16px] transition-transform duration-200 ${isPropertyPickerOpen ? 'rotate-180' : ''}`}>
-                  expand_more
+      {/* Main Form Content (Unified Single Container) */}
+      <main className="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-5">
+        <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-5 sm:p-6 shadow-sm flex flex-col gap-6">
+          {/* Subsection 1: Purpose & Bank Reference + Property Master Picker */}
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-3.5">
+              <div className="flex items-center gap-3">
+                <span className="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-title-md">account_balance</span>
                 </span>
-              </button>
-
-              {/* Dropdown Popover */}
-              {isPropertyPickerOpen && (
-                <div className="absolute left-0 top-full mt-1.5 z-40 w-[340px] sm:w-[480px] bg-surface-container-lowest border border-outline-variant rounded-lg shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-                  <div className="p-2.5 border-b border-outline-variant bg-surface-container-low">
-                    <div className="relative">
-                      <span className="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">
-                        search
-                      </span>
-                      <input
-                        type="text"
-                        value={propertySearchTerm}
-                        onChange={(e) => setPropertySearchTerm(e.target.value)}
-                        placeholder="Search by property, survey no, owner, district..."
-                        className="w-full pl-8 pr-3 py-1.5 rounded border border-outline-variant bg-surface text-[12.5px] text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                        autoFocus
-                      />
-                    </div>
-                  </div>
-
-                  <div className="max-h-64 overflow-y-auto divide-y divide-outline-variant/40">
-                    {filteredAvailableProperties.length === 0 ? (
-                      <div className="p-4 text-center text-[12px] text-on-surface-variant">
-                        No matching registered properties found
-                      </div>
-                    ) : (
-                      filteredAvailableProperties.map((p) => {
-                        const isSelected = selectedPropertyId === p.id || selectedPropertyId === p.code;
-                        return (
-                          <button
-                            key={p.id}
-                            type="button"
-                            onClick={() => {
-                              handleSelectPropertyFromMaster(p.id);
-                              setIsPropertyPickerOpen(false);
-                            }}
-                            className={`w-full text-left p-3 hover:bg-surface-container-low transition-colors flex items-start justify-between gap-3 cursor-pointer ${
-                              isSelected ? 'bg-primary-container/25 border-l-4 border-l-primary' : ''
-                            }`}
-                          >
-                            <div className="min-w-0 flex-1">
-                              <div className="flex items-center gap-2">
-                                <span className="font-mono text-[11px] font-bold text-primary px-1.5 py-0.5 rounded bg-primary/10">
-                                  {p.code}
-                                </span>
-                                <span className="text-[13px] font-semibold text-on-surface truncate">
-                                  {p.property}
-                                </span>
-                              </div>
-                              <p className="text-[11.5px] text-on-surface-variant truncate mt-1">
-                                Owner: <strong className="text-on-surface font-medium">{p.owner}</strong> • {p.district} ({p.taluk})
-                              </p>
-                              {p.extent && (
-                                <span className="text-[11px] text-primary/80 font-medium">
-                                  Extent: {p.extent}
-                                </span>
-                              )}
-                            </div>
-                            {isSelected && (
-                              <span className="material-symbols-outlined text-primary text-[20px] shrink-0 mt-1">
-                                check_circle
-                              </span>
-                            )}
-                          </button>
-                        );
-                      })
-                    )}
-                  </div>
+                <div>
+                  <h2 className="font-headline text-headline-sm text-primary">Purpose &amp; Bank Reference</h2>
+                  <p className="font-body text-body-sm text-on-surface-variant">
+                    Mandate details, inspection dates, borrower identity, and title holder particulars.
+                  </p>
                 </div>
-              )}
+              </div>
+
+              {/* Single Green Button to Select Property from Property Master */}
+              <div className="flex flex-wrap items-center gap-2.5">
+                {selectedPropertyId && (
+                  <div className="flex items-center gap-1.5">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-container/80 border border-secondary/30 text-on-secondary-container text-[12px] font-medium">
+                      <span className="material-symbols-outlined text-[15px] text-secondary">check_circle</span>
+                      <span className="max-w-[180px] sm:max-w-xs truncate">
+                        {availableProperties.find((p) => p.id === selectedPropertyId || p.code === selectedPropertyId)?.code} — {availableProperties.find((p) => p.id === selectedPropertyId || p.code === selectedPropertyId)?.property}
+                      </span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedPropertyId('');
+                        localStorage.removeItem('trueark_active_valuation_property_id');
+                        setPropertyNotice('Selection cleared. You can manually enter or edit property data.');
+                        setTimeout(() => setPropertyNotice(''), 3000);
+                      }}
+                      title="Clear property selection"
+                      className="w-7 h-7 rounded-full hover:bg-surface-container-low text-on-surface-variant hover:text-red-600 flex items-center justify-center transition-colors cursor-pointer"
+                    >
+                      <span className="material-symbols-outlined text-[16px]">close</span>
+                    </button>
+                  </div>
+                )}
+
+                <div className="relative" ref={propertyDropdownRef}>
+                  <button
+                    type="button"
+                    onClick={() => setIsPropertyPickerOpen((prev) => !prev)}
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded bg-tertiary text-on-tertiary font-label text-label-md hover:opacity-95 transition-colors duration-state-change whitespace-nowrap cursor-pointer shadow-xs"
+                  >
+                    <span className="material-symbols-outlined text-[18px]">home_work</span>
+                    <span>Select Property from Property Master</span>
+                    <span className={`material-symbols-outlined text-[16px] transition-transform duration-200 ${isPropertyPickerOpen ? 'rotate-180' : ''}`}>
+                      expand_more
+                    </span>
+                  </button>
+
+                  {/* Dropdown Popover */}
+                  {isPropertyPickerOpen && (
+                    <div className="absolute left-0 sm:left-auto sm:right-0 top-full mt-1.5 z-40 w-[340px] sm:w-[460px] bg-surface-container-lowest border border-outline-variant rounded-lg shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+                      <div className="p-2.5 border-b border-outline-variant bg-surface-container-low">
+                        <div className="relative">
+                          <span className="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">
+                            search
+                          </span>
+                          <input
+                            type="text"
+                            value={propertySearchTerm}
+                            onChange={(e) => setPropertySearchTerm(e.target.value)}
+                            placeholder="Search by property, survey no, owner, district..."
+                            className="w-full pl-8 pr-3 py-1.5 rounded border border-outline-variant bg-surface text-[12.5px] text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                            autoFocus
+                          />
+                        </div>
+                      </div>
+
+                      <div className="max-h-64 overflow-y-auto divide-y divide-outline-variant/40">
+                        {filteredAvailableProperties.length === 0 ? (
+                          <div className="p-4 text-center text-[12px] text-on-surface-variant">
+                            No matching registered properties found
+                          </div>
+                        ) : (
+                          filteredAvailableProperties.map((p) => {
+                            const isSelected = selectedPropertyId === p.id || selectedPropertyId === p.code;
+                            return (
+                              <button
+                                key={p.id}
+                                type="button"
+                                onClick={() => {
+                                  handleSelectPropertyFromMaster(p.id);
+                                  setIsPropertyPickerOpen(false);
+                                }}
+                                className={`w-full text-left p-3 hover:bg-surface-container-low transition-colors flex items-start justify-between gap-3 cursor-pointer ${
+                                  isSelected ? 'bg-primary-container/25 border-l-4 border-l-primary' : ''
+                                }`}
+                              >
+                                <div className="min-w-0 flex-1">
+                                  <div className="flex items-center gap-2">
+                                    <span className="font-mono text-[11px] font-bold text-primary px-1.5 py-0.5 rounded bg-primary/10">
+                                      {p.code}
+                                    </span>
+                                    <span className="text-[13px] font-semibold text-on-surface truncate">
+                                      {p.property}
+                                    </span>
+                                  </div>
+                                  <p className="text-[11.5px] text-on-surface-variant truncate mt-1">
+                                    Owner: <strong className="text-on-surface font-medium">{p.owner}</strong> • {p.district} ({p.taluk})
+                                  </p>
+                                  {p.extent && (
+                                    <span className="text-[11px] text-primary/80 font-medium">
+                                      Extent: {p.extent}
+                                    </span>
+                                  )}
+                                </div>
+                                {isSelected && (
+                                  <span className="material-symbols-outlined text-primary text-[20px] shrink-0 mt-1">
+                                    check_circle
+                                  </span>
+                                )}
+                              </button>
+                            );
+                          })
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
 
-            {selectedPropertyId && (
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-container/80 border border-secondary/30 text-on-secondary-container text-[12px] font-medium">
-                  <span className="material-symbols-outlined text-[15px] text-secondary">check_circle</span>
-                  <span className="max-w-[220px] sm:max-w-sm truncate">
-                    {availableProperties.find((p) => p.id === selectedPropertyId || p.code === selectedPropertyId)?.code} — {availableProperties.find((p) => p.id === selectedPropertyId || p.code === selectedPropertyId)?.property}
-                  </span>
+            {propertyNotice && (
+              <div className="p-2.5 sm:px-3.5 rounded bg-secondary-container/60 border border-secondary/30 text-on-secondary-container font-medium text-[12px] flex items-center gap-2 animate-in fade-in duration-150">
+                <span className={`material-symbols-outlined text-[17px] text-secondary ${isGeoResolving ? 'animate-spin' : ''}`}>
+                  {isGeoResolving ? 'sync' : 'verified'}
                 </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedPropertyId('');
-                    localStorage.removeItem('trueark_active_valuation_property_id');
-                    setPropertyNotice('Selection cleared. You can manually enter or edit property data.');
-                    setTimeout(() => setPropertyNotice(''), 3000);
-                  }}
-                  title="Clear property selection"
-                  className="w-7 h-7 rounded-full hover:bg-surface-container-low text-on-surface-variant hover:text-red-600 flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <span className="material-symbols-outlined text-[16px]">close</span>
-                </button>
+                <span className="flex-1">{propertyNotice}</span>
               </div>
             )}
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Purpose of Valuation</span>
+                <select
+                  value={purpose}
+                  onChange={(e) => setPurpose(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                >
+                  <option>Mortgage / Collateral Security</option>
+                  <option>Term Loan Renewal / Revaluation</option>
+                  <option>NPA / SARFAESI Reserve Price</option>
+                  <option>Capital Gains / Fair Market Assessment</option>
+                </select>
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Date of Site Inspection</span>
+                <input
+                  type="date"
+                  value={inspectionDate}
+                  onChange={(e) => setInspectionDate(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Date of Valuation Report</span>
+                <input
+                  type="date"
+                  value={reportDate}
+                  onChange={(e) => setReportDate(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Borrower / Applicant Name</span>
+                <input
+                  type="text"
+                  value={borrowerName}
+                  onChange={(e) => setBorrowerName(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Registered Owner Name(s) as per Title Deed</span>
+                <input
+                  type="text"
+                  value={ownerName}
+                  onChange={(e) => setOwnerName(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Person Met at Site</span>
+                <input
+                  type="text"
+                  value={personMetAtSite}
+                  onChange={(e) => setPersonMetAtSite(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                />
+              </label>
+            </div>
           </div>
 
-          {propertyNotice && (
-            <div className="p-2 sm:px-3 rounded bg-secondary-container/60 border border-secondary/30 text-on-secondary-container font-medium text-[12px] flex items-center gap-2 animate-in fade-in duration-150">
-              <span className={`material-symbols-outlined text-[17px] text-secondary ${isGeoResolving ? 'animate-spin' : ''}`}>
-                {isGeoResolving ? 'sync' : 'verified'}
+          {/* Subsection 2: Property Details, Survey & Location */}
+          <div className="border-t border-outline-variant/80 pt-5">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Property Classification</span>
+                <select
+                  value={classification}
+                  onChange={(e) => setClassification(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                >
+                  <option>Residential Land &amp; Building (G+1)</option>
+                  <option>Vacant Residential Plot</option>
+                  <option>Commercial Complex</option>
+                  <option>Industrial Shed &amp; Land</option>
+                </select>
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Tenure / Ownership Type</span>
+                <select
+                  value={tenure}
+                  onChange={(e) => setTenure(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                >
+                  <option>Freehold (Absolute Title)</option>
+                  <option>Leasehold</option>
+                </select>
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Sub-Registrar Office (SRO)</span>
+                <input
+                  type="text"
+                  value={sroOffice}
+                  onChange={(e) => setSroOffice(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Survey No.</span>
+                <input
+                  type="text"
+                  value={surveyNo}
+                  onChange={(e) => setSurveyNo(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Sub-Division</span>
+                <input
+                  type="text"
+                  value={subDivision}
+                  onChange={(e) => setSubDivision(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">T.S. No.</span>
+                <input
+                  type="text"
+                  value={tsNo}
+                  onChange={(e) => setTsNo(e.target.value)}
+                  placeholder="e.g., TS-142/3B"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5 md:col-span-3">
+                <span className="font-label text-label-md text-on-surface">Postal Address of Property</span>
+                <input
+                  type="text"
+                  value={postalAddress}
+                  onChange={(e) => setPostalAddress(e.target.value)}
+                  placeholder="Plot No., Street Name, Locality, City/District — PIN"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">District</span>
+                <select
+                  value={selectedDistrict}
+                  onChange={handleDistrictChange}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none cursor-pointer"
+                >
+                  {districts.map((d) => (
+                    <option key={d} value={d}>
+                      {d}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Taluk</span>
+                <select
+                  value={selectedTaluk}
+                  onChange={handleTalukChange}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none cursor-pointer"
+                >
+                  {taluks.map((t) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Village</span>
+                <select
+                  value={selectedVillage}
+                  onChange={(e) => setSelectedVillage(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none cursor-pointer"
+                >
+                  {villages.map((v) => (
+                    <option key={v} value={v}>
+                      {v}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Latitude</span>
+                <input
+                  type="text"
+                  value={latitude}
+                  onChange={(e) => setLatitude(e.target.value)}
+                  onBlur={() => {
+                    if (latitude && longitude && (!postalAddress || !localBody)) {
+                      handleReverseGeocodePartA();
+                    }
+                  }}
+                  placeholder="e.g. 12.7894° N"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Longitude</span>
+                <input
+                  type="text"
+                  value={longitude}
+                  onChange={(e) => setLongitude(e.target.value)}
+                  onBlur={() => {
+                    if (latitude && longitude && (!postalAddress || !localBody)) {
+                      handleReverseGeocodePartA();
+                    }
+                  }}
+                  placeholder="e.g. 80.2215° E"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Local Body Jurisdiction</span>
+                <input
+                  type="text"
+                  value={localBody}
+                  onChange={(e) => setLocalBody(e.target.value)}
+                  placeholder="e.g. Kelambakkam Town Panchayat"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                />
+              </label>
+            </div>
+          </div>
+
+          {/* Subsection 3: Legal & Title Documents Verified */}
+          <div className="border-t border-outline-variant/80 pt-5 flex flex-col gap-4">
+            <div className="flex items-center gap-3">
+              <span className="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-title-md">gavel</span>
               </span>
-              <span className="flex-1">{propertyNotice}</span>
+              <div>
+                <h2 className="font-headline text-headline-sm text-primary">Legal &amp; Title Documents Verified</h2>
+                <p className="font-body text-body-sm text-on-surface-variant">
+                  Perused original/photocopy title deeds, revenue extracts, and encumbrance records.
+                </p>
+              </div>
             </div>
-          )}
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Property Classification</span>
-              <select
-                value={classification}
-                onChange={(e) => setClassification(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              >
-                <option>Residential Land &amp; Building (G+1)</option>
-                <option>Vacant Residential Plot</option>
-                <option>Commercial Complex</option>
-                <option>Industrial Shed &amp; Land</option>
-              </select>
-            </label>
-
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Tenure / Ownership Type</span>
-              <select
-                value={tenure}
-                onChange={(e) => setTenure(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              >
-                <option>Freehold (Absolute Title)</option>
-                <option>Leasehold</option>
-              </select>
-            </label>
-
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Sub-Registrar Office (SRO)</span>
-              <input
-                type="text"
-                value={sroOffice}
-                onChange={(e) => setSroOffice(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              />
-            </label>
-
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Survey No.</span>
-              <input
-                type="text"
-                value={surveyNo}
-                onChange={(e) => setSurveyNo(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              />
-            </label>
-
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Sub-Division</span>
-              <input
-                type="text"
-                value={subDivision}
-                onChange={(e) => setSubDivision(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              />
-            </label>
-
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">T.S. No.</span>
-              <input
-                type="text"
-                value={tsNo}
-                onChange={(e) => setTsNo(e.target.value)}
-                placeholder="e.g., TS-142/3B"
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              />
-            </label>
-
-            {/* Row 1 of Image: Postal Address of Property (3 columns) */}
-            <label className="flex flex-col gap-1.5 md:col-span-3">
-              <span className="font-label text-label-md text-on-surface">Postal Address of Property</span>
-              <input
-                type="text"
-                value={postalAddress}
-                onChange={(e) => setPostalAddress(e.target.value)}
-                placeholder="Plot No., Street Name, Locality, City/District — PIN"
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              />
-            </label>
-
-            {/* Row 2 of Image: Cascading Location Selectors - District, Taluk, Village */}
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">District</span>
-              <select
-                value={selectedDistrict}
-                onChange={handleDistrictChange}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none cursor-pointer"
-              >
-                {districts.map((d) => (
-                  <option key={d} value={d}>
-                    {d}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Taluk</span>
-              <select
-                value={selectedTaluk}
-                onChange={handleTalukChange}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none cursor-pointer"
-              >
-                {taluks.map((t) => (
-                  <option key={t} value={t}>
-                    {t}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Village</span>
-              <select
-                value={selectedVillage}
-                onChange={(e) => setSelectedVillage(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none cursor-pointer"
-              >
-                {villages.map((v) => (
-                  <option key={v} value={v}>
-                    {v}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            {/* Row 3 of Image: Latitude, Longitude, Local Body Jurisdiction */}
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Latitude</span>
-              <input
-                type="text"
-                value={latitude}
-                onChange={(e) => setLatitude(e.target.value)}
-                onBlur={() => {
-                  if (latitude && longitude && (!postalAddress || !localBody)) {
-                    handleReverseGeocodePartA();
-                  }
-                }}
-                placeholder="e.g. 12.7894° N"
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              />
-            </label>
-
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Longitude</span>
-              <input
-                type="text"
-                value={longitude}
-                onChange={(e) => setLongitude(e.target.value)}
-                onBlur={() => {
-                  if (latitude && longitude && (!postalAddress || !localBody)) {
-                    handleReverseGeocodePartA();
-                  }
-                }}
-                placeholder="e.g. 80.2215° E"
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              />
-            </label>
-
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Local Body Jurisdiction</span>
-              <input
-                type="text"
-                value={localBody}
-                onChange={(e) => setLocalBody(e.target.value)}
-                placeholder="e.g. Kelambakkam Town Panchayat"
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              />
-            </label>
-          </div>
-        </section>
-
-        {/* Card 3: Legal & Title Documents Verified */}
-        <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-4 sm:p-5 shadow-sm flex flex-col gap-3.5">
-          <div className="flex items-center gap-3 border-b border-outline-variant pb-2.5">
-            <span className="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-title-md">gavel</span>
-            </span>
-            <div>
-              <h2 className="font-headline text-headline-sm text-primary">Legal &amp; Title Documents Verified</h2>
-              <p className="font-body text-body-sm text-on-surface-variant">
-                Perused original/photocopy title deeds, revenue extracts, and encumbrance records.
-              </p>
-            </div>
-          </div>
-
-          <div className="border border-outline-variant rounded-md overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead className="bg-surface-container-low border-b border-outline-variant">
-                <tr>
-                  <th scope="col" className="px-3.5 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap">
-                    Document Type
-                  </th>
-                  <th scope="col" className="px-3.5 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap">
-                    Registration / Ref No.
-                  </th>
-                  <th scope="col" className="px-3.5 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap">
-                    Date
-                  </th>
-                  <th scope="col" className="px-3.5 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap">
-                    Issuing Authority
-                  </th>
-                  <th scope="col" className="px-3.5 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap">
-                    Status
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-outline-variant">
-                {verifiedDocs.map((doc, idx) => (
-                  <tr key={idx} className="hover:bg-surface-container-low/50 transition-colors">
-                    <td className="px-3.5 py-3 font-label text-label-md text-primary whitespace-nowrap">
-                      {doc.type}
-                    </td>
-                    <td className="px-3.5 py-3 font-mono text-[13px] text-primary whitespace-nowrap">
-                      {doc.refNo}
-                    </td>
-                    <td className="px-3.5 py-3 font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">
-                      {doc.date}
-                    </td>
-                    <td className="px-3.5 py-3 font-body text-body-sm text-on-surface whitespace-nowrap">
-                      {doc.authority}
-                    </td>
-                    <td className="px-3.5 py-3 whitespace-nowrap">
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
-                        {doc.status}
-                      </span>
-                    </td>
+            <div className="border border-outline-variant rounded-md overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead className="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" className="px-3.5 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap">
+                      Document Type
+                    </th>
+                    <th scope="col" className="px-3.5 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap">
+                      Registration / Ref No.
+                    </th>
+                    <th scope="col" className="px-3.5 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap">
+                      Date
+                    </th>
+                    <th scope="col" className="px-3.5 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap">
+                      Issuing Authority
+                    </th>
+                    <th scope="col" className="px-3.5 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap">
+                      Status
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-outline-variant">
+                  {verifiedDocs.map((doc, idx) => (
+                    <tr key={idx} className="hover:bg-surface-container-low/50 transition-colors">
+                      <td className="px-3.5 py-3 font-label text-label-md text-primary whitespace-nowrap">
+                        {doc.type}
+                      </td>
+                      <td className="px-3.5 py-3 font-mono text-[13px] text-primary whitespace-nowrap">
+                        {doc.refNo}
+                      </td>
+                      <td className="px-3.5 py-3 font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">
+                        {doc.date}
+                      </td>
+                      <td className="px-3.5 py-3 font-body text-body-sm text-on-surface whitespace-nowrap">
+                        {doc.authority}
+                      </td>
+                      <td className="px-3.5 py-3 whitespace-nowrap">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                          {doc.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
 
-          <label className="flex flex-col gap-1.5">
-            <span className="font-label text-label-md text-on-surface">Title &amp; Boundary Consistency Remarks</span>
-            <textarea
-              rows={2}
-              value={remarks}
-              onChange={(e) => setRemarks(e.target.value)}
-              className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-            />
-          </label>
+            <label className="flex flex-col gap-1.5">
+              <span className="font-label text-label-md text-on-surface">Title &amp; Boundary Consistency Remarks</span>
+              <textarea
+                rows={2}
+                value={remarks}
+                onChange={(e) => setRemarks(e.target.value)}
+                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+              />
+            </label>
+          </div>
         </section>
       </main>
 
