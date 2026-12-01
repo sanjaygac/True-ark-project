@@ -95,11 +95,6 @@ export default function CompanyApprovalsPage() {
     );
   };
 
-  const pendingCount = submissions.filter((s) => s.status === 'Pending Review').length;
-  const approvedInTable = submissions.filter((s) => s.status === 'Approved').length;
-  const returnedCount = submissions.filter((s) => s.status === 'Returned').length;
-  const approvedThisMonth = 26 + approvedInTable;
-
   const filteredSubmissions = submissions.filter((item) => {
     const q = searchTerm.trim().toLowerCase();
     const matchesQuery =
@@ -144,7 +139,7 @@ export default function CompanyApprovalsPage() {
       {/* Main Workspace */}
       <div className="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto overflow-x-hidden">
         {/* Top Action Bar */}
-        <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-5 lg:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 shrink-0">
+        <header className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-5 lg:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2 min-w-0">
             <button
               type="button"
@@ -179,7 +174,7 @@ export default function CompanyApprovalsPage() {
             </div>
 
             {/* Searchable Status Filter Dropdown */}
-            <div className="w-full sm:w-40 shrink-0">
+            <div className="w-full sm:w-36 shrink-0">
               <SearchableSelect
                 value={statusFilter}
                 onChange={(val) => setStatusFilter(val)}
@@ -193,51 +188,6 @@ export default function CompanyApprovalsPage() {
         </header>
 
         <main className="p-3 sm:p-4 flex-1 flex flex-col gap-3 min-w-0">
-          {/* KPI Summary Row (3 Cards) */}
-          <section aria-label="Approval Summary Metrics" className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-stretch">
-            <article className="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-3.5 sm:p-4 shadow-sm flex flex-col justify-between gap-2">
-              <header className="flex items-center justify-between gap-2">
-                <h2 className="font-label text-label-sm text-on-surface-variant whitespace-nowrap">
-                  Pending Review
-                </h2>
-                <span className="material-symbols-outlined text-warning text-title-md shrink-0" aria-hidden="true">
-                  pending_actions
-                </span>
-              </header>
-              <p className="font-headline text-[15px] sm:text-[16px] lg:text-[17px] font-bold text-primary tabular-nums">
-                {pendingCount}
-              </p>
-            </article>
-
-            <article className="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-3.5 sm:p-4 shadow-sm flex flex-col justify-between gap-2">
-              <header className="flex items-center justify-between gap-2">
-                <h2 className="font-label text-label-sm text-on-surface-variant whitespace-nowrap">
-                  Approved This Month
-                </h2>
-                <span className="material-symbols-outlined text-secondary text-title-md shrink-0" aria-hidden="true">
-                  verified
-                </span>
-              </header>
-              <p className="font-headline text-[15px] sm:text-[16px] lg:text-[17px] font-bold text-primary tabular-nums">
-                {approvedThisMonth}
-              </p>
-            </article>
-
-            <article className="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-3.5 sm:p-4 shadow-sm flex flex-col justify-between gap-2">
-              <header className="flex items-center justify-between gap-2">
-                <h2 className="font-label text-label-sm text-on-surface-variant whitespace-nowrap">
-                  Returned for Revision
-                </h2>
-                <span className="material-symbols-outlined text-error text-title-md shrink-0" aria-hidden="true">
-                  assignment_return
-                </span>
-              </header>
-              <p className="font-headline text-[15px] sm:text-[16px] lg:text-[17px] font-bold text-primary tabular-nums">
-                {returnedCount}
-              </p>
-            </article>
-          </section>
-
           {/* Sign-Off Queue Table Card */}
           <section className="bg-surface-container-lowest border border-outline-variant rounded-md shadow-sm overflow-hidden">
             <div className="px-3.5 sm:px-4 py-3 border-b border-outline-variant flex flex-wrap items-center justify-between gap-3">
@@ -260,25 +210,25 @@ export default function CompanyApprovalsPage() {
                 </colgroup>
                 <thead className="bg-surface-container-low border-b border-outline-variant">
                   <tr>
-                    <th scope="col" className="px-2 sm:px-2.5 py-2 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
+                    <th scope="col" className="px-2 xl:px-3 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
                       Valuation ID
                     </th>
-                    <th scope="col" className="px-2 sm:px-2.5 py-2 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
+                    <th scope="col" className="px-2 xl:px-3 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
                       Property / Survey No.
                     </th>
-                    <th scope="col" className="px-2 sm:px-2.5 py-2 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
+                    <th scope="col" className="px-2 xl:px-3 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
                       Client
                     </th>
-                    <th scope="col" className="px-2 sm:px-2.5 py-2 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
+                    <th scope="col" className="px-2 xl:px-3 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
                       Submitted By
                     </th>
-                    <th scope="col" className="px-2 sm:px-2.5 py-2 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
+                    <th scope="col" className="px-2 xl:px-3 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
                       Assessed Value
                     </th>
-                    <th scope="col" className="px-2 sm:px-2.5 py-2 font-label text-label-sm text-on-surface-variant text-center whitespace-nowrap truncate">
+                    <th scope="col" className="px-2 xl:px-3 py-2.5 font-label text-label-sm text-on-surface-variant text-center whitespace-nowrap truncate">
                       Status
                     </th>
-                    <th scope="col" className="px-2 sm:px-2.5 py-2 font-label text-label-sm text-on-surface-variant text-right whitespace-nowrap">
+                    <th scope="col" className="px-2 xl:px-3 py-2.5 font-label text-label-sm text-on-surface-variant text-right whitespace-nowrap">
                       Actions
                     </th>
                   </tr>
@@ -287,25 +237,25 @@ export default function CompanyApprovalsPage() {
                   {filteredSubmissions.length > 0 ? (
                     filteredSubmissions.map((item, index) => (
                       <tr key={item.id} className="approval-row hover:bg-surface-container-low/50 transition-colors duration-state-change">
-                        <td className="px-2 sm:px-2.5 py-2 font-body text-body-sm text-primary font-medium tabular-nums whitespace-nowrap truncate" title={item.code}>
+                        <td className="px-2 xl:px-3 py-2.5 sm:py-3 font-body text-body-sm text-primary font-medium tabular-nums whitespace-nowrap truncate" title={item.code}>
                           {truncateText(item.code, 15)}
                         </td>
-                        <td className="px-2 sm:px-2.5 py-2 font-body text-body-sm text-on-surface whitespace-nowrap truncate" title={item.property}>
+                        <td className="px-2 xl:px-3 py-2.5 sm:py-3 font-body text-body-sm text-on-surface whitespace-nowrap truncate" title={item.property}>
                           {truncateText(item.property, 15)}
                         </td>
-                        <td className="px-2 sm:px-2.5 py-2 font-body text-body-sm text-on-surface-variant whitespace-nowrap truncate" title={item.client}>
+                        <td className="px-2 xl:px-3 py-2.5 sm:py-3 font-body text-body-sm text-on-surface-variant whitespace-nowrap truncate" title={item.client}>
                           {truncateText(item.client, 15)}
                         </td>
-                        <td className="px-2 sm:px-2.5 py-2 font-body text-body-sm text-on-surface-variant whitespace-nowrap truncate" title={item.submittedBy}>
+                        <td className="px-2 xl:px-3 py-2.5 sm:py-3 font-body text-body-sm text-on-surface-variant whitespace-nowrap truncate" title={item.submittedBy}>
                           {truncateText(item.submittedBy, 15)}
                         </td>
-                        <td className="px-2 sm:px-2.5 py-2 font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap truncate" title={item.assessedValue}>
+                        <td className="px-2 xl:px-3 py-2.5 sm:py-3 font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap truncate" title={item.assessedValue}>
                           {truncateText(item.assessedValue, 15)}
                         </td>
-                        <td className="px-2 sm:px-2.5 py-2 text-center whitespace-nowrap">
+                        <td className="px-2 xl:px-3 py-2.5 sm:py-3 text-center whitespace-nowrap">
                           {getStatusPill(item.status)}
                         </td>
-                        <td className="px-2 sm:px-2.5 py-2 text-right whitespace-nowrap">
+                        <td className="px-2 xl:px-3 py-2.5 sm:py-3 text-right whitespace-nowrap">
                           <ActionMenu
                             align="right"
                             openUpward={index >= filteredSubmissions.length - 2 && filteredSubmissions.length > 2}
