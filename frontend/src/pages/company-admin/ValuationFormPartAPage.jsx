@@ -2,7 +2,6 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSidebar';
 import PortalTopNavbar from '../../components/common/PortalTopNavbar';
-import WordDocumentPreviewModal from '../../components/company-admin/WordDocumentPreviewModal';
 import SearchableSelect from '../../components/common/SearchableSelect';
 import { getStoredProperties } from '../../utils/propertyStore';
 import { reverseGeocodeLocation, parseCoordinates, formatLat, formatLon } from '../../utils/geoUtils';
@@ -174,7 +173,6 @@ export default function ValuationFormPartAPage() {
   const [draftSaved, setDraftSaved] = useState(false);
   const [showNextToast, setShowNextToast] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [showWordPreview, setShowWordPreview] = useState(false);
 
   useEffect(() => {
     document.title = 'Valuation Form — Part A — TrueArk';
@@ -380,7 +378,7 @@ export default function ValuationFormPartAPage() {
         <div className="flex-1 min-w-0 flex flex-col overflow-y-auto overflow-x-hidden">
         {/* Top Sticky Header */}
         <header className="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant shadow-xs shrink-0">
-          <div className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 xl:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2.5">
+          <div className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 xl:px-8 py-1 flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
               <button
                 type="button"
@@ -419,17 +417,6 @@ export default function ValuationFormPartAPage() {
               <span className="material-symbols-outlined text-[17px]">
                 {draftSaved ? 'check_circle' : 'save'}
               </span>
-            </button>
-
-            <button
-              id="preview-doc-btn"
-              type="button"
-              onClick={() => setShowWordPreview(true)}
-              className="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-white hover:bg-primary/90 transition-colors duration-state-change cursor-pointer shadow-xs shrink-0"
-              title="Preview Document"
-              aria-label="Preview Document"
-            >
-              <span className="material-symbols-outlined text-[15px]">visibility</span>
             </button>
 
             <button
@@ -987,19 +974,6 @@ export default function ValuationFormPartAPage() {
           </div>
         </section>
       </main>
-
-      {/* Word Document Preview Modal with Multi-Bank Support */}
-      <WordDocumentPreviewModal
-        isOpen={showWordPreview}
-        onClose={() => setShowWordPreview(false)}
-        bankName={bankName}
-        valuerName="Vr. R. Ramasamy"
-        ibbiRegNo="IBBI/RV/05/2019/11482"
-        empanelmentCode="CAN-TN-2024-089"
-        dateOfDeclaration="14.05.2026"
-        dateOfInspection={inspectionDate || "13.05.2026"}
-        placeOfSigning="Chennai, Tamil Nadu"
-      />
       </div>
     </div>
   </div>
