@@ -88,20 +88,20 @@ export default function CompanyClientMasterPage() {
       case 'Verified':
       case 'Certified':
         return (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+          <span className="inline-flex items-center justify-center min-w-[78px] px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
             Verified
           </span>
         );
       case 'In Review':
         return (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+          <span className="inline-flex items-center justify-center min-w-[78px] px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
             In Review
           </span>
         );
       case 'Draft':
       default:
         return (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">
+          <span className="inline-flex items-center justify-center min-w-[78px] px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">
             {status}
           </span>
         );
@@ -387,7 +387,7 @@ export default function CompanyClientMasterPage() {
                     <th scope="col" className="px-2 sm:px-2.5 py-2 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
                       City &amp; Pincode
                     </th>
-                    <th scope="col" className="px-2 sm:px-2.5 py-2 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
+                    <th scope="col" className="px-2 sm:px-2.5 py-2 font-label text-label-sm text-on-surface-variant text-center whitespace-nowrap truncate">
                       Status
                     </th>
                     <th scope="col" className="px-2 sm:px-2.5 py-2 font-label text-label-sm text-on-surface-variant text-right whitespace-nowrap">
@@ -430,7 +430,7 @@ export default function CompanyClientMasterPage() {
                         </td>
 
                         {/* Status */}
-                        <td className="px-2 sm:px-2.5 py-2 whitespace-nowrap">
+                        <td className="px-2 sm:px-2.5 py-2 text-center whitespace-nowrap">
                           {getStatusBadge(item.status)}
                         </td>
 
