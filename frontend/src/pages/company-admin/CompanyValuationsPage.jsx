@@ -200,28 +200,28 @@ export default function CompanyValuationsPage() {
                 </colgroup>
                 <thead className="bg-surface-container-low border-b border-outline-variant">
                   <tr>
-                    <th scope="col" className="px-2 xl:px-3 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
+                    <th scope="col" className="px-1.5 sm:px-2.5 py-2 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
                       Valuation ID
                     </th>
-                    <th scope="col" className="px-2 xl:px-3 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
+                    <th scope="col" className="px-1.5 sm:px-2.5 py-2 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
                       Property / Survey No.
                     </th>
-                    <th scope="col" className="px-2 xl:px-3 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
+                    <th scope="col" className="px-1.5 sm:px-2.5 py-2 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
                       Client
                     </th>
-                    <th scope="col" className="px-2 xl:px-3 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
+                    <th scope="col" className="px-1.5 sm:px-2.5 py-2 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
                       Land Type
                     </th>
-                    <th scope="col" className="px-2 xl:px-3 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
+                    <th scope="col" className="px-1.5 sm:px-2.5 py-2 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
                       Extent
                     </th>
-                    <th scope="col" className="px-2 xl:px-3 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
+                    <th scope="col" className="px-1.5 sm:px-2.5 py-2 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
                       Market Value
                     </th>
-                    <th scope="col" className="px-2 xl:px-3 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap truncate">
+                    <th scope="col" className="px-1.5 sm:px-2.5 py-2 font-label text-label-sm text-on-surface-variant text-center whitespace-nowrap truncate">
                       Status
                     </th>
-                    <th scope="col" className="px-2 xl:px-3 py-2.5 font-label text-label-sm text-on-surface-variant text-right whitespace-nowrap">
+                    <th scope="col" className="px-1.5 sm:px-2.5 py-2 font-label text-label-sm text-on-surface-variant text-right whitespace-nowrap">
                       Actions
                     </th>
                   </tr>
@@ -230,28 +230,28 @@ export default function CompanyValuationsPage() {
                   {filteredValuations.length > 0 ? (
                     filteredValuations.map((item, index) => (
                       <tr key={item.id} className="hover:bg-surface-container-low/50 transition-colors duration-state-change">
-                        <td className="px-2 xl:px-3 py-2.5 sm:py-3 font-mono text-[11px] xl:text-[12px] text-primary whitespace-nowrap truncate" title={item.code}>
+                        <td className="px-1.5 sm:px-2.5 py-1.5 font-mono text-[11px] xl:text-[12px] text-primary whitespace-nowrap truncate" title={item.code}>
                           {item.code}
                         </td>
-                        <td className="px-2 xl:px-3 py-2.5 sm:py-3 font-body text-body-sm text-on-surface truncate" title={item.property}>
+                        <td className="px-1.5 sm:px-2.5 py-1.5 font-body text-body-sm text-on-surface truncate" title={item.property}>
                           {item.property}
                         </td>
-                        <td className="px-2 xl:px-3 py-2.5 sm:py-3 font-body text-body-sm text-on-surface-variant truncate" title={item.client}>
+                        <td className="px-1.5 sm:px-2.5 py-1.5 font-body text-body-sm text-on-surface-variant truncate" title={item.client}>
                           {item.client}
                         </td>
-                        <td className="px-2 xl:px-3 py-2.5 sm:py-3 font-body text-body-sm text-on-surface-variant truncate" title={item.landType}>
+                        <td className="px-1.5 sm:px-2.5 py-1.5 font-body text-body-sm text-on-surface-variant truncate" title={item.landType}>
                           {item.landType}
                         </td>
-                        <td className="px-2 xl:px-3 py-2.5 sm:py-3 font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap truncate" title={item.extent}>
+                        <td className="px-1.5 sm:px-2.5 py-1.5 font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap truncate" title={item.extent}>
                           {item.extent}
                         </td>
-                        <td className="px-2 xl:px-3 py-2.5 sm:py-3 font-label text-[12px] text-primary tabular-nums whitespace-nowrap truncate" title={item.marketValue}>
+                        <td className="px-1.5 sm:px-2.5 py-1.5 font-label text-[12px] text-primary tabular-nums whitespace-nowrap truncate" title={item.marketValue}>
                           {item.marketValue}
                         </td>
-                        <td className="px-2 xl:px-3 py-2.5 sm:py-3 whitespace-nowrap">
+                        <td className="px-1.5 sm:px-2.5 py-1.5 text-center whitespace-nowrap">
                           {getStatusBadge(item.status)}
                         </td>
-                        <td className="px-2 xl:px-3 py-2.5 sm:py-3 text-right whitespace-nowrap">
+                        <td className="px-1.5 sm:px-2.5 py-1.5 text-right whitespace-nowrap">
                           <ActionMenu
                             align="right"
                             openUpward={index >= filteredValuations.length - 2 && filteredValuations.length > 2}
