@@ -436,11 +436,11 @@ export default function PortalTopNavbar({ portal = 'company', onMenuToggle }) {
               onClick={handleToggleUserMenu}
               aria-haspopup="menu"
               aria-expanded={userMenuOpen}
-              className="hidden sm:inline-flex items-center gap-0.5 font-label text-[13px] font-medium text-primary hover:text-tertiary transition-colors whitespace-nowrap cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-0.5 font-label text-[12px] font-medium text-primary hover:text-tertiary transition-colors whitespace-nowrap cursor-pointer"
             >
               <span>{userProfile.name}</span>
               <span
-                className={`material-symbols-outlined text-[16px] text-on-surface-variant transition-transform duration-150 ${
+                className={`material-symbols-outlined text-[15px] text-on-surface-variant transition-transform duration-150 ${
                   userMenuOpen ? 'rotate-180' : ''
                 }`}
                 aria-hidden="true"
