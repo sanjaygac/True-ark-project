@@ -330,185 +330,185 @@ export default function ValuationFormPartFPage() {
         </div>
       )}
 
-      {/* Main Form Content */}
-      <main className="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-4 flex flex-col gap-3">
-        {/* Top Summary Card: Abstract Valuation Table */}
-        <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-4 sm:p-5 shadow-xs flex flex-col gap-3.5 sm:gap-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-3 sm:pb-3.5">
-            <div className="flex items-center gap-3">
-              <span className="w-8 h-8 sm:w-9 sm:h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[18px] sm:text-[20px]">account_balance_wallet</span>
-              </span>
-              <div>
-                <h2 className="font-headline text-[15px] sm:text-[16px] lg:text-[17px] font-semibold text-primary">
-                  Abstract Valuation Table
-                </h2>
-                <p className="font-body text-body-sm text-on-surface-variant">
-                  Consolidated component-wise valuation comparing statutory Guideline Rate (GLR) and Prevailing Market Rate (PMR).
-                </p>
-              </div>
-            </div>
-
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-[12px] font-medium">
-              <span className="material-symbols-outlined text-[15px]" style={{ fontVariationSettings: "'FILL' 1" }}>
-                verified
-              </span>
-              <span>Auto-Calculated from Parts B–E</span>
-            </span>
-          </div>
-
-          <div className="border border-outline-variant rounded-md overflow-x-auto">
-            <table className="w-full text-left border-collapse min-w-[650px]">
-              <thead className="bg-surface-container-low border-b border-outline-variant">
-                <tr>
-                  <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant w-24">
-                    Part
-                  </th>
-                  <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant">
-                    Description
-                  </th>
-                  <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant text-right">
-                    Value Adopting GLR (₹)
-                  </th>
-                  <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant text-right">
-                    Value Adopting PMR (₹)
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-outline-variant">
-                {abstractRows.map((row) => (
-                  <tr key={row.part} className="hover:bg-surface-container-low/40 transition-colors">
-                    <td className="px-3.5 py-2 font-mono text-[12px] text-primary font-semibold">
-                      {row.part}
-                    </td>
-                    <td className="px-3.5 py-2 font-body text-body-sm text-on-surface">
-                      {row.desc}
-                    </td>
-                    <td className="px-3.5 py-2 font-label text-[12px] sm:text-[13px] text-primary text-right tabular-nums font-medium">
-                      {formatINR(row.glrValue)}
-                    </td>
-                    <td className="px-3.5 py-2 font-label text-[12px] sm:text-[13px] text-on-secondary-container text-right tabular-nums font-semibold">
-                      {formatINR(row.pmrValue)}
-                    </td>
-                  </tr>
-                ))}
-
-                {/* Total Gross Row */}
-                <tr className="bg-primary-container/40 border-t-2 border-primary/20">
-                  <td className="px-3.5 py-2 font-label text-[12px] sm:text-[13px] text-primary font-bold">
-                    Total
-                  </td>
-                  <td className="px-3.5 py-2 font-label text-[12px] sm:text-[13px] text-primary font-semibold">
-                    Total Gross Value (Parts B + C + D + E)
-                  </td>
-                  <td className="px-3.5 py-2 font-label text-[13px] sm:text-[14px] text-primary text-right tabular-nums font-bold">
-                    {formatINR(grossGlr)}
-                  </td>
-                  <td className="px-3.5 py-2 font-label text-[13px] sm:text-[14px] text-on-secondary-container text-right tabular-nums font-bold">
-                    {formatINR(grossPmr)}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        {/* Middle Split Section */}
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-3.5 items-stretch">
-          {/* Left Card: Adjustments & Marketability Notes */}
-          <article className="bg-surface-container-lowest border border-outline-variant rounded-md p-4 sm:p-5 shadow-xs flex flex-col gap-3.5 h-full">
-            <div className="flex items-center gap-3 border-b border-outline-variant pb-3 sm:pb-3.5">
-              <span className="w-8 h-8 sm:w-9 sm:h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[18px] sm:text-[20px]">tune</span>
-              </span>
-              <div>
-                <h2 className="font-headline text-[15px] sm:text-[16px] lg:text-[17px] font-semibold text-primary">
-                  Adjustments &amp; Marketability Notes
-                </h2>
-                <p className="font-body text-body-sm text-on-surface-variant">
-                  Factor in site-specific value additions, deductions, and valuer observations.
-                </p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-              <label className="flex flex-col gap-1.5">
-                <span className="font-label text-label-sm text-on-secondary-container font-semibold">
-                  Factors Favouring Additional Value (+ ₹)
-                </span>
-                <div className="relative flex items-center">
-                  <span className="absolute left-3 font-label text-[12px] text-on-secondary-container font-semibold">
-                    + ₹
-                  </span>
-                  <input
-                    type="number"
-                    value={additionalValue}
-                    min="0"
-                    onChange={(e) => setAdditionalValue(parseFloat(e.target.value) || 0)}
-                    className="w-full rounded border border-secondary/35 bg-secondary-container/20 pl-9 pr-3 py-1.5 sm:py-2 font-mono text-[12px] text-primary tabular-nums focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none transition-colors"
-                  />
-                </div>
-              </label>
-
-              <label className="flex flex-col gap-1.5">
-                <span className="font-label text-label-sm text-on-warning-container font-semibold">
-                  Factors Favouring Less Value (- ₹)
-                </span>
-                <div className="relative flex items-center">
-                  <span className="absolute left-3 font-label text-[12px] text-on-warning-container font-semibold">
-                    - ₹
-                  </span>
-                  <input
-                    type="number"
-                    value={lessValue}
-                    min="0"
-                    onChange={(e) => setLessValue(parseFloat(e.target.value) || 0)}
-                    className="w-full rounded border border-warning/35 bg-warning-container/20 pl-9 pr-3 py-1.5 sm:py-2 font-mono text-[12px] text-primary tabular-nums focus:border-warning focus:ring-1 focus:ring-warning focus:outline-none transition-colors"
-                  />
-                </div>
-              </label>
-            </div>
-
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-sm text-on-surface">Valuation Approach</span>
-              <textarea
-                rows={2}
-                value={valuationApproach}
-                onChange={(e) => setValuationApproach(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors"
-              />
-            </label>
-
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-sm text-on-surface">Salability</span>
-              <textarea
-                rows={2}
-                value={salability}
-                onChange={(e) => setSalability(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors"
-              />
-            </label>
-
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-sm text-on-surface">Future Rental Potential</span>
-              <textarea
-                rows={2}
-                value={futureRental}
-                onChange={(e) => setFutureRental(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors"
-              />
-            </label>
-          </article>
-
-          {/* Right Card: Highlighted Valuation Output Box */}
-          <article className="bg-surface-container-lowest border border-outline-variant rounded-md p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-3.5 sm:gap-4 h-full">
-            <div className="flex items-center justify-between gap-3 border-b border-outline-variant pb-3 sm:pb-3.5">
+      {/* Main Form Content (Unified Single Container) */}
+      <main className="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-5">
+        <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-5 sm:p-6 shadow-sm flex flex-col gap-6">
+          {/* Subsection 1: Abstract Valuation Table */}
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-3.5">
               <div className="flex items-center gap-3">
-                <span className="w-8 h-8 sm:w-9 sm:h-9 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-[18px] sm:text-[20px]">analytics</span>
+                <span className="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-title-md">account_balance_wallet</span>
                 </span>
                 <div>
-                  <h2 className="font-headline text-[15px] sm:text-[16px] lg:text-[17px] font-semibold text-primary">
+                  <h2 className="font-headline text-headline-sm text-primary">
+                    Abstract Valuation Table
+                  </h2>
+                  <p className="font-body text-body-sm text-on-surface-variant">
+                    Consolidated component-wise valuation comparing statutory Guideline Rate (GLR) and Prevailing Market Rate (PMR).
+                  </p>
+                </div>
+              </div>
+
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-[12px] font-medium">
+                <span className="material-symbols-outlined text-[15px]" style={{ fontVariationSettings: "'FILL' 1" }}>
+                  verified
+                </span>
+                <span>Auto-Calculated from Parts B–E</span>
+              </span>
+            </div>
+
+            <div className="border border-outline-variant rounded-md overflow-x-auto">
+              <table className="w-full text-left border-collapse min-w-[650px]">
+                <thead className="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant w-24">
+                      Part
+                    </th>
+                    <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant">
+                      Description
+                    </th>
+                    <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant text-right">
+                      Value Adopting GLR (₹)
+                    </th>
+                    <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant text-right">
+                      Value Adopting PMR (₹)
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-outline-variant">
+                  {abstractRows.map((row) => (
+                    <tr key={row.part} className="hover:bg-surface-container-low/40 transition-colors">
+                      <td className="px-3.5 py-2 font-mono text-[12px] text-primary font-semibold">
+                        {row.part}
+                      </td>
+                      <td className="px-3.5 py-2 font-body text-body-sm text-on-surface">
+                        {row.desc}
+                      </td>
+                      <td className="px-3.5 py-2 font-label text-[12px] sm:text-[13px] text-primary text-right tabular-nums font-medium">
+                        {formatINR(row.glrValue)}
+                      </td>
+                      <td className="px-3.5 py-2 font-label text-[12px] sm:text-[13px] text-on-secondary-container text-right tabular-nums font-semibold">
+                        {formatINR(row.pmrValue)}
+                      </td>
+                    </tr>
+                  ))}
+
+                  {/* Total Gross Row */}
+                  <tr className="bg-primary-container/40 border-t-2 border-primary/20">
+                    <td className="px-3.5 py-2 font-label text-[12px] sm:text-[13px] text-primary font-bold">
+                      Total
+                    </td>
+                    <td className="px-3.5 py-2 font-label text-[12px] sm:text-[13px] text-primary font-semibold">
+                      Total Gross Value (Parts B + C + D + E)
+                    </td>
+                    <td className="px-3.5 py-2 font-label text-[13px] sm:text-[14px] text-primary text-right tabular-nums font-bold">
+                      {formatINR(grossGlr)}
+                    </td>
+                    <td className="px-3.5 py-2 font-label text-[13px] sm:text-[14px] text-on-secondary-container text-right tabular-nums font-bold">
+                      {formatINR(grossPmr)}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Subsection 2: Adjustments & Highlighted Output */}
+          <div className="border-t border-outline-variant/80 pt-5 grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            {/* Left Column: Adjustments & Marketability Notes */}
+            <div className="flex flex-col gap-4 lg:border-r lg:border-outline-variant/70 lg:pr-6">
+              <div className="flex items-center gap-3">
+                <span className="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-title-md">tune</span>
+                </span>
+                <div>
+                  <h2 className="font-headline text-headline-sm text-primary">
+                    Adjustments &amp; Marketability Notes
+                  </h2>
+                  <p className="font-body text-body-sm text-on-surface-variant">
+                    Factor in site-specific value additions, deductions, and valuer observations.
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label className="flex flex-col gap-1.5">
+                  <span className="font-label text-label-sm text-on-secondary-container font-semibold">
+                    Factors Favouring Additional Value (+ ₹)
+                  </span>
+                  <div className="relative flex items-center">
+                    <span className="absolute left-3 font-label text-[12px] text-on-secondary-container font-semibold">
+                      + ₹
+                    </span>
+                    <input
+                      type="number"
+                      value={additionalValue}
+                      min="0"
+                      onChange={(e) => setAdditionalValue(parseFloat(e.target.value) || 0)}
+                      className="w-full rounded border border-secondary/35 bg-secondary-container/20 pl-9 pr-3 py-2 font-mono text-[13px] text-primary tabular-nums focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none"
+                    />
+                  </div>
+                </label>
+
+                <label className="flex flex-col gap-1.5">
+                  <span className="font-label text-label-sm text-on-warning-container font-semibold">
+                    Factors Favouring Less Value (- ₹)
+                  </span>
+                  <div className="relative flex items-center">
+                    <span className="absolute left-3 font-label text-[12px] text-on-warning-container font-semibold">
+                      - ₹
+                    </span>
+                    <input
+                      type="number"
+                      value={lessValue}
+                      min="0"
+                      onChange={(e) => setLessValue(parseFloat(e.target.value) || 0)}
+                      className="w-full rounded border border-warning/35 bg-warning-container/20 pl-9 pr-3 py-2 font-mono text-[13px] text-primary tabular-nums focus:border-warning focus:ring-2 focus:ring-warning/20 focus:outline-none"
+                    />
+                  </div>
+                </label>
+              </div>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Valuation Approach</span>
+                <textarea
+                  rows={2}
+                  value={valuationApproach}
+                  onChange={(e) => setValuationApproach(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Salability</span>
+                <textarea
+                  rows={2}
+                  value={salability}
+                  onChange={(e) => setSalability(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Future Rental Potential</span>
+                <textarea
+                  rows={2}
+                  value={futureRental}
+                  onChange={(e) => setFutureRental(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                />
+              </label>
+            </div>
+
+            {/* Right Column: Highlighted Valuation Output */}
+            <div className="flex flex-col justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <span className="w-8 h-8 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-title-md">analytics</span>
+                </span>
+                <div>
+                  <h2 className="font-headline text-headline-sm text-primary">
                     Highlighted Valuation Output
                   </h2>
                   <p className="font-body text-body-sm text-on-surface-variant">
@@ -516,124 +516,124 @@ export default function ValuationFormPartFPage() {
                   </p>
                 </div>
               </div>
-            </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1">
-              {/* KPI 1: Present Fair Market Value */}
-              <div className="sm:col-span-2 rounded-md bg-primary-container/70 border border-primary/20 p-3.5 sm:p-4 flex flex-col justify-between gap-1.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-label text-label-sm sm:text-label-md text-primary font-semibold">
-                    Present Fair Market Value
-                  </span>
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container-lowest border border-primary/20 font-label text-[11px] text-primary">
-                    100% FMV
-                  </span>
-                </div>
-                <p className="font-headline text-[24px] sm:text-[28px] font-bold text-primary tabular-nums tracking-tight">
-                  {formatINR(fmv)}
-                </p>
-                <p className="font-body text-[11px] sm:text-body-sm text-on-surface-variant tabular-nums">
-                  Gross PMR ({formatINR(grossPmr)}) + {formatINR(addVal)} − {formatINR(lessVal)}
-                </p>
-              </div>
-
-              {/* KPI 2: Realizable Sale Value (90%) */}
-              <div className="rounded-md bg-secondary-container/70 border border-secondary/30 p-3 sm:p-3.5 flex flex-col justify-between gap-1">
-                <span className="font-label text-[11px] sm:text-label-sm text-on-secondary-container font-semibold">
-                  Realizable Sale Value (90%)
-                </span>
-                <p className="font-headline text-[18px] sm:text-[20px] font-bold text-secondary tabular-nums">
-                  {formatINR(realizableValue)}
-                </p>
-                <span className="font-body text-[11px] text-on-secondary-container">
-                  Recommended Bank Lending Base
-                </span>
-              </div>
-
-              {/* KPI 3: Forced / Distress Sale Value (85%) */}
-              <div className="rounded-md bg-surface-container-low border border-outline-variant p-3 sm:p-3.5 flex flex-col justify-between gap-1">
-                <span className="font-label text-[11px] sm:text-label-sm text-on-surface-variant font-semibold">
-                  Forced / Distress Sale Value (85%)
-                </span>
-                <p className="font-headline text-[18px] sm:text-[20px] font-bold text-primary tabular-nums">
-                  {formatINR(distressValue)}
-                </p>
-                <span className="font-body text-[11px] text-on-surface-variant">
-                  Immediate Auction Floor
-                </span>
-              </div>
-
-              {/* KPI 4: Guideline Value */}
-              <div className="sm:col-span-2 rounded-md bg-surface-container-low border border-outline-variant p-3 sm:p-3.5 flex items-center justify-between gap-3">
-                <div>
-                  <p className="font-label text-[12px] sm:text-label-sm text-primary font-semibold">
-                    Guideline Value (Statutory Total)
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 flex-1">
+                {/* KPI 1: Present Fair Market Value */}
+                <div className="sm:col-span-2 rounded-md bg-primary-container/70 border border-primary/20 p-4 flex flex-col justify-between gap-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-label text-label-sm sm:text-label-md text-primary font-semibold">
+                      Present Fair Market Value
+                    </span>
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container-lowest border border-primary/20 font-label text-[11px] text-primary">
+                      100% FMV
+                    </span>
+                  </div>
+                  <p className="font-headline text-[24px] sm:text-[28px] font-bold text-primary tabular-nums tracking-tight">
+                    {formatINR(fmv)}
                   </p>
-                  <p className="font-body text-[11px] text-on-surface-variant">
-                    Total Gross Value adopting SRO Guideline Rate
+                  <p className="font-body text-[11px] sm:text-body-sm text-on-surface-variant tabular-nums">
+                    Gross PMR ({formatINR(grossPmr)}) + {formatINR(addVal)} − {formatINR(lessVal)}
                   </p>
                 </div>
-                <p className="font-headline text-[16px] sm:text-[18px] font-bold text-primary tabular-nums">
-                  {formatINR(guidelineValue)}
-                </p>
-              </div>
-            </div>
-          </article>
-        </section>
 
-        {/* Bottom Card: Mandatory Enclosures Checklist */}
-        <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-4 sm:p-5 shadow-xs flex flex-col gap-3.5 sm:gap-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-3 sm:pb-3.5">
-            <div className="flex items-center gap-3">
-              <span className="w-8 h-8 sm:w-9 sm:h-9 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[18px] sm:text-[20px]">folder_check</span>
-              </span>
-              <div>
-                <h2 className="font-headline text-[15px] sm:text-[16px] lg:text-[17px] font-semibold text-primary">
-                  Mandatory Enclosures Checklist
-                </h2>
-                <p className="font-body text-body-sm text-on-surface-variant">
-                  All 6 statutory and photographic enclosures required before Form-A sign-off.
-                </p>
+                {/* KPI 2: Realizable Sale Value (90%) */}
+                <div className="rounded-md bg-secondary-container/70 border border-secondary/30 p-3.5 flex flex-col justify-between gap-1">
+                  <span className="font-label text-[11px] sm:text-label-sm text-on-secondary-container font-semibold">
+                    Realizable Sale Value (90%)
+                  </span>
+                  <p className="font-headline text-[18px] sm:text-[20px] font-bold text-secondary tabular-nums">
+                    {formatINR(realizableValue)}
+                  </p>
+                  <span className="font-body text-[11px] text-on-secondary-container">
+                    Recommended Bank Lending Base
+                  </span>
+                </div>
+
+                {/* KPI 3: Forced / Distress Sale Value (85%) */}
+                <div className="rounded-md bg-surface-container-low border border-outline-variant p-3.5 flex flex-col justify-between gap-1">
+                  <span className="font-label text-[11px] sm:text-label-sm text-on-surface-variant font-semibold">
+                    Forced / Distress Sale Value (85%)
+                  </span>
+                  <p className="font-headline text-[18px] sm:text-[20px] font-bold text-primary tabular-nums">
+                    {formatINR(distressValue)}
+                  </p>
+                  <span className="font-body text-[11px] text-on-surface-variant">
+                    Immediate Auction Floor
+                  </span>
+                </div>
+
+                {/* KPI 4: Guideline Value */}
+                <div className="sm:col-span-2 rounded-md bg-surface-container-low border border-outline-variant p-3.5 flex items-center justify-between gap-3">
+                  <div>
+                    <p className="font-label text-[12px] sm:text-label-sm text-primary font-semibold">
+                      Guideline Value (Statutory Total)
+                    </p>
+                    <p className="font-body text-[11px] text-on-surface-variant">
+                      Total Gross Value adopting SRO Guideline Rate
+                    </p>
+                  </div>
+                  <p className="font-headline text-[16px] sm:text-[18px] font-bold text-primary tabular-nums">
+                    {formatINR(guidelineValue)}
+                  </p>
+                </div>
               </div>
             </div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-[12px] font-medium tabular-nums">
-              {uploadedCount} / {enclosures.length} Uploaded
-            </span>
           </div>
 
-          {/* 6-Slot Visual File Upload Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {enclosures.map((slot) => (
-              <label
-                key={slot.id}
-                className="rounded-md border border-outline-variant bg-surface p-3 flex flex-col gap-2 cursor-pointer hover:border-secondary transition-colors"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
-                      <span className="material-symbols-outlined text-[18px]">{slot.icon}</span>
-                    </span>
-                    <div className="min-w-0">
-                      <p className="font-label text-label-sm text-primary truncate" title={slot.title}>
-                        {slot.title}
-                      </p>
-                      <p className="font-body text-[11px] text-on-surface-variant truncate" title={slot.fileName}>
-                        {slot.fileName}
-                      </p>
-                    </div>
-                  </div>
-                  <span className="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-[10px] font-semibold">
-                    {slot.uploaded ? 'Uploaded' : 'Upload'}
-                  </span>
+          {/* Subsection 3: Mandatory Enclosures Checklist */}
+          <div className="border-t border-outline-variant/80 pt-5 flex flex-col gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <span className="w-8 h-8 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-title-md">folder_check</span>
+                </span>
+                <div>
+                  <h2 className="font-headline text-headline-sm text-primary">
+                    Mandatory Enclosures Checklist
+                  </h2>
+                  <p className="font-body text-body-sm text-on-surface-variant">
+                    All 6 statutory and photographic enclosures required before Form-A sign-off.
+                  </p>
                 </div>
-                <input
-                  type="file"
-                  onChange={(e) => handleFileUpload(slot.id, e)}
-                  className="sr-only"
-                />
-              </label>
-            ))}
+              </div>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-[12px] font-medium tabular-nums">
+                {uploadedCount} / {enclosures.length} Uploaded
+              </span>
+            </div>
+
+            {/* 6-Slot Visual File Upload Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              {enclosures.map((slot) => (
+                <label
+                  key={slot.id}
+                  className="rounded-md border border-outline-variant bg-surface p-3.5 flex flex-col gap-2 cursor-pointer hover:border-secondary transition-colors"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                        <span className="material-symbols-outlined text-[18px]">{slot.icon}</span>
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-label text-label-sm text-primary truncate" title={slot.title}>
+                          {slot.title}
+                        </p>
+                        <p className="font-body text-[11px] text-on-surface-variant truncate" title={slot.fileName}>
+                          {slot.fileName}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-[10px] font-semibold">
+                      {slot.uploaded ? 'Uploaded' : 'Upload'}
+                    </span>
+                  </div>
+                  <input
+                    type="file"
+                    onChange={(e) => handleFileUpload(slot.id, e)}
+                    className="sr-only"
+                  />
+                </label>
+              ))}
+            </div>
           </div>
         </section>
       </main>

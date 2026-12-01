@@ -300,285 +300,287 @@ export default function ValuationFormPartCPage() {
         </div>
       )}
 
-      {/* Main Form Content */}
-      <main className="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-4 flex flex-col gap-3">
-        {/* Card 1: Building Specifications & Structural Details */}
-        <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-4 sm:p-5 shadow-xs flex flex-col gap-3.5 sm:gap-4">
-          <div className="flex items-center gap-3 border-b border-outline-variant pb-3 sm:pb-3.5">
-            <span className="w-8 h-8 sm:w-9 sm:h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[18px] sm:text-[20px]">apartment</span>
-            </span>
-            <div className="min-w-0">
-              <h2 className="font-headline text-[15px] sm:text-[16px] lg:text-[17px] font-semibold text-primary truncate">
-                Building Specifications &amp; Structural Details
-              </h2>
-              <p className="font-body text-body-sm text-on-surface-variant">
-                Construction type, age, plan sanction compliance, and finishing specifications.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
-            {/* Type of Construction */}
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-sm sm:text-label-md text-on-surface">Type of Construction</span>
-              <select
-                value={constructionType}
-                onChange={(e) => setConstructionType(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 sm:px-3.5 sm:py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors"
-              >
-                <option value="RCC Framed Structure">RCC Framed Structure</option>
-                <option value="Load-Bearing Brick Masonry">Load-Bearing Brick Masonry</option>
-                <option value="Pre-Engineered Steel Shed">Pre-Engineered Steel Shed</option>
-              </select>
-            </label>
-
-            {/* Number of Floors */}
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-sm sm:text-label-md text-on-surface">Number of Floors</span>
-              <input
-                type="text"
-                value={numberOfFloors}
-                onChange={(e) => setNumberOfFloors(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 sm:px-3.5 sm:py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors"
-              />
-            </label>
-
-            {/* Year of Construction */}
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-sm sm:text-label-md text-on-surface">Year of Construction</span>
-              <input
-                type="number"
-                value={yearOfConstruction}
-                onChange={(e) => {
-                  const y = parseInt(e.target.value) || 0;
-                  setYearOfConstruction(y);
-                  const calculatedAge = Math.max(0, 2026 - y);
-                  setPresentAge(calculatedAge);
-                  setResidualLife(Math.max(0, 60 - calculatedAge));
-                }}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 sm:px-3.5 sm:py-2.5 font-mono text-mono-md text-primary tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors"
-              />
-            </label>
-
-            {/* Present Age of Building */}
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-sm sm:text-label-md text-on-surface">Present Age of Building (Years)</span>
-              <input
-                type="number"
-                value={presentAge}
-                onChange={(e) => {
-                  const age = parseInt(e.target.value) || 0;
-                  setPresentAge(age);
-                  setResidualLife(Math.max(0, 60 - age));
-                }}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 sm:px-3.5 sm:py-2.5 font-mono text-mono-md text-primary tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors"
-              />
-            </label>
-
-            {/* Estimated Residual Life */}
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-sm sm:text-label-md text-on-surface">Estimated Residual Life (Years)</span>
-              <input
-                type="number"
-                value={residualLife}
-                onChange={(e) => setResidualLife(parseInt(e.target.value) || 0)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 sm:px-3.5 sm:py-2.5 font-mono text-mono-md text-primary tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors"
-              />
-            </label>
-
-            {/* Condition of Exterior & Interior */}
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-sm sm:text-label-md text-on-surface">Condition of Exterior &amp; Interior</span>
-              <select
-                value={condition}
-                onChange={(e) => setCondition(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 sm:px-3.5 sm:py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors"
-              >
-                <option value="Good (Well Maintained)">Good (Well Maintained)</option>
-                <option value="Very Good / Newly Constructed">Very Good / Newly Constructed</option>
-                <option value="Fair / Needs Minor Repairs">Fair / Needs Minor Repairs</option>
-                <option value="Poor / Dilapidated">Poor / Dilapidated</option>
-              </select>
-            </label>
-
-            {/* Flooring & Staircase */}
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-sm sm:text-label-md text-on-surface">Flooring &amp; Staircase</span>
-              <input
-                type="text"
-                value={flooringStaircase}
-                onChange={(e) => setFlooringStaircase(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 sm:px-3.5 sm:py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors"
-              />
-            </label>
-
-            {/* Doors, Windows & Joinery */}
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-sm sm:text-label-md text-on-surface">Doors, Windows &amp; Joinery</span>
-              <input
-                type="text"
-                value={doorsWindows}
-                onChange={(e) => setDoorsWindows(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 sm:px-3.5 sm:py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors"
-              />
-            </label>
-
-            {/* Building Plan Approval No. */}
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-sm sm:text-label-md text-on-surface">Building Plan Approval No.</span>
-              <input
-                type="text"
-                value={approvalNo}
-                onChange={(e) => setApprovalNo(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 sm:px-3.5 sm:py-2.5 font-mono text-mono-md text-primary focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors"
-              />
-            </label>
-          </div>
-        </section>
-
-        {/* Card 2: Floor-Wise Built-Up Area & Replacement Cost Table */}
-        <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-4 sm:p-5 shadow-xs flex flex-col gap-3.5 sm:gap-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-3 sm:pb-3.5">
-            <div className="flex items-center gap-3">
-              <span className="w-8 h-8 sm:w-9 sm:h-9 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[18px] sm:text-[20px]">calculate</span>
+      {/* Main Form Content (Unified Single Container) */}
+      <main className="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-5">
+        <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-5 sm:p-6 shadow-sm flex flex-col gap-6">
+          {/* Subsection 1: Building Specifications & Structural Details */}
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center gap-3 border-b border-outline-variant pb-3.5">
+              <span className="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-title-md">apartment</span>
               </span>
-              <div>
-                <h2 className="font-headline text-[15px] sm:text-[16px] lg:text-[17px] font-semibold text-primary">
-                  Floor-Wise Built-Up Area &amp; Depreciated Value
+              <div className="min-w-0">
+                <h2 className="font-headline text-headline-sm text-primary truncate">
+                  Building Specifications &amp; Structural Details
                 </h2>
                 <p className="font-body text-body-sm text-on-surface-variant">
-                  Replacement cost computed using PWD / CPWD plinth area rates less age depreciation (7.5% for 5 yrs).
+                  Construction type, age, plan sanction compliance, and finishing specifications.
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-md text-primary tabular-nums">
-                Total Built-Up: {totalBuiltUp.toLocaleString('en-IN')} Sq.ft
-              </span>
-              <button
-                type="button"
-                onClick={handleAddFloor}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-lowest border border-outline-variant text-primary text-[12px] font-label hover:bg-surface-container-low transition-colors"
-                title="Add Another Floor"
-              >
-                <span className="material-symbols-outlined text-[15px]">add</span>
-                <span>Add Floor</span>
-              </button>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+              {/* Type of Construction */}
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Type of Construction</span>
+                <select
+                  value={constructionType}
+                  onChange={(e) => setConstructionType(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                >
+                  <option value="RCC Framed Structure">RCC Framed Structure</option>
+                  <option value="Load-Bearing Brick Masonry">Load-Bearing Brick Masonry</option>
+                  <option value="Pre-Engineered Steel Shed">Pre-Engineered Steel Shed</option>
+                </select>
+              </label>
+
+              {/* Number of Floors */}
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Number of Floors</span>
+                <input
+                  type="text"
+                  value={numberOfFloors}
+                  onChange={(e) => setNumberOfFloors(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                />
+              </label>
+
+              {/* Year of Construction */}
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Year of Construction</span>
+                <input
+                  type="number"
+                  value={yearOfConstruction}
+                  onChange={(e) => {
+                    const y = parseInt(e.target.value) || 0;
+                    setYearOfConstruction(y);
+                    const calculatedAge = Math.max(0, 2026 - y);
+                    setPresentAge(calculatedAge);
+                    setResidualLife(Math.max(0, 60 - calculatedAge));
+                  }}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                />
+              </label>
+
+              {/* Present Age of Building */}
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Present Age of Building (Years)</span>
+                <input
+                  type="number"
+                  value={presentAge}
+                  onChange={(e) => {
+                    const age = parseInt(e.target.value) || 0;
+                    setPresentAge(age);
+                    setResidualLife(Math.max(0, 60 - age));
+                  }}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                />
+              </label>
+
+              {/* Estimated Residual Life */}
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Estimated Residual Life (Years)</span>
+                <input
+                  type="number"
+                  value={residualLife}
+                  onChange={(e) => setResidualLife(parseInt(e.target.value) || 0)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                />
+              </label>
+
+              {/* Condition of Exterior & Interior */}
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Condition of Exterior &amp; Interior</span>
+                <select
+                  value={condition}
+                  onChange={(e) => setCondition(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                >
+                  <option value="Good (Well Maintained)">Good (Well Maintained)</option>
+                  <option value="Very Good / Newly Constructed">Very Good / Newly Constructed</option>
+                  <option value="Fair / Needs Minor Repairs">Fair / Needs Minor Repairs</option>
+                  <option value="Poor / Dilapidated">Poor / Dilapidated</option>
+                </select>
+              </label>
+
+              {/* Flooring & Staircase */}
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Flooring &amp; Staircase</span>
+                <input
+                  type="text"
+                  value={flooringStaircase}
+                  onChange={(e) => setFlooringStaircase(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                />
+              </label>
+
+              {/* Doors, Windows & Joinery */}
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Doors, Windows &amp; Joinery</span>
+                <input
+                  type="text"
+                  value={doorsWindows}
+                  onChange={(e) => setDoorsWindows(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                />
+              </label>
+
+              {/* Building Plan Approval No. */}
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Building Plan Approval No.</span>
+                <input
+                  type="text"
+                  value={approvalNo}
+                  onChange={(e) => setApprovalNo(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                />
+              </label>
             </div>
           </div>
 
-          <div className="border border-outline-variant rounded-md overflow-x-auto">
-            <table className="w-full text-left border-collapse min-w-[700px]">
-              <thead className="bg-surface-container-low border-b border-outline-variant">
-                <tr>
-                  <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant">
-                    Floor / Component
-                  </th>
-                  <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant text-right">
-                    Area (Sq.ft)
-                  </th>
-                  <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant text-right">
-                    GLR Rate (₹)
-                  </th>
-                  <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant text-right">
-                    PMR Rate (₹)
-                  </th>
-                  <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant text-right">
-                    Depreciated GLR (₹)
-                  </th>
-                  <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant text-right">
-                    Depreciated PMR (₹)
-                  </th>
-                  <th scope="col" className="px-2 py-2 w-10 text-center font-label text-label-sm text-on-surface-variant">
-                    <span className="sr-only">Actions</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-outline-variant">
-                {floors.map((row) => (
-                  <tr key={row.id} className="hover:bg-surface-container-low/40 transition-colors">
-                    <td className="px-3.5 py-1.5 sm:py-2 font-label text-[12px] sm:text-[13px] text-primary">
-                      <input
-                        type="text"
-                        value={row.floor}
-                        onChange={(e) => handleFloorChange(row.id, 'floor', e.target.value)}
-                        className="w-full bg-transparent border-0 border-b border-transparent hover:border-outline-variant focus:border-primary px-1 py-0.5 text-primary font-label text-[12px] sm:text-[13px] font-medium focus:outline-none transition-colors"
-                      />
-                    </td>
-                    <td className="px-3.5 py-1.5 sm:py-2 font-mono text-[12px] text-primary text-right tabular-nums">
-                      <input
-                        type="number"
-                        value={row.area}
-                        onChange={(e) => handleFloorChange(row.id, 'area', e.target.value)}
-                        className="w-20 bg-transparent border-0 border-b border-transparent hover:border-outline-variant focus:border-primary px-1 py-0.5 text-right font-mono text-[12px] text-primary focus:outline-none transition-colors"
-                      />
-                    </td>
-                    <td className="px-3.5 py-1.5 sm:py-2 font-mono text-[12px] text-on-surface-variant text-right tabular-nums">
-                      <div className="inline-flex items-center justify-end">
-                        <span className="text-on-surface-variant text-[11px] sm:text-[12px] mr-0.5">₹</span>
-                        <input
-                          type="number"
-                          value={row.glrRate}
-                          onChange={(e) => handleFloorChange(row.id, 'glrRate', e.target.value)}
-                          className="w-16 sm:w-20 bg-transparent border-0 border-b border-transparent hover:border-outline-variant focus:border-primary px-1 py-0.5 text-right font-mono text-[12px] text-on-surface-variant focus:outline-none transition-colors"
-                        />
-                      </div>
-                    </td>
-                    <td className="px-3.5 py-1.5 sm:py-2 font-mono text-[12px] text-on-surface-variant text-right tabular-nums">
-                      <div className="inline-flex items-center justify-end">
-                        <span className="text-on-surface-variant text-[11px] sm:text-[12px] mr-0.5">₹</span>
-                        <input
-                          type="number"
-                          value={row.pmrRate}
-                          onChange={(e) => handleFloorChange(row.id, 'pmrRate', e.target.value)}
-                          className="w-16 sm:w-20 bg-transparent border-0 border-b border-transparent hover:border-outline-variant focus:border-primary px-1 py-0.5 text-right font-mono text-[12px] text-on-surface-variant focus:outline-none transition-colors"
-                        />
-                      </div>
-                    </td>
-                    <td className="px-3.5 py-1.5 sm:py-2 font-label text-[12px] sm:text-[13px] text-primary text-right tabular-nums font-medium">
-                      {formatINR(row.depreciatedGlr)}
-                    </td>
-                    <td className="px-3.5 py-1.5 sm:py-2 font-label text-[12px] sm:text-[13px] text-on-secondary-container text-right tabular-nums font-semibold">
-                      {formatINR(row.depreciatedPmr)}
-                    </td>
-                    <td className="px-2 py-1.5 sm:py-2 text-center">
-                      {floors.length > 1 && (
-                        <button
-                          type="button"
-                          onClick={() => handleRemoveFloor(row.id)}
-                          className="text-outline hover:text-error transition-colors p-1"
-                          title="Remove row"
-                        >
-                          <span className="material-symbols-outlined text-[15px]">close</span>
-                        </button>
-                      )}
-                    </td>
-                  </tr>
-                ))}
+          {/* Subsection 2: Floor-Wise Built-Up Area & Replacement Cost Table */}
+          <div className="border-t border-outline-variant/80 pt-5 flex flex-col gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <span className="w-8 h-8 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-title-md">calculate</span>
+                </span>
+                <div>
+                  <h2 className="font-headline text-headline-sm text-primary">
+                    Floor-Wise Built-Up Area &amp; Depreciated Value
+                  </h2>
+                  <p className="font-body text-body-sm text-on-surface-variant">
+                    Replacement cost computed using PWD / CPWD plinth area rates less age depreciation (7.5% for 5 yrs).
+                  </p>
+                </div>
+              </div>
 
-                {/* Totals Row */}
-                <tr className="bg-primary-container/40 border-t-2 border-primary/20">
-                  <td className="px-3.5 py-2 font-label text-[12px] sm:text-[13px] text-primary font-semibold">
-                    Total Part C (Building)
-                  </td>
-                  <td className="px-3.5 py-2 font-mono text-[12px] sm:text-[13px] text-primary text-right tabular-nums font-bold">
-                    {totalBuiltUp.toLocaleString('en-IN')}
-                  </td>
-                  <td className="px-3.5 py-2 font-body text-body-sm text-on-surface-variant text-right">—</td>
-                  <td className="px-3.5 py-2 font-body text-body-sm text-on-surface-variant text-right">—</td>
-                  <td className="px-3.5 py-2 font-label text-[13px] sm:text-[14px] text-primary text-right tabular-nums font-bold">
-                    {formatINR(totalDepreciatedGlr)}
-                  </td>
-                  <td className="px-3.5 py-2 font-label text-[13px] sm:text-[14px] text-on-secondary-container text-right tabular-nums font-bold">
-                    {formatINR(totalDepreciatedPmr)}
-                  </td>
-                  <td></td>
-                </tr>
-              </tbody>
-            </table>
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-md text-primary tabular-nums">
+                  Total Built-Up: {totalBuiltUp.toLocaleString('en-IN')} Sq.ft
+                </span>
+                <button
+                  type="button"
+                  onClick={handleAddFloor}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-lowest border border-outline-variant text-primary text-[12px] font-label hover:bg-surface-container-low transition-colors cursor-pointer"
+                  title="Add Another Floor"
+                >
+                  <span className="material-symbols-outlined text-[15px]">add</span>
+                  <span>Add Floor</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="border border-outline-variant rounded-md overflow-x-auto">
+              <table className="w-full text-left border-collapse min-w-[700px]">
+                <thead className="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant">
+                      Floor / Component
+                    </th>
+                    <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant text-right">
+                      Area (Sq.ft)
+                    </th>
+                    <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant text-right">
+                      GLR Rate (₹)
+                    </th>
+                    <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant text-right">
+                      PMR Rate (₹)
+                    </th>
+                    <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant text-right">
+                      Depreciated GLR (₹)
+                    </th>
+                    <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant text-right">
+                      Depreciated PMR (₹)
+                    </th>
+                    <th scope="col" className="px-2 py-2 w-10 text-center font-label text-label-sm text-on-surface-variant">
+                      <span className="sr-only">Actions</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-outline-variant">
+                  {floors.map((row) => (
+                    <tr key={row.id} className="hover:bg-surface-container-low/40 transition-colors">
+                      <td className="px-3.5 py-1.5 sm:py-2 font-label text-[12px] sm:text-[13px] text-primary">
+                        <input
+                          type="text"
+                          value={row.floor}
+                          onChange={(e) => handleFloorChange(row.id, 'floor', e.target.value)}
+                          className="w-full bg-transparent border-0 border-b border-transparent hover:border-outline-variant focus:border-primary px-1 py-0.5 text-primary font-label text-[12px] sm:text-[13px] font-medium focus:outline-none transition-colors"
+                        />
+                      </td>
+                      <td className="px-3.5 py-1.5 sm:py-2 font-mono text-[12px] text-primary text-right tabular-nums">
+                        <input
+                          type="number"
+                          value={row.area}
+                          onChange={(e) => handleFloorChange(row.id, 'area', e.target.value)}
+                          className="w-20 bg-transparent border-0 border-b border-transparent hover:border-outline-variant focus:border-primary px-1 py-0.5 text-right font-mono text-[12px] text-primary focus:outline-none transition-colors"
+                        />
+                      </td>
+                      <td className="px-3.5 py-1.5 sm:py-2 font-mono text-[12px] text-on-surface-variant text-right tabular-nums">
+                        <div className="inline-flex items-center justify-end">
+                          <span className="text-on-surface-variant text-[11px] sm:text-[12px] mr-0.5">₹</span>
+                          <input
+                            type="number"
+                            value={row.glrRate}
+                            onChange={(e) => handleFloorChange(row.id, 'glrRate', e.target.value)}
+                            className="w-16 sm:w-20 bg-transparent border-0 border-b border-transparent hover:border-outline-variant focus:border-primary px-1 py-0.5 text-right font-mono text-[12px] text-on-surface-variant focus:outline-none transition-colors"
+                          />
+                        </div>
+                      </td>
+                      <td className="px-3.5 py-1.5 sm:py-2 font-mono text-[12px] text-on-surface-variant text-right tabular-nums">
+                        <div className="inline-flex items-center justify-end">
+                          <span className="text-on-surface-variant text-[11px] sm:text-[12px] mr-0.5">₹</span>
+                          <input
+                            type="number"
+                            value={row.pmrRate}
+                            onChange={(e) => handleFloorChange(row.id, 'pmrRate', e.target.value)}
+                            className="w-16 sm:w-20 bg-transparent border-0 border-b border-transparent hover:border-outline-variant focus:border-primary px-1 py-0.5 text-right font-mono text-[12px] text-on-surface-variant focus:outline-none transition-colors"
+                          />
+                        </div>
+                      </td>
+                      <td className="px-3.5 py-1.5 sm:py-2 font-label text-[12px] sm:text-[13px] text-primary text-right tabular-nums font-medium">
+                        {formatINR(row.depreciatedGlr)}
+                      </td>
+                      <td className="px-3.5 py-1.5 sm:py-2 font-label text-[12px] sm:text-[13px] text-on-secondary-container text-right tabular-nums font-semibold">
+                        {formatINR(row.depreciatedPmr)}
+                      </td>
+                      <td className="px-2 py-1.5 sm:py-2 text-center">
+                        {floors.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveFloor(row.id)}
+                            className="text-outline hover:text-error transition-colors p-1 cursor-pointer"
+                            title="Remove row"
+                          >
+                            <span className="material-symbols-outlined text-[15px]">close</span>
+                          </button>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+
+                  {/* Totals Row */}
+                  <tr className="bg-primary-container/40 border-t-2 border-primary/20">
+                    <td className="px-3.5 py-2 font-label text-[12px] sm:text-[13px] text-primary font-semibold">
+                      Total Part C (Building)
+                    </td>
+                    <td className="px-3.5 py-2 font-mono text-[12px] sm:text-[13px] text-primary text-right tabular-nums font-bold">
+                      {totalBuiltUp.toLocaleString('en-IN')}
+                    </td>
+                    <td className="px-3.5 py-2 font-body text-body-sm text-on-surface-variant text-right">—</td>
+                    <td className="px-3.5 py-2 font-body text-body-sm text-on-surface-variant text-right">—</td>
+                    <td className="px-3.5 py-2 font-label text-[13px] sm:text-[14px] text-primary text-right tabular-nums font-bold">
+                      {formatINR(totalDepreciatedGlr)}
+                    </td>
+                    <td className="px-3.5 py-2 font-label text-[13px] sm:text-[14px] text-on-secondary-container text-right tabular-nums font-bold">
+                      {formatINR(totalDepreciatedPmr)}
+                    </td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
       </main>

@@ -344,261 +344,263 @@ export default function ValuationFormPartDEPage() {
         </div>
       )}
 
-      {/* Main Form Content */}
-      <main className="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-4 flex flex-col gap-3">
-        {/* Card 1: Part D — Amenities & Extra Items */}
-        <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-4 sm:p-5 shadow-xs flex flex-col gap-3.5 sm:gap-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-3 sm:pb-3.5">
-            <div className="flex items-center gap-3">
-              <span className="w-8 h-8 sm:w-9 sm:h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[18px] sm:text-[20px]">deck</span>
-              </span>
-              <div>
-                <h2 className="font-headline text-[15px] sm:text-[16px] lg:text-[17px] font-semibold text-primary">
-                  Part D — Amenities &amp; Extra Items
-                </h2>
-                <p className="font-body text-body-sm text-on-surface-variant">
-                  Boundary compound wall, borewell, underground sump, and external site paving.
-                </p>
+      {/* Main Form Content (Unified Single Container) */}
+      <main className="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-5">
+        <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-5 sm:p-6 shadow-sm flex flex-col gap-6">
+          {/* Subsection 1: Part D — Amenities & Extra Items */}
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-3.5">
+              <div className="flex items-center gap-3">
+                <span className="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-title-md">deck</span>
+                </span>
+                <div>
+                  <h2 className="font-headline text-headline-sm text-primary">
+                    Part D — Amenities &amp; Extra Items
+                  </h2>
+                  <p className="font-body text-body-sm text-on-surface-variant">
+                    Boundary compound wall, borewell, underground sump, and external site paving.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-md text-primary tabular-nums">
+                  Part D PMR: {formatINR(totalPmrPartD)}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleAddAmenity}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-lowest border border-outline-variant text-primary text-[12px] font-label hover:bg-surface-container-low transition-colors cursor-pointer"
+                  title="Add Extra Amenity"
+                >
+                  <span className="material-symbols-outlined text-[15px]">add</span>
+                  <span>Add Item</span>
+                </button>
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-md text-primary tabular-nums">
-                Part D PMR: {formatINR(totalPmrPartD)}
-              </span>
-              <button
-                type="button"
-                onClick={handleAddAmenity}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-lowest border border-outline-variant text-primary text-[12px] font-label hover:bg-surface-container-low transition-colors"
-                title="Add Extra Amenity"
-              >
-                <span className="material-symbols-outlined text-[15px]">add</span>
-                <span>Add Item</span>
-              </button>
+            <div className="border border-outline-variant rounded-md overflow-x-auto">
+              <table className="w-full text-left border-collapse min-w-[650px]">
+                <thead className="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant">
+                      Amenity / Extra Item
+                    </th>
+                    <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant">
+                      Specification / Quantity
+                    </th>
+                    <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant text-right">
+                      GLR Value (₹)
+                    </th>
+                    <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant text-right">
+                      PMR Value (₹)
+                    </th>
+                    <th scope="col" className="px-2 py-2 w-10 text-center font-label text-label-sm text-on-surface-variant">
+                      <span className="sr-only">Actions</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-outline-variant">
+                  {amenities.map((item) => (
+                    <tr key={item.id} className="hover:bg-surface-container-low/40 transition-colors">
+                      <td className="px-3.5 py-1.5 sm:py-2 font-label text-[12px] sm:text-[13px] text-primary font-medium">
+                        <input
+                          type="text"
+                          value={item.name}
+                          onChange={(e) => handleAmenityChange(item.id, 'name', e.target.value)}
+                          className="w-full bg-transparent border-0 border-b border-transparent hover:border-outline-variant focus:border-primary px-1 py-0.5 text-primary font-label text-[12px] sm:text-[13px] font-medium focus:outline-none transition-colors"
+                        />
+                      </td>
+                      <td className="px-3.5 py-1.5 sm:py-2 font-body text-body-sm text-on-surface-variant">
+                        <input
+                          type="text"
+                          value={item.spec}
+                          onChange={(e) => handleAmenityChange(item.id, 'spec', e.target.value)}
+                          className="w-full bg-transparent border-0 border-b border-transparent hover:border-outline-variant focus:border-primary px-1 py-0.5 text-on-surface-variant font-body text-body-sm focus:outline-none transition-colors"
+                        />
+                      </td>
+                      <td className="px-3.5 py-1.5 sm:py-2 font-mono text-[12px] text-primary text-right tabular-nums">
+                        <div className="inline-flex items-center justify-end">
+                          <span className="text-on-surface-variant text-[11px] sm:text-[12px] mr-0.5">₹</span>
+                          <input
+                            type="number"
+                            value={item.glrValue}
+                            onChange={(e) => handleAmenityChange(item.id, 'glrValue', parseFloat(e.target.value) || 0)}
+                            className="w-20 sm:w-24 bg-transparent border-0 border-b border-transparent hover:border-outline-variant focus:border-primary px-1 py-0.5 text-right font-mono text-[12px] text-primary focus:outline-none transition-colors"
+                          />
+                        </div>
+                      </td>
+                      <td className="px-3.5 py-1.5 sm:py-2 font-label text-[12px] sm:text-[13px] text-on-secondary-container text-right tabular-nums font-semibold">
+                        <div className="inline-flex items-center justify-end">
+                          <span className="text-on-secondary-container text-[11px] sm:text-[12px] mr-0.5 font-semibold">₹</span>
+                          <input
+                            type="number"
+                            value={item.pmrValue}
+                            onChange={(e) => handleAmenityChange(item.id, 'pmrValue', parseFloat(e.target.value) || 0)}
+                            className="w-20 sm:w-24 bg-transparent border-0 border-b border-transparent hover:border-outline-variant focus:border-primary px-1 py-0.5 text-right font-label text-[12px] sm:text-[13px] text-on-secondary-container font-semibold focus:outline-none transition-colors"
+                          />
+                        </div>
+                      </td>
+                      <td className="px-2 py-1.5 sm:py-2 text-center">
+                        {amenities.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveAmenity(item.id)}
+                            className="text-outline hover:text-error transition-colors p-1 cursor-pointer"
+                            title="Remove item"
+                          >
+                            <span className="material-symbols-outlined text-[15px]">close</span>
+                          </button>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+
+                  {/* Total Row Part D */}
+                  <tr className="bg-primary-container/40 border-t-2 border-primary/20">
+                    <td colSpan={2} className="px-3.5 py-2 font-label text-[12px] sm:text-[13px] text-primary font-semibold">
+                      Total Part D (Amenities &amp; Extra Items)
+                    </td>
+                    <td className="px-3.5 py-2 font-label text-[13px] sm:text-[14px] text-primary text-right tabular-nums font-bold">
+                      {formatINR(totalGlrPartD)}
+                    </td>
+                    <td className="px-3.5 py-2 font-label text-[13px] sm:text-[14px] text-on-secondary-container text-right tabular-nums font-bold">
+                      {formatINR(totalPmrPartD)}
+                    </td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
 
-          <div className="border border-outline-variant rounded-md overflow-x-auto">
-            <table className="w-full text-left border-collapse min-w-[650px]">
-              <thead className="bg-surface-container-low border-b border-outline-variant">
-                <tr>
-                  <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant">
-                    Amenity / Extra Item
-                  </th>
-                  <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant">
-                    Specification / Quantity
-                  </th>
-                  <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant text-right">
-                    GLR Value (₹)
-                  </th>
-                  <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant text-right">
-                    PMR Value (₹)
-                  </th>
-                  <th scope="col" className="px-2 py-2 w-10 text-center font-label text-label-sm text-on-surface-variant">
-                    <span className="sr-only">Actions</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-outline-variant">
-                {amenities.map((item) => (
-                  <tr key={item.id} className="hover:bg-surface-container-low/40 transition-colors">
-                    <td className="px-3.5 py-1.5 sm:py-2 font-label text-[12px] sm:text-[13px] text-primary font-medium">
-                      <input
-                        type="text"
-                        value={item.name}
-                        onChange={(e) => handleAmenityChange(item.id, 'name', e.target.value)}
-                        className="w-full bg-transparent border-0 border-b border-transparent hover:border-outline-variant focus:border-primary px-1 py-0.5 text-primary font-label text-[12px] sm:text-[13px] font-medium focus:outline-none transition-colors"
-                      />
-                    </td>
-                    <td className="px-3.5 py-1.5 sm:py-2 font-body text-body-sm text-on-surface-variant">
-                      <input
-                        type="text"
-                        value={item.spec}
-                        onChange={(e) => handleAmenityChange(item.id, 'spec', e.target.value)}
-                        className="w-full bg-transparent border-0 border-b border-transparent hover:border-outline-variant focus:border-primary px-1 py-0.5 text-on-surface-variant font-body text-body-sm focus:outline-none transition-colors"
-                      />
-                    </td>
-                    <td className="px-3.5 py-1.5 sm:py-2 font-mono text-[12px] text-primary text-right tabular-nums">
-                      <div className="inline-flex items-center justify-end">
-                        <span className="text-on-surface-variant text-[11px] sm:text-[12px] mr-0.5">₹</span>
-                        <input
-                          type="number"
-                          value={item.glrValue}
-                          onChange={(e) => handleAmenityChange(item.id, 'glrValue', parseFloat(e.target.value) || 0)}
-                          className="w-20 sm:w-24 bg-transparent border-0 border-b border-transparent hover:border-outline-variant focus:border-primary px-1 py-0.5 text-right font-mono text-[12px] text-primary focus:outline-none transition-colors"
-                        />
-                      </div>
-                    </td>
-                    <td className="px-3.5 py-1.5 sm:py-2 font-label text-[12px] sm:text-[13px] text-on-secondary-container text-right tabular-nums font-semibold">
-                      <div className="inline-flex items-center justify-end">
-                        <span className="text-on-secondary-container text-[11px] sm:text-[12px] mr-0.5 font-semibold">₹</span>
-                        <input
-                          type="number"
-                          value={item.pmrValue}
-                          onChange={(e) => handleAmenityChange(item.id, 'pmrValue', parseFloat(e.target.value) || 0)}
-                          className="w-20 sm:w-24 bg-transparent border-0 border-b border-transparent hover:border-outline-variant focus:border-primary px-1 py-0.5 text-right font-label text-[12px] sm:text-[13px] text-on-secondary-container font-semibold focus:outline-none transition-colors"
-                        />
-                      </div>
-                    </td>
-                    <td className="px-2 py-1.5 sm:py-2 text-center">
-                      {amenities.length > 1 && (
-                        <button
-                          type="button"
-                          onClick={() => handleRemoveAmenity(item.id)}
-                          className="text-outline hover:text-error transition-colors p-1"
-                          title="Remove item"
-                        >
-                          <span className="material-symbols-outlined text-[15px]">close</span>
-                        </button>
-                      )}
-                    </td>
-                  </tr>
-                ))}
+          {/* Subsection 2: Part E — Building Services */}
+          <div className="border-t border-outline-variant/80 pt-5 flex flex-col gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <span className="w-8 h-8 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-title-md">electrical_services</span>
+                </span>
+                <div>
+                  <h2 className="font-headline text-headline-sm text-primary">
+                    Part E — Building Services &amp; Utilities
+                  </h2>
+                  <p className="font-body text-body-sm text-on-surface-variant">
+                    Electrical installations, sanitary plumbing, solar backup, and rainwater harvesting.
+                  </p>
+                </div>
+              </div>
 
-                {/* Total Row Part D */}
-                <tr className="bg-primary-container/40 border-t-2 border-primary/20">
-                  <td colSpan={2} className="px-3.5 py-2 font-label text-[12px] sm:text-[13px] text-primary font-semibold">
-                    Total Part D (Amenities &amp; Extra Items)
-                  </td>
-                  <td className="px-3.5 py-2 font-label text-[13px] sm:text-[14px] text-primary text-right tabular-nums font-bold">
-                    {formatINR(totalGlrPartD)}
-                  </td>
-                  <td className="px-3.5 py-2 font-label text-[13px] sm:text-[14px] text-on-secondary-container text-right tabular-nums font-bold">
-                    {formatINR(totalPmrPartD)}
-                  </td>
-                  <td></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        {/* Card 2: Part E — Building Services */}
-        <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-4 sm:p-5 shadow-xs flex flex-col gap-3.5 sm:gap-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-3 sm:pb-3.5">
-            <div className="flex items-center gap-3">
-              <span className="w-8 h-8 sm:w-9 sm:h-9 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[18px] sm:text-[20px]">electrical_services</span>
-              </span>
-              <div>
-                <h2 className="font-headline text-[15px] sm:text-[16px] lg:text-[17px] font-semibold text-primary">
-                  Part E — Building Services &amp; Utilities
-                </h2>
-                <p className="font-body text-body-sm text-on-surface-variant">
-                  Electrical installations, sanitary plumbing, solar backup, and rainwater harvesting.
-                </p>
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-md text-primary tabular-nums">
+                  Part E PMR: {formatINR(totalPmrPartE)}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleAddService}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-lowest border border-outline-variant text-primary text-[12px] font-label hover:bg-surface-container-low transition-colors cursor-pointer"
+                  title="Add Extra Service"
+                >
+                  <span className="material-symbols-outlined text-[15px]">add</span>
+                  <span>Add Item</span>
+                </button>
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-md text-primary tabular-nums">
-                Part E PMR: {formatINR(totalPmrPartE)}
-              </span>
-              <button
-                type="button"
-                onClick={handleAddService}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-lowest border border-outline-variant text-primary text-[12px] font-label hover:bg-surface-container-low transition-colors"
-                title="Add Extra Service"
-              >
-                <span className="material-symbols-outlined text-[15px]">add</span>
-                <span>Add Item</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="border border-outline-variant rounded-md overflow-x-auto">
-            <table className="w-full text-left border-collapse min-w-[650px]">
-              <thead className="bg-surface-container-low border-b border-outline-variant">
-                <tr>
-                  <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant">
-                    Service Category
-                  </th>
-                  <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant">
-                    Installed Capacity / Make
-                  </th>
-                  <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant text-right">
-                    GLR Value (₹)
-                  </th>
-                  <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant text-right">
-                    PMR Value (₹)
-                  </th>
-                  <th scope="col" className="px-2 py-2 w-10 text-center font-label text-label-sm text-on-surface-variant">
-                    <span className="sr-only">Actions</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-outline-variant">
-                {services.map((service) => (
-                  <tr key={service.id} className="hover:bg-surface-container-low/40 transition-colors">
-                    <td className="px-3.5 py-1.5 sm:py-2 font-label text-[12px] sm:text-[13px] text-primary font-medium">
-                      <input
-                        type="text"
-                        value={service.category}
-                        onChange={(e) => handleServiceChange(service.id, 'category', e.target.value)}
-                        className="w-full bg-transparent border-0 border-b border-transparent hover:border-outline-variant focus:border-primary px-1 py-0.5 text-primary font-label text-[12px] sm:text-[13px] font-medium focus:outline-none transition-colors"
-                      />
-                    </td>
-                    <td className="px-3.5 py-1.5 sm:py-2 font-body text-body-sm text-on-surface-variant">
-                      <input
-                        type="text"
-                        value={service.make}
-                        onChange={(e) => handleServiceChange(service.id, 'make', e.target.value)}
-                        className="w-full bg-transparent border-0 border-b border-transparent hover:border-outline-variant focus:border-primary px-1 py-0.5 text-on-surface-variant font-body text-body-sm focus:outline-none transition-colors"
-                      />
-                    </td>
-                    <td className="px-3.5 py-1.5 sm:py-2 font-mono text-[12px] text-primary text-right tabular-nums">
-                      <div className="inline-flex items-center justify-end">
-                        <span className="text-on-surface-variant text-[11px] sm:text-[12px] mr-0.5">₹</span>
-                        <input
-                          type="number"
-                          value={service.glrValue}
-                          onChange={(e) => handleServiceChange(service.id, 'glrValue', parseFloat(e.target.value) || 0)}
-                          className="w-20 sm:w-24 bg-transparent border-0 border-b border-transparent hover:border-outline-variant focus:border-primary px-1 py-0.5 text-right font-mono text-[12px] text-primary focus:outline-none transition-colors"
-                        />
-                      </div>
-                    </td>
-                    <td className="px-3.5 py-1.5 sm:py-2 font-label text-[12px] sm:text-[13px] text-on-secondary-container text-right tabular-nums font-semibold">
-                      <div className="inline-flex items-center justify-end">
-                        <span className="text-on-secondary-container text-[11px] sm:text-[12px] mr-0.5 font-semibold">₹</span>
-                        <input
-                          type="number"
-                          value={service.pmrValue}
-                          onChange={(e) => handleServiceChange(service.id, 'pmrValue', parseFloat(e.target.value) || 0)}
-                          className="w-20 sm:w-24 bg-transparent border-0 border-b border-transparent hover:border-outline-variant focus:border-primary px-1 py-0.5 text-right font-label text-[12px] sm:text-[13px] text-on-secondary-container font-semibold focus:outline-none transition-colors"
-                        />
-                      </div>
-                    </td>
-                    <td className="px-2 py-1.5 sm:py-2 text-center">
-                      {services.length > 1 && (
-                        <button
-                          type="button"
-                          onClick={() => handleRemoveService(service.id)}
-                          className="text-outline hover:text-error transition-colors p-1"
-                          title="Remove item"
-                        >
-                          <span className="material-symbols-outlined text-[15px]">close</span>
-                        </button>
-                      )}
-                    </td>
+            <div className="border border-outline-variant rounded-md overflow-x-auto">
+              <table className="w-full text-left border-collapse min-w-[650px]">
+                <thead className="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant">
+                      Service Category
+                    </th>
+                    <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant">
+                      Installed Capacity / Make
+                    </th>
+                    <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant text-right">
+                      GLR Value (₹)
+                    </th>
+                    <th scope="col" className="px-3.5 py-2 font-label text-label-sm text-on-surface-variant text-right">
+                      PMR Value (₹)
+                    </th>
+                    <th scope="col" className="px-2 py-2 w-10 text-center font-label text-label-sm text-on-surface-variant">
+                      <span className="sr-only">Actions</span>
+                    </th>
                   </tr>
-                ))}
+                </thead>
+                <tbody className="divide-y divide-outline-variant">
+                  {services.map((service) => (
+                    <tr key={service.id} className="hover:bg-surface-container-low/40 transition-colors">
+                      <td className="px-3.5 py-1.5 sm:py-2 font-label text-[12px] sm:text-[13px] text-primary font-medium">
+                        <input
+                          type="text"
+                          value={service.category}
+                          onChange={(e) => handleServiceChange(service.id, 'category', e.target.value)}
+                          className="w-full bg-transparent border-0 border-b border-transparent hover:border-outline-variant focus:border-primary px-1 py-0.5 text-primary font-label text-[12px] sm:text-[13px] font-medium focus:outline-none transition-colors"
+                        />
+                      </td>
+                      <td className="px-3.5 py-1.5 sm:py-2 font-body text-body-sm text-on-surface-variant">
+                        <input
+                          type="text"
+                          value={service.make}
+                          onChange={(e) => handleServiceChange(service.id, 'make', e.target.value)}
+                          className="w-full bg-transparent border-0 border-b border-transparent hover:border-outline-variant focus:border-primary px-1 py-0.5 text-on-surface-variant font-body text-body-sm focus:outline-none transition-colors"
+                        />
+                      </td>
+                      <td className="px-3.5 py-1.5 sm:py-2 font-mono text-[12px] text-primary text-right tabular-nums">
+                        <div className="inline-flex items-center justify-end">
+                          <span className="text-on-surface-variant text-[11px] sm:text-[12px] mr-0.5">₹</span>
+                          <input
+                            type="number"
+                            value={service.glrValue}
+                            onChange={(e) => handleServiceChange(service.id, 'glrValue', parseFloat(e.target.value) || 0)}
+                            className="w-20 sm:w-24 bg-transparent border-0 border-b border-transparent hover:border-outline-variant focus:border-primary px-1 py-0.5 text-right font-mono text-[12px] text-primary focus:outline-none transition-colors"
+                          />
+                        </div>
+                      </td>
+                      <td className="px-3.5 py-1.5 sm:py-2 font-label text-[12px] sm:text-[13px] text-on-secondary-container text-right tabular-nums font-semibold">
+                        <div className="inline-flex items-center justify-end">
+                          <span className="text-on-secondary-container text-[11px] sm:text-[12px] mr-0.5 font-semibold">₹</span>
+                          <input
+                            type="number"
+                            value={service.pmrValue}
+                            onChange={(e) => handleServiceChange(service.id, 'pmrValue', parseFloat(e.target.value) || 0)}
+                            className="w-20 sm:w-24 bg-transparent border-0 border-b border-transparent hover:border-outline-variant focus:border-primary px-1 py-0.5 text-right font-label text-[12px] sm:text-[13px] text-on-secondary-container font-semibold focus:outline-none transition-colors"
+                          />
+                        </div>
+                      </td>
+                      <td className="px-2 py-1.5 sm:py-2 text-center">
+                        {services.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveService(service.id)}
+                            className="text-outline hover:text-error transition-colors p-1 cursor-pointer"
+                            title="Remove item"
+                          >
+                            <span className="material-symbols-outlined text-[15px]">close</span>
+                          </button>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
 
-                {/* Total Row Part E */}
-                <tr className="bg-primary-container/40 border-t-2 border-primary/20">
-                  <td colSpan={2} className="px-3.5 py-2 font-label text-[12px] sm:text-[13px] text-primary font-semibold">
-                    Total Part E (Building Services)
-                  </td>
-                  <td className="px-3.5 py-2 font-label text-[13px] sm:text-[14px] text-primary text-right tabular-nums font-bold">
-                    {formatINR(totalGlrPartE)}
-                  </td>
-                  <td className="px-3.5 py-2 font-label text-[13px] sm:text-[14px] text-on-secondary-container text-right tabular-nums font-bold">
-                    {formatINR(totalPmrPartE)}
-                  </td>
-                  <td></td>
-                </tr>
-              </tbody>
-            </table>
+                  {/* Total Row Part E */}
+                  <tr className="bg-primary-container/40 border-t-2 border-primary/20">
+                    <td colSpan={2} className="px-3.5 py-2 font-label text-[12px] sm:text-[13px] text-primary font-semibold">
+                      Total Part E (Building Services)
+                    </td>
+                    <td className="px-3.5 py-2 font-label text-[13px] sm:text-[14px] text-primary text-right tabular-nums font-bold">
+                      {formatINR(totalGlrPartE)}
+                    </td>
+                    <td className="px-3.5 py-2 font-label text-[13px] sm:text-[14px] text-on-secondary-container text-right tabular-nums font-bold">
+                      {formatINR(totalPmrPartE)}
+                    </td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
       </main>

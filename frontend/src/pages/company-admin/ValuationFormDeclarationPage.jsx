@@ -354,226 +354,229 @@ export default function ValuationFormDeclarationPage() {
         </nav>
       </header>
 
-      {/* Main Form Content */}
-      <main className="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-4 flex flex-col gap-3">
-        {/* Bank Selection Card */}
-        <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-4 sm:p-5 shadow-xs flex flex-col gap-3.5 sm:gap-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-3 sm:pb-3.5">
+      {/* Main Form Content (Unified Single Container) */}
+      <main className="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-5">
+        <form
+          onSubmit={handleCertifySubmit}
+          className="bg-surface-container-lowest border border-outline-variant rounded-md p-5 sm:p-6 shadow-sm flex flex-col gap-6"
+        >
+          {/* Subsection 1: Bank & Report Format */}
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-3.5">
+              <div className="flex items-center gap-3">
+                <span className="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-title-md">account_balance</span>
+                </span>
+                <div>
+                  <h2 className="font-headline text-headline-sm text-primary">
+                    Bank &amp; Report Format
+                  </h2>
+                  <p className="font-body text-body-sm text-on-surface-variant">
+                    Select the bank template to apply for Document Preview and Certified Report export.
+                  </p>
+                </div>
+              </div>
+
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-[12px] font-semibold">
+                {/hdfc/i.test(bankName)
+                  ? 'HDFC Bank Format'
+                  : /state bank|sbi/i.test(bankName)
+                    ? 'SBI Format'
+                    : /canara/i.test(bankName)
+                      ? 'Canara Bank Format'
+                      : 'Standard Bank Format'}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+              <div className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Select Bank</span>
+                <SearchableSelect
+                  value={selectedBank}
+                  onChange={handleBankChange}
+                  options={bankDirectory.map((entry) => ({
+                    value: entry.bank,
+                    label: entry.bank,
+                  }))}
+                  placeholder="Select bank"
+                  searchPlaceholder="Search bank..."
+                  ariaLabel="Select Bank"
+                />
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Bank Branch</span>
+                <SearchableSelect
+                  value={selectedBranch}
+                  onChange={handleBranchChange}
+                  options={branchOptions.map((item) => ({
+                    value: item.branch,
+                    label: item.branch,
+                    subtitle: item.ifsc,
+                  }))}
+                  placeholder="Select branch"
+                  searchPlaceholder="Search branch or IFSC..."
+                  ariaLabel="Bank Branch"
+                />
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">IFSC No.</span>
+                <SearchableSelect
+                  value={selectedIfsc}
+                  onChange={handleIfscChange}
+                  options={branchOptions.map((item) => ({
+                    value: item.ifsc,
+                    label: item.ifsc,
+                    subtitle: item.branch,
+                  }))}
+                  placeholder="Select IFSC"
+                  searchPlaceholder="Search IFSC or branch..."
+                  ariaLabel="IFSC No."
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Subsection 2: Statutory Form-A Declaration */}
+          <div className="border-t border-outline-variant/80 pt-5 flex flex-col gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <span className="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-title-md">verified_user</span>
+                </span>
+                <div>
+                  <h2 className="font-headline text-headline-sm text-primary">
+                    Form-A — Statutory Valuer Declaration
+                  </h2>
+                  <p className="font-body text-body-sm text-on-surface-variant">
+                    Mandatory declaration under Wealth Tax Rule 8D / IBBI (Valuation) Rules for bank collateral certification.
+                  </p>
+                </div>
+              </div>
+
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-[12px] font-semibold tabular-nums">
+                Certified FMV: ₹2,26,00,000
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-2.5">
+              {/* Declaration Item 1 */}
+              <label className="flex items-start gap-3 p-3.5 rounded border border-outline-variant bg-surface cursor-pointer hover:border-primary/50 transition-colors">
+                <input
+                  type="checkbox"
+                  checked={decl1}
+                  onChange={(e) => setDecl1(e.target.checked)}
+                  className="mt-0.5 rounded border-outline-variant text-primary focus:ring-primary w-4 h-4 cursor-pointer"
+                />
+                <span className="font-body text-body-sm text-on-surface leading-relaxed">
+                  I hereby declare that I have personally inspected the property at S.No. 142/3B, Kelambakkam on 24 Nov 2026 and verified physical measurements against the title deed and TSLR extract.
+                </span>
+              </label>
+
+              {/* Declaration Item 2 */}
+              <label className="flex items-start gap-3 p-3.5 rounded border border-outline-variant bg-surface cursor-pointer hover:border-primary/50 transition-colors">
+                <input
+                  type="checkbox"
+                  checked={decl2}
+                  onChange={(e) => setDecl2(e.target.checked)}
+                  className="mt-0.5 rounded border-outline-variant text-primary focus:ring-primary w-4 h-4 cursor-pointer"
+                />
+                <span className="font-body text-body-sm text-on-surface leading-relaxed">
+                  I have no direct or indirect financial interest in the property valued, nor any relationship with the borrower or title holder.
+                </span>
+              </label>
+
+              {/* Declaration Item 3 */}
+              <label className="flex items-start gap-3 p-3.5 rounded border border-outline-variant bg-surface cursor-pointer hover:border-primary/50 transition-colors">
+                <input
+                  type="checkbox"
+                  checked={decl3}
+                  onChange={(e) => setDecl3(e.target.checked)}
+                  className="mt-0.5 rounded border-outline-variant text-primary focus:ring-primary w-4 h-4 cursor-pointer"
+                />
+                <span className="font-body text-body-sm text-on-surface leading-relaxed">
+                  The Present Fair Market Value (₹2,26,00,000), Realizable Sale Value (₹2,03,40,000), and Distress Value (₹1,92,10,000) stated herein are true and fair to the best of my professional knowledge.
+                </span>
+              </label>
+            </div>
+          </div>
+
+          {/* Subsection 3: Certifying Valuer Credentials & Sign-Off */}
+          <div className="border-t border-outline-variant/80 pt-5 flex flex-col gap-4">
             <div className="flex items-center gap-3">
-              <span className="w-8 h-8 sm:w-9 sm:h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[18px] sm:text-[20px]">account_balance</span>
+              <span className="w-8 h-8 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-title-md">draw</span>
               </span>
               <div>
-                <h2 className="font-headline text-[15px] sm:text-[16px] lg:text-[17px] font-semibold text-primary">
-                  Bank &amp; Report Format
+                <h2 className="font-headline text-headline-sm text-primary">
+                  Certifying Valuer Credentials &amp; Sign-Off
                 </h2>
                 <p className="font-body text-body-sm text-on-surface-variant">
-                  Select the bank template to apply for Document Preview and Certified Report export.
+                  Empaneled valuer registration, digital signature, and official seal details.
                 </p>
               </div>
             </div>
 
-            <span className="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-[12px] font-semibold">
-              {/hdfc/i.test(bankName)
-                ? 'HDFC Bank Format'
-                : /state bank|sbi/i.test(bankName)
-                  ? 'SBI Format'
-                  : /canara/i.test(bankName)
-                    ? 'Canara Bank Format'
-                    : 'Standard Bank Format'}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
-            <div className="flex flex-col gap-1.5">
-              <span className="font-label text-label-sm text-on-surface font-semibold">Select Bank</span>
-              <SearchableSelect
-                value={selectedBank}
-                onChange={handleBankChange}
-                options={bankDirectory.map((entry) => ({
-                  value: entry.bank,
-                  label: entry.bank,
-                }))}
-                placeholder="Select bank"
-                searchPlaceholder="Search bank..."
-                ariaLabel="Select Bank"
-              />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <span className="font-label text-label-sm text-on-surface font-semibold">Bank Branch</span>
-              <SearchableSelect
-                value={selectedBranch}
-                onChange={handleBranchChange}
-                options={branchOptions.map((item) => ({
-                  value: item.branch,
-                  label: item.branch,
-                  subtitle: item.ifsc,
-                }))}
-                placeholder="Select branch"
-                searchPlaceholder="Search branch or IFSC..."
-                ariaLabel="Bank Branch"
-              />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <span className="font-label text-label-sm text-on-surface font-semibold">IFSC No.</span>
-              <SearchableSelect
-                value={selectedIfsc}
-                onChange={handleIfscChange}
-                options={branchOptions.map((item) => ({
-                  value: item.ifsc,
-                  label: item.ifsc,
-                  subtitle: item.branch,
-                }))}
-                placeholder="Select IFSC"
-                searchPlaceholder="Search IFSC or branch..."
-                ariaLabel="IFSC No."
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* Card 1: Statutory Form-A Declaration */}
-        <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-4 sm:p-5 shadow-xs flex flex-col gap-3.5 sm:gap-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-3 sm:pb-3.5">
-            <div className="flex items-center gap-3">
-              <span className="w-8 h-8 sm:w-9 sm:h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[18px] sm:text-[20px]">verified_user</span>
-              </span>
-              <div>
-                <h2 className="font-headline text-[15px] sm:text-[16px] lg:text-[17px] font-semibold text-primary">
-                  Form-A — Statutory Valuer Declaration
-                </h2>
-                <p className="font-body text-body-sm text-on-surface-variant">
-                  Mandatory declaration under Wealth Tax Rule 8D / IBBI (Valuation) Rules for bank collateral certification.
-                </p>
-              </div>
-            </div>
-
-            <span className="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-[12px] font-semibold tabular-nums">
-              Certified FMV: ₹2,26,00,000
-            </span>
-          </div>
-
-          <div className="flex flex-col gap-2.5">
-            {/* Declaration Item 1 */}
-            <label className="flex items-start gap-3 p-3 sm:p-3.5 rounded border border-outline-variant bg-surface cursor-pointer hover:border-primary/50 transition-colors">
-              <input
-                type="checkbox"
-                checked={decl1}
-                onChange={(e) => setDecl1(e.target.checked)}
-                className="mt-0.5 rounded border-outline-variant text-primary focus:ring-primary w-4 h-4 cursor-pointer"
-              />
-              <span className="font-body text-body-sm text-on-surface leading-relaxed">
-                I hereby declare that I have personally inspected the property at S.No. 142/3B, Kelambakkam on 24 Nov 2026 and verified physical measurements against the title deed and TSLR extract.
-              </span>
-            </label>
-
-            {/* Declaration Item 2 */}
-            <label className="flex items-start gap-3 p-3 sm:p-3.5 rounded border border-outline-variant bg-surface cursor-pointer hover:border-primary/50 transition-colors">
-              <input
-                type="checkbox"
-                checked={decl2}
-                onChange={(e) => setDecl2(e.target.checked)}
-                className="mt-0.5 rounded border-outline-variant text-primary focus:ring-primary w-4 h-4 cursor-pointer"
-              />
-              <span className="font-body text-body-sm text-on-surface leading-relaxed">
-                I have no direct or indirect financial interest in the property valued, nor any relationship with the borrower or title holder.
-              </span>
-            </label>
-
-            {/* Declaration Item 3 */}
-            <label className="flex items-start gap-3 p-3 sm:p-3.5 rounded border border-outline-variant bg-surface cursor-pointer hover:border-primary/50 transition-colors">
-              <input
-                type="checkbox"
-                checked={decl3}
-                onChange={(e) => setDecl3(e.target.checked)}
-                className="mt-0.5 rounded border-outline-variant text-primary focus:ring-primary w-4 h-4 cursor-pointer"
-              />
-              <span className="font-body text-body-sm text-on-surface leading-relaxed">
-                The Present Fair Market Value (₹2,26,00,000), Realizable Sale Value (₹2,03,40,000), and Distress Value (₹1,92,10,000) stated herein are true and fair to the best of my professional knowledge.
-              </span>
-            </label>
-          </div>
-        </section>
-
-        {/* Card 2: Certifying Valuer Credentials & Sign-Off */}
-        <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-4 sm:p-5 shadow-xs flex flex-col gap-3.5 sm:gap-4">
-          <div className="flex items-center gap-3 border-b border-outline-variant pb-3 sm:pb-3.5">
-            <span className="w-8 h-8 sm:w-9 sm:h-9 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[18px] sm:text-[20px]">draw</span>
-            </span>
-            <div>
-              <h2 className="font-headline text-[15px] sm:text-[16px] lg:text-[17px] font-semibold text-primary">
-                Certifying Valuer Credentials &amp; Sign-Off
-              </h2>
-              <p className="font-body text-body-sm text-on-surface-variant">
-                Empaneled valuer registration, digital signature, and official seal details.
-              </p>
-            </div>
-          </div>
-
-          <form onSubmit={handleCertifySubmit} className="flex flex-col gap-4">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
               {/* Approved Valuer Name */}
               <label className="flex flex-col gap-1.5">
-                <span className="font-label text-label-sm text-on-surface font-semibold">Approved Valuer Name</span>
+                <span className="font-label text-label-md text-on-surface">Approved Valuer Name</span>
                 <input
                   type="text"
                   value={valuerName}
                   onChange={(e) => setValuerName(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
               {/* IBBI Registration No. */}
               <label className="flex flex-col gap-1.5">
-                <span className="font-label text-label-sm text-on-surface font-semibold">IBBI Registration No.</span>
+                <span className="font-label text-label-md text-on-surface">IBBI Registration No.</span>
                 <input
                   type="text"
                   value={ibbiRegNo}
                   onChange={(e) => setIbbiRegNo(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[12px] text-primary focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
               {/* Empanelment Code */}
               <label className="flex flex-col gap-1.5">
-                <span className="font-label text-label-sm text-on-surface font-semibold">Bank Empanelment Code</span>
+                <span className="font-label text-label-md text-on-surface">Bank Empanelment Code</span>
                 <input
                   type="text"
                   value={empanelmentCode}
                   onChange={(e) => setEmpanelmentCode(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[12px] text-primary focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
               {/* Place of Signing */}
               <label className="flex flex-col gap-1.5">
-                <span className="font-label text-label-sm text-on-surface font-semibold">Place of Signing</span>
+                <span className="font-label text-label-md text-on-surface">Place of Signing</span>
                 <input
                   type="text"
                   value={placeOfSigning}
                   onChange={(e) => setPlaceOfSigning(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
               {/* Date of Declaration */}
               <label className="flex flex-col gap-1.5">
-                <span className="font-label text-label-sm text-on-surface font-semibold">Date of Declaration</span>
+                <span className="font-label text-label-md text-on-surface">Date of Declaration</span>
                 <input
                   type="date"
                   value={dateOfDeclaration}
                   onChange={(e) => setDateOfDeclaration(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[12px] text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
               {/* Digital Signature & Seal */}
               <div className="flex flex-col gap-1.5">
-                <span className="font-label text-label-sm text-on-surface font-semibold">Digital Signature &amp; Seal</span>
+                <span className="font-label text-label-md text-on-surface">Digital Signature &amp; Seal</span>
                 <div
                   onClick={() => setDscReady(!dscReady)}
                   className="flex items-center justify-between gap-3 rounded border border-outline-variant bg-surface px-3 py-2 cursor-pointer hover:border-secondary transition-colors"
@@ -599,8 +602,8 @@ export default function ValuationFormDeclarationPage() {
                 </div>
               </div>
             </div>
-          </form>
-        </section>
+          </div>
+        </form>
       </main>
 
       {/* Success Modal */}

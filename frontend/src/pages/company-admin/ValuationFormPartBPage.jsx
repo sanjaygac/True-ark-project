@@ -336,574 +336,576 @@ export default function ValuationFormPartBPage() {
         </div>
       )}
 
-      {/* Main Form Content (same gap size as Company Master & Plan Master) */}
-      <main className="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-4 flex flex-col gap-3">
-        {/* Card 1: Site Dimensions Comparison Table */}
-        <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-4 sm:p-5 shadow-sm flex flex-col gap-3.5">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-2.5">
-            <div className="flex items-center gap-3">
-              <span className="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-title-md">straighten</span>
-              </span>
-              <div>
-                <h2 className="font-headline text-headline-sm text-primary">Site Dimensions Comparison Table</h2>
-                <p className="font-body text-body-sm text-on-surface-variant">
-                  Compare linear measurements across registered deed, physical site inspection, and revenue TSLR extract.
-                </p>
-              </div>
-            </div>
-
-            {/* Total Plot Extent + Unit Selector */}
-            <div className="flex items-center gap-2.5 bg-surface-container-low border border-outline-variant rounded px-3 py-1.5">
-              <label htmlFor="plot-extent-input" className="font-label text-label-md text-primary whitespace-nowrap">
-                Total Plot Extent:
-              </label>
-              <input
-                id="plot-extent-input"
-                type="number"
-                min="0"
-                value={plotExtent}
-                onChange={(e) => setPlotExtent(e.target.value)}
-                className="w-24 rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-mono text-[13px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              />
-              <div className="relative shrink-0">
-                <select
-                  id="plot-unit-select"
-                  aria-label="Plot Extent Unit"
-                  value={plotUnit}
-                  onChange={(e) => setPlotUnit(e.target.value)}
-                  className="w-28 appearance-none rounded border border-outline-variant bg-surface-container-lowest pl-3 pr-8 py-1 font-label text-label-sm text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none cursor-pointer"
-                >
-                  <option value="Sq.ft">Sq.ft</option>
-                  <option value="Cent">Cent</option>
-                  <option value="Acre">Acre</option>
-                </select>
-                <span className="material-symbols-outlined text-[18px] text-primary absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none select-none">
-                  expand_more
+      {/* Main Form Content (Unified Single Container) */}
+      <main className="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-5">
+        <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-5 sm:p-6 shadow-sm flex flex-col gap-6">
+          {/* Subsection 1: Site Dimensions Comparison Table */}
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-3.5">
+              <div className="flex items-center gap-3">
+                <span className="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-title-md">straighten</span>
                 </span>
+                <div>
+                  <h2 className="font-headline text-headline-sm text-primary">Site Dimensions Comparison Table</h2>
+                  <p className="font-body text-body-sm text-on-surface-variant">
+                    Compare linear measurements across registered deed, physical site inspection, and revenue TSLR extract.
+                  </p>
+                </div>
+              </div>
+
+              {/* Total Plot Extent + Unit Selector */}
+              <div className="flex items-center gap-2.5 bg-surface-container-low border border-outline-variant rounded px-3 py-1.5">
+                <label htmlFor="plot-extent-input" className="font-label text-label-md text-primary whitespace-nowrap">
+                  Total Plot Extent:
+                </label>
+                <input
+                  id="plot-extent-input"
+                  type="number"
+                  min="0"
+                  value={plotExtent}
+                  onChange={(e) => setPlotExtent(e.target.value)}
+                  className="w-24 rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-mono text-[13px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                />
+                <div className="relative shrink-0">
+                  <select
+                    id="plot-unit-select"
+                    aria-label="Plot Extent Unit"
+                    value={plotUnit}
+                    onChange={(e) => setPlotUnit(e.target.value)}
+                    className="w-28 appearance-none rounded border border-outline-variant bg-surface-container-lowest pl-3 pr-8 py-1 font-label text-label-sm text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none cursor-pointer"
+                  >
+                    <option value="Sq.ft">Sq.ft</option>
+                    <option value="Cent">Cent</option>
+                    <option value="Acre">Acre</option>
+                  </select>
+                  <span className="material-symbols-outlined text-[18px] text-primary absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none select-none">
+                    expand_more
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div className="border border-outline-variant rounded-md overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead className="bg-surface-container-low border-b border-outline-variant">
-                <tr>
-                  <th scope="col" className="px-3.5 py-2.5 font-label text-label-sm text-on-surface-variant w-1/5 whitespace-nowrap">
-                    Direction
-                  </th>
-                  <th scope="col" className="px-3.5 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap">
-                    As per Deed (A)
-                  </th>
-                  <th scope="col" className="px-3.5 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap">
-                    As per Actual (B)
-                  </th>
-                  <th scope="col" className="px-3.5 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap">
-                    As per TSLR Extract (C)
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-outline-variant">
-                {dimensions.map((row, idx) => (
-                  <tr key={row.direction} className="hover:bg-surface-container-low/50 transition-colors">
-                    <td className="px-3.5 py-2.5 font-label text-label-md text-primary font-semibold">
-                      {row.direction}
+            <div className="border border-outline-variant rounded-md overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead className="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" className="px-3.5 py-2.5 font-label text-label-sm text-on-surface-variant w-1/5 whitespace-nowrap">
+                      Direction
+                    </th>
+                    <th scope="col" className="px-3.5 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap">
+                      As per Deed (A)
+                    </th>
+                    <th scope="col" className="px-3.5 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap">
+                      As per Actual (B)
+                    </th>
+                    <th scope="col" className="px-3.5 py-2.5 font-label text-label-sm text-on-surface-variant whitespace-nowrap">
+                      As per TSLR Extract (C)
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-outline-variant">
+                  {dimensions.map((row, idx) => (
+                    <tr key={row.direction} className="hover:bg-surface-container-low/50 transition-colors">
+                      <td className="px-3.5 py-2.5 font-label text-label-md text-primary font-semibold">
+                        {row.direction}
+                      </td>
+                      <td className="px-3.5 py-2">
+                        <input
+                          type="text"
+                          value={row.deed}
+                          onChange={(e) => handleDimensionChange(idx, 'deed', e.target.value)}
+                          aria-label={`${row.direction} As per Deed`}
+                          className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-body text-body-sm text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                        />
+                      </td>
+                      <td className="px-3.5 py-2">
+                        <input
+                          type="text"
+                          value={row.actual}
+                          onChange={(e) => handleDimensionChange(idx, 'actual', e.target.value)}
+                          aria-label={`${row.direction} As per Actual`}
+                          className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-body text-body-sm text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                        />
+                      </td>
+                      <td className="px-3.5 py-2">
+                        <input
+                          type="text"
+                          value={row.tslr}
+                          onChange={(e) => handleDimensionChange(idx, 'tslr', e.target.value)}
+                          aria-label={`${row.direction} As per TSLR Extract`}
+                          className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-body text-body-sm text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                        />
+                      </td>
+                    </tr>
+                  ))}
+                  <tr className="bg-primary-container/40 font-label">
+                    <td className="px-3.5 py-2.5 font-label text-label-md text-primary font-bold">
+                      Total
                     </td>
-                    <td className="px-3.5 py-2">
-                      <input
-                        type="text"
-                        value={row.deed}
-                        onChange={(e) => handleDimensionChange(idx, 'deed', e.target.value)}
-                        aria-label={`${row.direction} As per Deed`}
-                        className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-body text-body-sm text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-                      />
+                    <td className="px-3.5 py-2.5 font-mono text-[13px] text-primary tabular-nums font-semibold">
+                      {formattedSqftLabel} (60 × 80 ft)
                     </td>
-                    <td className="px-3.5 py-2">
-                      <input
-                        type="text"
-                        value={row.actual}
-                        onChange={(e) => handleDimensionChange(idx, 'actual', e.target.value)}
-                        aria-label={`${row.direction} As per Actual`}
-                        className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-body text-body-sm text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-                      />
+                    <td className="px-3.5 py-2.5 font-mono text-[13px] text-primary tabular-nums font-semibold">
+                      {formattedSqftLabel} (Verified)
                     </td>
-                    <td className="px-3.5 py-2">
-                      <input
-                        type="text"
-                        value={row.tslr}
-                        onChange={(e) => handleDimensionChange(idx, 'tslr', e.target.value)}
-                        aria-label={`${row.direction} As per TSLR Extract`}
-                        className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-body text-body-sm text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-                      />
+                    <td className="px-3.5 py-2.5 font-mono text-[13px] text-on-secondary-container tabular-nums font-semibold">
+                      {(currentSqft * 0.092903).toFixed(1)} Sq.m ({formattedSqftLabel})
                     </td>
                   </tr>
-                ))}
-                <tr className="bg-primary-container/40 font-label">
-                  <td className="px-3.5 py-2.5 font-label text-label-md text-primary font-bold">
-                    Total
-                  </td>
-                  <td className="px-3.5 py-2.5 font-mono text-[13px] text-primary tabular-nums font-semibold">
-                    {formattedSqftLabel} (60 × 80 ft)
-                  </td>
-                  <td className="px-3.5 py-2.5 font-mono text-[13px] text-primary tabular-nums font-semibold">
-                    {formattedSqftLabel} (Verified)
-                  </td>
-                  <td className="px-3.5 py-2.5 font-mono text-[13px] text-on-secondary-container tabular-nums font-semibold">
-                    {(currentSqft * 0.092903).toFixed(1)} Sq.m ({formattedSqftLabel})
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        {/* Card 2: Site Characteristics Grid (14 Parameters) */}
-        <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-4 sm:p-5 shadow-sm flex flex-col gap-3.5">
-          <div className="flex items-center gap-3 border-b border-outline-variant pb-2.5">
-            <span className="w-8 h-8 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-title-md">fact_check</span>
-            </span>
-            <div>
-              <h2 className="font-headline text-headline-sm text-primary">Site Characteristics</h2>
-              <p className="font-body text-body-sm text-on-surface-variant">
-                Physical, statutory, and civic infrastructure parameters observed during site inspection.
-              </p>
+                </tbody>
+              </table>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
-            {/* 1. Locality Character */}
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Locality Character</span>
-              <select
-                value={localityCharacter}
-                onChange={(e) => setLocalityCharacter(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              >
-                <option>Developing Residential</option>
-                <option>Prime Commercial</option>
-                <option>Mixed Residential &amp; Commercial</option>
-                <option>Industrial / Warehouse</option>
-                <option>Agricultural / Semi-Urban</option>
-              </select>
-            </label>
-
-            {/* 2. Classification Toggle */}
-            <div className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Classification</span>
-              <div className="grid grid-cols-3 gap-1 p-1 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Classification">
-                {['High', 'Middle', 'Poor'].map((opt) => (
-                  <button
-                    key={opt}
-                    type="button"
-                    onClick={() => setClassification(opt)}
-                    className={`px-2 py-1.5 rounded font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
-                      classification === opt
-                        ? 'bg-primary text-on-primary font-semibold shadow-xs'
-                        : 'text-on-surface-variant hover:text-primary'
-                    }`}
-                  >
-                    {opt}
-                  </button>
-                ))}
+          {/* Subsection 2: Site Characteristics Grid (14 Parameters) */}
+          <div className="border-t border-outline-variant/80 pt-5 flex flex-col gap-4">
+            <div className="flex items-center gap-3">
+              <span className="w-8 h-8 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-title-md">fact_check</span>
+              </span>
+              <div>
+                <h2 className="font-headline text-headline-sm text-primary">Site Characteristics</h2>
+                <p className="font-body text-body-sm text-on-surface-variant">
+                  Physical, statutory, and civic infrastructure parameters observed during site inspection.
+                </p>
               </div>
             </div>
 
-            {/* 3. Flooding Possibility Toggle */}
-            <div className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Flooding Possibility</span>
-              <div className="grid grid-cols-2 gap-1 p-1 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Flooding Possibility">
-                {['No Risk', 'Prone'].map((opt) => (
-                  <button
-                    key={opt}
-                    type="button"
-                    onClick={() => setFlooding(opt)}
-                    className={`px-3 py-1.5 rounded font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
-                      flooding === opt
-                        ? 'bg-secondary-container text-on-secondary-container border border-secondary/30 font-semibold shadow-xs'
-                        : 'text-on-surface-variant hover:text-primary'
-                    }`}
-                  >
-                    {opt}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* 4. Civic Amenities */}
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="civic-amenities-select" className="font-label text-label-md text-on-surface">
-                Civic Amenities
-              </label>
-              <div className="relative">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+              {/* 1. Locality Character */}
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Locality Character</span>
                 <select
-                  id="civic-amenities-select"
-                  value={civicAmenitiesSelect}
-                  onChange={(e) => {
-                    const val = e.target.value;
-                    setCivicAmenitiesSelect(val);
-                    if (val !== 'Others') {
-                      setCivicAmenities(val);
-                    } else {
-                      setCivicAmenities(customCivicAmenities || '');
-                    }
-                  }}
-                  className="w-full appearance-none rounded border border-outline-variant bg-surface-container-lowest pl-3 pr-9 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none cursor-pointer"
+                  value={localityCharacter}
+                  onChange={(e) => setLocalityCharacter(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 >
-                  <option value="All Available Within 1 km">All Available Within 1 km</option>
-                  <option value="Available Within 2–3 km">Available Within 2–3 km</option>
-                  <option value="Basic Amenities Only">Basic Amenities Only</option>
-                  <option value="Limited / Distant">Limited / Distant</option>
-                  <option value="Others">Others</option>
+                  <option>Developing Residential</option>
+                  <option>Prime Commercial</option>
+                  <option>Mixed Residential &amp; Commercial</option>
+                  <option>Industrial / Warehouse</option>
+                  <option>Agricultural / Semi-Urban</option>
                 </select>
-                <span className="material-symbols-outlined text-[20px] text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none select-none">
-                  expand_more
-                </span>
+              </label>
+
+              {/* 2. Classification Toggle */}
+              <div className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Classification</span>
+                <div className="grid grid-cols-3 gap-1 p-1 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Classification">
+                  {['High', 'Middle', 'Poor'].map((opt) => (
+                    <button
+                      key={opt}
+                      type="button"
+                      onClick={() => setClassification(opt)}
+                      className={`px-2 py-1.5 rounded font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
+                        classification === opt
+                          ? 'bg-primary text-on-primary font-semibold shadow-xs'
+                          : 'text-on-surface-variant hover:text-primary'
+                      }`}
+                    >
+                      {opt}
+                    </button>
+                  ))}
+                </div>
               </div>
 
-              {civicAmenitiesSelect === 'Others' && (
-                <div className="relative mt-1 animate-in fade-in duration-150">
-                  <input
-                    type="text"
-                    placeholder="Type custom civic amenities..."
-                    value={customCivicAmenities}
+              {/* 3. Flooding Possibility Toggle */}
+              <div className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Flooding Possibility</span>
+                <div className="grid grid-cols-2 gap-1 p-1 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Flooding Possibility">
+                  {['No Risk', 'Prone'].map((opt) => (
+                    <button
+                      key={opt}
+                      type="button"
+                      onClick={() => setFlooding(opt)}
+                      className={`px-3 py-1.5 rounded font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
+                        flooding === opt
+                          ? 'bg-secondary-container text-on-secondary-container border border-secondary/30 font-semibold shadow-xs'
+                          : 'text-on-surface-variant hover:text-primary'
+                      }`}
+                    >
+                      {opt}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* 4. Civic Amenities */}
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="civic-amenities-select" className="font-label text-label-md text-on-surface">
+                  Civic Amenities
+                </label>
+                <div className="relative">
+                  <select
+                    id="civic-amenities-select"
+                    value={civicAmenitiesSelect}
                     onChange={(e) => {
-                      setCustomCivicAmenities(e.target.value);
-                      setCivicAmenities(e.target.value);
+                      const val = e.target.value;
+                      setCivicAmenitiesSelect(val);
+                      if (val !== 'Others') {
+                        setCivicAmenities(val);
+                      } else {
+                        setCivicAmenities(customCivicAmenities || '');
+                      }
                     }}
-                    className="w-full rounded border border-primary/50 bg-surface-container-lowest pl-3 pr-8 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-                    autoFocus
-                  />
-                  <span className="material-symbols-outlined text-[18px] text-primary absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none select-none">
-                    edit
-                  </span>
-                </div>
-              )}
-            </div>
-
-            {/* 5. Topography */}
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Topography</span>
-              <select
-                value={topography}
-                onChange={(e) => setTopography(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              >
-                <option>Level &amp; Above Road Grade</option>
-                <option>Level with Road</option>
-                <option>Low-Lying (Needs Filling)</option>
-                <option>Sloping / Undulated</option>
-              </select>
-            </label>
-
-            {/* 6. Land Shape */}
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Land Shape</span>
-              <select
-                value={landShape}
-                onChange={(e) => setLandShape(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              >
-                <option>Regular Rectangular</option>
-                <option>Square</option>
-                <option>Trapezoidal</option>
-                <option>Irregular / L-Shaped</option>
-              </select>
-            </label>
-
-            {/* 7. Town-Planning Approved Layout Toggle */}
-            <div className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Town-Planning Approved Layout</span>
-              <div className="grid grid-cols-2 gap-1 p-1 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Town-Planning Approved Layout">
-                {['Yes (DTCP / CMDA)', 'Unapproved'].map((opt) => (
-                  <button
-                    key={opt}
-                    type="button"
-                    onClick={() => setTpApproved(opt)}
-                    className={`px-2 py-1.5 rounded font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
-                      tpApproved === opt
-                        ? 'bg-secondary-container text-on-secondary-container border border-secondary/30 font-semibold shadow-xs'
-                        : 'text-on-surface-variant hover:text-primary'
-                    }`}
+                    className="w-full appearance-none rounded border border-outline-variant bg-surface-container-lowest pl-3 pr-9 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none cursor-pointer"
                   >
-                    {opt}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* 8. Corner / Intermittent Plot */}
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Corner / Intermittent Plot</span>
-              <select
-                value={plotType}
-                onChange={(e) => setPlotType(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              >
-                <option>Intermittent Plot (Single Frontage)</option>
-                <option>Corner Plot (Two-Side Road)</option>
-                <option>Through Plot (Front &amp; Rear Road)</option>
-              </select>
-            </label>
-
-            {/* 9. Road Width Toggle */}
-            <div className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Road Width</span>
-              <div className="grid grid-cols-2 gap-1 p-1 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Road Width">
-                {['Below 20 ft', 'Above 20 ft'].map((opt) => (
-                  <button
-                    key={opt}
-                    type="button"
-                    onClick={() => setRoadWidth(opt)}
-                    className={`px-3 py-1.5 rounded font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
-                      roadWidth === opt
-                        ? 'bg-primary text-on-primary font-semibold shadow-xs'
-                        : 'text-on-surface-variant hover:text-primary'
-                    }`}
-                  >
-                    {opt}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* 10. Landlocked Status Toggle */}
-            <div className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Landlocked Status</span>
-              <div className="grid grid-cols-2 gap-1 p-1 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Landlocked Status">
-                {['No (Direct Access)', 'Yes (Landlocked)'].map((opt) => (
-                  <button
-                    key={opt}
-                    type="button"
-                    onClick={() => setLandlocked(opt)}
-                    className={`px-3 py-1.5 rounded font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
-                      landlocked === opt
-                        ? 'bg-secondary-container text-on-secondary-container border border-secondary/30 font-semibold shadow-xs'
-                        : 'text-on-surface-variant hover:text-primary'
-                    }`}
-                  >
-                    {opt}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* 11. Water Potentiality */}
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Water Potentiality</span>
-              <select
-                value={waterPotentiality}
-                onChange={(e) => setWaterPotentiality(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              >
-                <option>Good (Municipal + Borewell at 85 ft)</option>
-                <option>Moderate (Borewell Only)</option>
-                <option>Scarce / Tanker Dependent</option>
-              </select>
-            </label>
-
-            {/* 12. Power Supply */}
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Power Supply</span>
-              <select
-                value={powerSupply}
-                onChange={(e) => setPowerSupply(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              >
-                <option>3-Phase EB Line Available</option>
-                <option>Single-Phase EB Line</option>
-                <option>Pole Extension Required</option>
-              </select>
-            </label>
-
-            {/* 13. CRZ / Acquisition Remarks */}
-            <label className="flex flex-col gap-1.5 md:col-span-2">
-              <span className="font-label text-label-md text-on-surface">CRZ / Acquisition Remarks</span>
-              <input
-                type="text"
-                value={crzRemarks}
-                onChange={(e) => setCrzRemarks(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              />
-            </label>
-
-            {/* 14. Accessibility */}
-            <label className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md text-on-surface">Accessibility</span>
-              <select
-                value={accessibility}
-                onChange={(e) => setAccessibility(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
-              >
-                <option>Tarred 30 ft Public Road</option>
-                <option>Concrete 24 ft Layout Road</option>
-                <option>WBM / Mud Road</option>
-                <option>Private Right of Way</option>
-              </select>
-            </label>
-          </div>
-        </section>
-
-        {/* Card 3: GLR & PMR Land Valuation */}
-        <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-4 sm:p-5 shadow-sm flex flex-col gap-3.5">
-          <div className="flex items-center gap-3 border-b border-outline-variant pb-2.5">
-            <span className="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-title-md">calculate</span>
-            </span>
-            <div>
-              <h2 className="font-headline text-headline-sm text-primary">GLR &amp; PMR Land Valuation</h2>
-              <p className="font-body text-body-sm text-on-surface-variant">
-                Compare Sub-Registrar Guideline Rate (GLR) against Prevailing Market Rate (PMR) backed by adjacent sale deeds.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
-            {/* Left Box: Guideline Rate (GLR) */}
-            <div className="rounded-md bg-surface border border-outline-variant p-4 sm:p-5 flex flex-col justify-between gap-4">
-              <div className="flex flex-col gap-3.5">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-title text-[15px] sm:text-[16px] font-semibold text-primary">
-                    Guideline Rate (GLR)
-                  </h3>
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-[11px] font-semibold text-primary">
-                    SRO Statutory
+                    <option value="All Available Within 1 km">All Available Within 1 km</option>
+                    <option value="Available Within 2–3 km">Available Within 2–3 km</option>
+                    <option value="Basic Amenities Only">Basic Amenities Only</option>
+                    <option value="Limited / Distant">Limited / Distant</option>
+                    <option value="Others">Others</option>
+                  </select>
+                  <span className="material-symbols-outlined text-[20px] text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none select-none">
+                    expand_more
                   </span>
                 </div>
 
-                <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-sm text-primary font-medium">
-                    Guideline Rate (₹ per Sq.ft)
-                  </span>
-                  <div className="relative flex items-center">
-                    <span className="absolute left-3 font-mono text-[13px] text-primary font-medium">₹</span>
+                {civicAmenitiesSelect === 'Others' && (
+                  <div className="relative mt-1 animate-in fade-in duration-150">
                     <input
-                      id="glr-rate-input"
-                      type="number"
-                      min="0"
-                      value={glrRate}
-                      onChange={(e) => setGlrRate(e.target.value)}
-                      className="w-full rounded border border-outline-variant bg-surface-container-lowest pl-7 pr-3 py-1.5 font-mono text-[13px] text-primary tabular-nums font-medium focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                      type="text"
+                      placeholder="Type custom civic amenities..."
+                      value={customCivicAmenities}
+                      onChange={(e) => {
+                        setCustomCivicAmenities(e.target.value);
+                        setCivicAmenities(e.target.value);
+                      }}
+                      className="w-full rounded border border-primary/50 bg-surface-container-lowest pl-3 pr-8 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                      autoFocus
                     />
-                  </div>
-                </label>
-
-                <div className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-sm text-primary font-medium">SRO Evidence Upload</span>
-                  <label className="flex items-center justify-between gap-3 rounded border border-dashed border-outline-variant bg-surface-container-lowest px-3.5 py-2 cursor-pointer hover:bg-surface-container-low transition-colors duration-state-change">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="material-symbols-outlined text-primary text-[20px] shrink-0">upload_file</span>
-                      <div className="min-w-0">
-                        <p id="sro-file-name" className="font-label text-label-sm text-primary truncate font-medium">
-                          {sroFileName}
-                        </p>
-                        <p className="font-body text-[11px] text-on-surface-variant">
-                          Verified Sub-Registrar Extract • 420 KB
-                        </p>
-                      </div>
-                    </div>
-                    <span className="shrink-0 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-[10px] font-semibold">
-                      Uploaded
+                    <span className="material-symbols-outlined text-[18px] text-primary absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none select-none">
+                      edit
                     </span>
-                    <input
-                      ref={sroUploadRef}
-                      id="sro-upload-input"
-                      type="file"
-                      accept=".pdf,.png,.jpg,.jpeg"
-                      onChange={handleSroFileChange}
-                      className="sr-only"
-                    />
-                  </label>
+                  </div>
+                )}
+              </div>
+
+              {/* 5. Topography */}
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Topography</span>
+                <select
+                  value={topography}
+                  onChange={(e) => setTopography(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                >
+                  <option>Level &amp; Above Road Grade</option>
+                  <option>Level with Road</option>
+                  <option>Low-Lying (Needs Filling)</option>
+                  <option>Sloping / Undulated</option>
+                </select>
+              </label>
+
+              {/* 6. Land Shape */}
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Land Shape</span>
+                <select
+                  value={landShape}
+                  onChange={(e) => setLandShape(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                >
+                  <option>Regular Rectangular</option>
+                  <option>Square</option>
+                  <option>Trapezoidal</option>
+                  <option>Irregular / L-Shaped</option>
+                </select>
+              </label>
+
+              {/* 7. Town-Planning Approved Layout Toggle */}
+              <div className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Town-Planning Approved Layout</span>
+                <div className="grid grid-cols-2 gap-1 p-1 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Town-Planning Approved Layout">
+                  {['Yes (DTCP / CMDA)', 'Unapproved'].map((opt) => (
+                    <button
+                      key={opt}
+                      type="button"
+                      onClick={() => setTpApproved(opt)}
+                      className={`px-2 py-1.5 rounded font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
+                        tpApproved === opt
+                          ? 'bg-secondary-container text-on-secondary-container border border-secondary/30 font-semibold shadow-xs'
+                          : 'text-on-surface-variant hover:text-primary'
+                      }`}
+                    >
+                      {opt}
+                    </button>
+                  ))}
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-outline-variant flex items-center justify-between gap-4">
-                <div>
-                  <p className="font-label text-label-xs text-primary font-medium">Auto-Calculated GLR Land Value</p>
-                  <p id="glr-formula" className="font-body text-[11.5px] text-on-surface-variant tabular-nums">
-                    {glrFormula}
-                  </p>
+              {/* 8. Corner / Intermittent Plot */}
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Corner / Intermittent Plot</span>
+                <select
+                  value={plotType}
+                  onChange={(e) => setPlotType(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                >
+                  <option>Intermittent Plot (Single Frontage)</option>
+                  <option>Corner Plot (Two-Side Road)</option>
+                  <option>Through Plot (Front &amp; Rear Road)</option>
+                </select>
+              </label>
+
+              {/* 9. Road Width Toggle */}
+              <div className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Road Width</span>
+                <div className="grid grid-cols-2 gap-1 p-1 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Road Width">
+                  {['Below 20 ft', 'Above 20 ft'].map((opt) => (
+                    <button
+                      key={opt}
+                      type="button"
+                      onClick={() => setRoadWidth(opt)}
+                      className={`px-3 py-1.5 rounded font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
+                        roadWidth === opt
+                          ? 'bg-primary text-on-primary font-semibold shadow-xs'
+                          : 'text-on-surface-variant hover:text-primary'
+                      }`}
+                    >
+                      {opt}
+                    </button>
+                  ))}
                 </div>
-                <p id="glr-total-value" className="font-headline text-[15px] sm:text-[16px] font-bold text-primary tabular-nums">
-                  {formatINR(calculatedGlrTotal)}
+              </div>
+
+              {/* 10. Landlocked Status Toggle */}
+              <div className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Landlocked Status</span>
+                <div className="grid grid-cols-2 gap-1 p-1 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Landlocked Status">
+                  {['No (Direct Access)', 'Yes (Landlocked)'].map((opt) => (
+                    <button
+                      key={opt}
+                      type="button"
+                      onClick={() => setLandlocked(opt)}
+                      className={`px-3 py-1.5 rounded font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
+                        landlocked === opt
+                          ? 'bg-secondary-container text-on-secondary-container border border-secondary/30 font-semibold shadow-xs'
+                          : 'text-on-surface-variant hover:text-primary'
+                      }`}
+                    >
+                      {opt}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* 11. Water Potentiality */}
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Water Potentiality</span>
+                <select
+                  value={waterPotentiality}
+                  onChange={(e) => setWaterPotentiality(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                >
+                  <option>Good (Municipal + Borewell at 85 ft)</option>
+                  <option>Moderate (Borewell Only)</option>
+                  <option>Scarce / Tanker Dependent</option>
+                </select>
+              </label>
+
+              {/* 12. Power Supply */}
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Power Supply</span>
+                <select
+                  value={powerSupply}
+                  onChange={(e) => setPowerSupply(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                >
+                  <option>3-Phase EB Line Available</option>
+                  <option>Single-Phase EB Line</option>
+                  <option>Pole Extension Required</option>
+                </select>
+              </label>
+
+              {/* 13. CRZ / Acquisition Remarks */}
+              <label className="flex flex-col gap-1.5 md:col-span-2">
+                <span className="font-label text-label-md text-on-surface">CRZ / Acquisition Remarks</span>
+                <input
+                  type="text"
+                  value={crzRemarks}
+                  onChange={(e) => setCrzRemarks(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                />
+              </label>
+
+              {/* 14. Accessibility */}
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-label-md text-on-surface">Accessibility</span>
+                <select
+                  value={accessibility}
+                  onChange={(e) => setAccessibility(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                >
+                  <option>Tarred 30 ft Public Road</option>
+                  <option>Concrete 24 ft Layout Road</option>
+                  <option>WBM / Mud Road</option>
+                  <option>Private Right of Way</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          {/* Subsection 3: GLR & PMR Land Valuation */}
+          <div className="border-t border-outline-variant/80 pt-5 flex flex-col gap-4">
+            <div className="flex items-center gap-3">
+              <span className="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-title-md">calculate</span>
+              </span>
+              <div>
+                <h2 className="font-headline text-headline-sm text-primary">GLR &amp; PMR Land Valuation</h2>
+                <p className="font-body text-body-sm text-on-surface-variant">
+                  Compare Sub-Registrar Guideline Rate (GLR) against Prevailing Market Rate (PMR) backed by adjacent sale deeds.
                 </p>
               </div>
             </div>
 
-            {/* Right Box: Prevailing Market Rate (PMR) */}
-            <div className="rounded-md bg-surface border border-outline-variant p-4 sm:p-5 flex flex-col justify-between gap-4">
-              <div className="flex flex-col gap-3.5">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-title text-[15px] sm:text-[16px] font-semibold text-primary">
-                    Prevailing Market Rate (PMR)
-                  </h3>
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-[11px] font-semibold text-on-secondary-container">
-                    Market Adopted
-                  </span>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+              {/* Left Box: Guideline Rate (GLR) */}
+              <div className="rounded-md bg-surface border border-outline-variant p-4 sm:p-5 flex flex-col justify-between gap-4">
+                <div className="flex flex-col gap-3.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-title text-[15px] sm:text-[16px] font-semibold text-primary">
+                      Guideline Rate (GLR)
+                    </h3>
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-[11px] font-semibold text-primary">
+                      SRO Statutory
+                    </span>
+                  </div>
+
+                  <label className="flex flex-col gap-1.5">
+                    <span className="font-label text-label-sm text-primary font-medium">
+                      Guideline Rate (₹ per Sq.ft)
+                    </span>
+                    <div className="relative flex items-center">
+                      <span className="absolute left-3 font-mono text-[13px] text-primary font-medium">₹</span>
+                      <input
+                        id="glr-rate-input"
+                        type="number"
+                        min="0"
+                        value={glrRate}
+                        onChange={(e) => setGlrRate(e.target.value)}
+                        className="w-full rounded border border-outline-variant bg-surface-container-lowest pl-7 pr-3 py-1.5 font-mono text-[13px] text-primary tabular-nums font-medium focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                      />
+                    </div>
+                  </label>
+
+                  <div className="flex flex-col gap-1.5">
+                    <span className="font-label text-label-sm text-primary font-medium">SRO Evidence Upload</span>
+                    <label className="flex items-center justify-between gap-3 rounded border border-dashed border-outline-variant bg-surface-container-lowest px-3.5 py-2 cursor-pointer hover:bg-surface-container-low transition-colors duration-state-change">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span className="material-symbols-outlined text-primary text-[20px] shrink-0">upload_file</span>
+                        <div className="min-w-0">
+                          <p id="sro-file-name" className="font-label text-label-sm text-primary truncate font-medium">
+                            {sroFileName}
+                          </p>
+                          <p className="font-body text-[11px] text-on-surface-variant">
+                            Verified Sub-Registrar Extract • 420 KB
+                          </p>
+                        </div>
+                      </div>
+                      <span className="shrink-0 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-[10px] font-semibold">
+                        Uploaded
+                      </span>
+                      <input
+                        ref={sroUploadRef}
+                        id="sro-upload-input"
+                        type="file"
+                        accept=".pdf,.png,.jpg,.jpeg"
+                        onChange={handleSroFileChange}
+                        className="sr-only"
+                      />
+                    </label>
+                  </div>
                 </div>
 
-                <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-sm text-primary font-medium">
-                    Adopted Market Rate (₹ per Sq.ft)
-                  </span>
-                  <div className="relative flex items-center">
-                    <span className="absolute left-3 font-mono text-[13px] text-primary font-medium">₹</span>
-                    <input
-                      id="pmr-rate-input"
-                      type="number"
-                      min="0"
-                      value={pmrRate}
-                      onChange={(e) => setPmrRate(e.target.value)}
-                      className="w-full rounded border border-outline-variant bg-surface-container-lowest pl-7 pr-3 py-1.5 font-mono text-[13px] text-primary tabular-nums font-medium focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none"
-                    />
+                <div className="pt-3 border-t border-outline-variant flex items-center justify-between gap-4">
+                  <div>
+                    <p className="font-label text-label-xs text-primary font-medium">Auto-Calculated GLR Land Value</p>
+                    <p id="glr-formula" className="font-body text-[11.5px] text-on-surface-variant tabular-nums">
+                      {glrFormula}
+                    </p>
                   </div>
-                </label>
-
-                <div className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-sm text-primary font-medium">Adjacent Property Transactions</span>
-                  <div className="rounded border border-outline-variant bg-surface-container-lowest overflow-hidden">
-                    <table className="w-full text-left border-collapse">
-                      <thead className="bg-surface-container-low border-b border-outline-variant">
-                        <tr>
-                          <th scope="col" className="px-3 py-1.5 font-label text-label-sm text-on-surface-variant">
-                            Deed / Survey Ref
-                          </th>
-                          <th scope="col" className="px-3 py-1.5 font-label text-label-sm text-on-surface-variant">
-                            Date
-                          </th>
-                          <th scope="col" className="px-3 py-1.5 font-label text-label-sm text-on-surface-variant text-right">
-                            Rate / Sq.ft
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-outline-variant">
-                        {initialAdjacentTransactions.map((tx, i) => (
-                          <tr key={i} className="hover:bg-surface-container-low/50 transition-colors">
-                            <td className="px-3 py-1.5 font-mono text-[12px] text-primary">{tx.deed}</td>
-                            <td className="px-3 py-1.5 font-body text-[12px] text-on-surface-variant tabular-nums">
-                              {tx.date}
-                            </td>
-                            <td className="px-3 py-1.5 font-label text-[12px] text-on-secondary-container text-right tabular-nums font-semibold">
-                              {tx.rate}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
+                  <p id="glr-total-value" className="font-headline text-[15px] sm:text-[16px] font-bold text-primary tabular-nums">
+                    {formatINR(calculatedGlrTotal)}
+                  </p>
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-outline-variant flex items-center justify-between gap-4">
-                <div>
-                  <p className="font-label text-label-xs text-primary font-medium">Adopted PMR Land Value</p>
-                  <p id="pmr-formula" className="font-body text-[11.5px] text-on-surface-variant tabular-nums">
-                    {pmrFormula}
+              {/* Right Box: Prevailing Market Rate (PMR) */}
+              <div className="rounded-md bg-surface border border-outline-variant p-4 sm:p-5 flex flex-col justify-between gap-4">
+                <div className="flex flex-col gap-3.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-title text-[15px] sm:text-[16px] font-semibold text-primary">
+                      Prevailing Market Rate (PMR)
+                    </h3>
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-[11px] font-semibold text-on-secondary-container">
+                      Market Adopted
+                    </span>
+                  </div>
+
+                  <label className="flex flex-col gap-1.5">
+                    <span className="font-label text-label-sm text-primary font-medium">
+                      Adopted Market Rate (₹ per Sq.ft)
+                    </span>
+                    <div className="relative flex items-center">
+                      <span className="absolute left-3 font-mono text-[13px] text-primary font-medium">₹</span>
+                      <input
+                        id="pmr-rate-input"
+                        type="number"
+                        min="0"
+                        value={pmrRate}
+                        onChange={(e) => setPmrRate(e.target.value)}
+                        className="w-full rounded border border-outline-variant bg-surface-container-lowest pl-7 pr-3 py-1.5 font-mono text-[13px] text-primary tabular-nums font-medium focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none"
+                      />
+                    </div>
+                  </label>
+
+                  <div className="flex flex-col gap-1.5">
+                    <span className="font-label text-label-sm text-primary font-medium">Adjacent Property Transactions</span>
+                    <div className="rounded border border-outline-variant bg-surface-container-lowest overflow-hidden">
+                      <table className="w-full text-left border-collapse">
+                        <thead className="bg-surface-container-low border-b border-outline-variant">
+                          <tr>
+                            <th scope="col" className="px-3 py-1.5 font-label text-label-sm text-on-surface-variant">
+                              Deed / Survey Ref
+                            </th>
+                            <th scope="col" className="px-3 py-1.5 font-label text-label-sm text-on-surface-variant">
+                              Date
+                            </th>
+                            <th scope="col" className="px-3 py-1.5 font-label text-label-sm text-on-surface-variant text-right">
+                              Rate / Sq.ft
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-outline-variant">
+                          {initialAdjacentTransactions.map((tx, i) => (
+                            <tr key={i} className="hover:bg-surface-container-low/50 transition-colors">
+                              <td className="px-3 py-1.5 font-mono text-[12px] text-primary">{tx.deed}</td>
+                              <td className="px-3 py-1.5 font-body text-[12px] text-on-surface-variant tabular-nums">
+                                {tx.date}
+                              </td>
+                              <td className="px-3 py-1.5 font-label text-[12px] text-on-secondary-container text-right tabular-nums font-semibold">
+                                {tx.rate}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-3 border-t border-outline-variant flex items-center justify-between gap-4">
+                  <div>
+                    <p className="font-label text-label-xs text-primary font-medium">Adopted PMR Land Value</p>
+                    <p id="pmr-formula" className="font-body text-[11.5px] text-on-surface-variant tabular-nums">
+                      {pmrFormula}
+                    </p>
+                  </div>
+                  <p id="pmr-total-value" className="font-headline text-[15px] sm:text-[16px] font-bold text-on-secondary-container tabular-nums">
+                    {formatINR(calculatedPmrTotal)}
                   </p>
                 </div>
-                <p id="pmr-total-value" className="font-headline text-[15px] sm:text-[16px] font-bold text-on-secondary-container tabular-nums">
-                  {formatINR(calculatedPmrTotal)}
-                </p>
               </div>
             </div>
           </div>
