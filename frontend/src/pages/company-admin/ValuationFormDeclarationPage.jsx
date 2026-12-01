@@ -190,7 +190,7 @@ export default function ValuationFormDeclarationPage() {
         {/* Top Sticky Header */}
         <header className="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant shadow-xs shrink-0">
           <div className="px-4 sm:px-6 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+            <div className="flex items-center gap-3 min-w-0">
               <button
                 type="button"
                 onClick={() => setSidebarOpen((prev) => !prev)}
@@ -199,15 +199,6 @@ export default function ValuationFormDeclarationPage() {
               >
                 <span className="material-symbols-outlined text-[20px]">menu</span>
               </button>
-              <Link
-                to="/company-admin/valuation"
-                className="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-primary text-[13px] font-medium transition-colors shrink-0"
-                title="Back to Valuations list"
-              >
-                <span className="material-symbols-outlined text-[18px]">arrow_back</span>
-                <span className="hidden sm:inline">Valuations</span>
-              </Link>
-              <span className="h-5 sm:h-6 w-px bg-outline-variant shrink-0" aria-hidden="true" />
               <div className="min-w-0">
                 <span className="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-mono text-[11px] sm:text-[12px] text-on-surface-variant tabular-nums">
                   #TA-2026-089
@@ -224,7 +215,7 @@ export default function ValuationFormDeclarationPage() {
               title={draftSaved ? 'Draft Saved' : 'Save Draft'}
               aria-label={draftSaved ? 'Draft Saved' : 'Save Draft'}
             >
-              <span className="material-symbols-outlined text-[19px]">
+              <span className="material-symbols-outlined text-[18px]">
                 {draftSaved ? 'check_circle' : 'save'}
               </span>
             </button>
@@ -237,8 +228,17 @@ export default function ValuationFormDeclarationPage() {
               title="Preview Document"
               aria-label="Preview Document"
             >
-              <span className="material-symbols-outlined text-[19px]">visibility</span>
+              <span className="material-symbols-outlined text-[16px]">visibility</span>
             </button>
+
+            <Link
+              to={`/company-admin/valuation/new/part-f?bank=${encodeURIComponent(bankName)}`}
+              className="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-lowest border border-outline-variant text-primary hover:bg-surface-container-low transition-colors duration-state-change shrink-0"
+              title="Previous: Part F Summary"
+              aria-label="Previous: Part F Summary"
+            >
+              <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+            </Link>
 
             <button
               type="button"
