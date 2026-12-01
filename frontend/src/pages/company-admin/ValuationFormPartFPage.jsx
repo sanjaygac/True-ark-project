@@ -531,7 +531,7 @@ export default function ValuationFormPartFPage() {
                       100% FMV
                     </span>
                   </div>
-                  <p className="font-headline text-[24px] sm:text-[28px] font-bold text-primary tabular-nums tracking-tight">
+                  <p className="font-headline text-[19px] sm:text-[21px] font-bold text-primary tabular-nums tracking-tight">
                     {formatINR(fmv)}
                   </p>
                   <p className="font-body text-[11px] sm:text-body-sm text-on-surface-variant tabular-nums">
@@ -544,7 +544,7 @@ export default function ValuationFormPartFPage() {
                   <span className="font-label text-[11px] sm:text-label-sm text-on-secondary-container font-semibold">
                     Realizable Sale Value (90%)
                   </span>
-                  <p className="font-headline text-[18px] sm:text-[20px] font-bold text-secondary tabular-nums">
+                  <p className="font-headline text-[15px] sm:text-[16px] font-bold text-secondary tabular-nums">
                     {formatINR(realizableValue)}
                   </p>
                   <span className="font-body text-[11px] text-on-secondary-container">
@@ -557,7 +557,7 @@ export default function ValuationFormPartFPage() {
                   <span className="font-label text-[11px] sm:text-label-sm text-on-surface-variant font-semibold">
                     Forced / Distress Sale Value (85%)
                   </span>
-                  <p className="font-headline text-[18px] sm:text-[20px] font-bold text-primary tabular-nums">
+                  <p className="font-headline text-[15px] sm:text-[16px] font-bold text-primary tabular-nums">
                     {formatINR(distressValue)}
                   </p>
                   <span className="font-body text-[11px] text-on-surface-variant">
@@ -575,7 +575,7 @@ export default function ValuationFormPartFPage() {
                       Total Gross Value adopting SRO Guideline Rate
                     </p>
                   </div>
-                  <p className="font-headline text-[16px] sm:text-[18px] font-bold text-primary tabular-nums">
+                  <p className="font-headline text-[14px] sm:text-[15px] font-bold text-primary tabular-nums">
                     {formatINR(guidelineValue)}
                   </p>
                 </div>
