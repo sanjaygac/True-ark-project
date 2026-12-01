@@ -211,7 +211,7 @@ export default function ValuationFormPartFPage() {
             <button
               type="button"
               onClick={handleProceedDeclaration}
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded bg-tertiary text-on-tertiary font-label text-label-md hover:opacity-95 transition-colors duration-state-change whitespace-nowrap cursor-pointer shadow-xs"
+              className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 sm:px-4 rounded bg-tertiary text-on-tertiary font-label text-label-md hover:opacity-95 transition-colors duration-state-change whitespace-nowrap cursor-pointer shadow-xs"
             >
               <span>Proceed to Form-A Declaration</span>
               <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
