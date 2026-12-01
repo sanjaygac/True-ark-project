@@ -25,6 +25,12 @@ const stateOptions = [
   'Other',
 ];
 
+const truncateText = (text, maxLength = 15) => {
+  const str = String(text ?? '');
+  if (str.length <= maxLength) return str;
+  return `${str.slice(0, maxLength).trimEnd()}...`;
+};
+
 export default function CompanyClientMasterPage() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
@@ -358,13 +364,13 @@ export default function CompanyClientMasterPage() {
             <div className="w-full overflow-hidden">
               <table className="w-full table-fixed text-left border-collapse">
                 <colgroup>
-                  <col className="w-[10%]" />
-                  <col className="w-[22%]" />
-                  <col className="w-[11%]" />
+                  <col className="w-[12%]" />
+                  <col className="w-[18%]" />
+                  <col className="w-[15%]" />
                   <col className="w-[14%]" />
                   <col className="w-[11%]" />
-                  <col className="w-[16%]" />
-                  <col className="w-[10%]" />
+                  <col className="w-[15%]" />
+                  <col className="w-[9%]" />
                   <col className="w-[6%]" />
                 </colgroup>
                 <thead className="bg-surface-container-low border-b border-outline-variant">
@@ -400,33 +406,33 @@ export default function CompanyClientMasterPage() {
                     filteredClients.map((item, index) => (
                       <tr key={item.id} className="hover:bg-surface-container-low/50 transition-colors duration-state-change">
                         {/* Client ID */}
-                        <td className="px-2 sm:px-2.5 py-2 font-mono text-[11px] xl:text-[12px] text-primary whitespace-nowrap truncate" title={item.code}>
-                          {item.code}
+                        <td className="px-2 sm:px-2.5 py-2 font-body text-body-sm text-primary font-medium tabular-nums whitespace-nowrap truncate" title={item.code}>
+                          {truncateText(item.code, 15)}
                         </td>
 
                         {/* Client / Entity Name */}
-                        <td className="px-2 sm:px-2.5 py-2 font-body text-body-sm text-on-surface truncate" title={item.clientName}>
-                          {item.clientName}
+                        <td className="px-2 sm:px-2.5 py-2 font-body text-body-sm text-on-surface whitespace-nowrap truncate" title={item.clientName}>
+                          {truncateText(item.clientName, 15)}
                         </td>
 
                         {/* Client Type */}
-                        <td className="px-2 sm:px-2.5 py-2 font-body text-body-sm text-on-surface-variant truncate" title={item.clientType}>
-                          {item.clientType}
+                        <td className="px-2 sm:px-2.5 py-2 font-body text-body-sm text-on-surface-variant whitespace-nowrap truncate" title={item.clientType}>
+                          {truncateText(item.clientType, 15)}
                         </td>
 
                         {/* Mobile No. */}
-                        <td className="px-2 sm:px-2.5 py-2 font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap" title={formatClientPhone(item.phone)}>
-                          {formatClientPhone(item.phone)}
+                        <td className="px-2 sm:px-2.5 py-2 font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap truncate" title={formatClientPhone(item.phone)}>
+                          {truncateText(formatClientPhone(item.phone), 15)}
                         </td>
 
                         {/* PAN Number */}
                         <td className="px-2 sm:px-2.5 py-2 font-body text-body-sm text-on-surface tabular-nums whitespace-nowrap truncate" title={`PAN: ${item.panNumber} | UID: ${item.aadharNumber}`}>
-                          {item.panNumber}
+                          {truncateText(item.panNumber, 15)}
                         </td>
 
                         {/* City & Pincode */}
-                        <td className="px-2 sm:px-2.5 py-2 font-body text-body-sm text-on-surface-variant truncate" title={`${item.address}, ${item.city} — ${item.pincode}`}>
-                          {item.city} — {item.pincode}
+                        <td className="px-2 sm:px-2.5 py-2 font-body text-body-sm text-on-surface-variant whitespace-nowrap truncate" title={`${item.address}, ${item.city} — ${item.pincode}`}>
+                          {truncateText(`${item.city} — ${item.pincode}`, 15)}
                         </td>
 
                         {/* Status */}
