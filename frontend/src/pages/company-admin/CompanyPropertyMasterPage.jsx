@@ -3,6 +3,7 @@ import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSide
 import SearchableSelect from '../../components/common/SearchableSelect';
 import ActionMenu from '../../components/common/ActionMenu';
 import { getStoredProperties, saveStoredProperties, DEFAULT_DIMENSIONS } from '../../utils/propertyStore';
+import { getStoredClients } from '../../utils/clientStore';
 import { reverseGeocodeLocation, parseCoordinates, formatLat, formatLon } from '../../utils/geoUtils';
 
 const statusFilterOptions = [
@@ -27,11 +28,14 @@ export default function CompanyPropertyMasterPage() {
   const [statusFilter, setStatusFilter] = useState('All Status');
   const [typeFilter, setTypeFilter] = useState('All Types');
   const [properties, setProperties] = useState(() => getStoredProperties());
+  const [clients, setClients] = useState(() => getStoredClients());
 
   // Modals state
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isViewModalOpen, setIsViewModalOpen] = useState(false);
+  const [isClientPickerOpen, setIsClientPickerOpen] = useState(false);
+  const [clientSearchTerm, setClientSearchTerm] = useState('');
   const [selectedProperty, setSelectedProperty] = useState(null);
   const [toastMessage, setToastMessage] = useState('');
   const [isGeoLoading, setIsGeoLoading] = useState(false);
@@ -39,6 +43,9 @@ export default function CompanyPropertyMasterPage() {
 
   // Form State for Add / Edit
   const [formData, setFormData] = useState({
+    clientId: '',
+    clientCode: '',
+    clientName: '',
     property: '',
     owner: '',
     propertyType: 'Residential Plot',
@@ -113,7 +120,11 @@ export default function CompanyPropertyMasterPage() {
   };
 
   const handleOpenAddModal = () => {
+    setClients(getStoredClients());
     setFormData({
+      clientId: '',
+      clientCode: '',
+      clientName: '',
       property: '',
       owner: '',
       propertyType: 'Residential Plot',
@@ -136,8 +147,19 @@ export default function CompanyPropertyMasterPage() {
   };
 
   const handleOpenEditModal = (prop) => {
+    const latestClients = getStoredClients();
+    setClients(latestClients);
+    const matchedClient = latestClients.find(
+      (c) =>
+        (prop.clientId && c.id === prop.clientId) ||
+        (prop.clientName && c.clientName.toLowerCase() === prop.clientName.toLowerCase()) ||
+        (prop.owner && c.clientName.toLowerCase() === prop.owner.toLowerCase())
+    );
     setSelectedProperty(prop);
     setFormData({
+      clientId: prop.clientId || matchedClient?.id || '',
+      clientCode: prop.clientCode || matchedClient?.code || '',
+      clientName: prop.clientName || matchedClient?.clientName || '',
       property: prop.property,
       owner: prop.owner,
       propertyType: prop.propertyType,
@@ -160,6 +182,20 @@ export default function CompanyPropertyMasterPage() {
     });
     setGeoNotice('');
     setIsEditModalOpen(true);
+  };
+
+  const handleSelectClientFromMaster = (client) => {
+    setFormData((prev) => {
+      const shouldSyncOwner = !prev.owner.trim() || prev.owner.trim() === prev.clientName.trim();
+      return {
+        ...prev,
+        clientId: client.id,
+        clientCode: client.code,
+        clientName: client.clientName,
+        owner: shouldSyncOwner ? client.clientName : prev.owner,
+      };
+    });
+    setIsClientPickerOpen(false);
   };
 
   const handleDimensionChange = (index, field, value) => {
@@ -217,6 +253,10 @@ export default function CompanyPropertyMasterPage() {
 
   const handleSaveNewProperty = (e) => {
     e.preventDefault();
+    if (!formData.clientName.trim()) {
+      alert('Please select a client from the Client Master.');
+      return;
+    }
     if (!formData.property.trim()) {
       alert('Property / Survey No. is required.');
       return;
@@ -249,6 +289,9 @@ export default function CompanyPropertyMasterPage() {
     const newProp = {
       id: `PR-2026-0${nextNum}`,
       code: newCode,
+      clientId: formData.clientId,
+      clientCode: formData.clientCode,
+      clientName: formData.clientName,
       property: formData.property,
       owner: formData.owner,
       propertyType: formData.propertyType,
@@ -305,6 +348,9 @@ export default function CompanyPropertyMasterPage() {
       if (p.id === selectedProperty.id) {
         return {
           ...p,
+          clientId: formData.clientId,
+          clientCode: formData.clientCode,
+          clientName: formData.clientName,
           property: formData.property,
           owner: formData.owner,
           propertyType: formData.propertyType,
@@ -334,6 +380,385 @@ export default function CompanyPropertyMasterPage() {
     setIsEditModalOpen(false);
     showToast(`Property ${selectedProperty.code} updated successfully!`);
   };
+
+  const filteredClients = clients.filter((c) => {
+    const q = clientSearchTerm.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      (c.clientName || '').toLowerCase().includes(q) ||
+      (c.code || '').toLowerCase().includes(q) ||
+      (c.phone || '').toLowerCase().includes(q) ||
+      (c.panNumber || '').toLowerCase().includes(q) ||
+      (c.clientType || '').toLowerCase().includes(q)
+    );
+  });
+
+  const renderPropertyFormFields = () => (
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {/* Client Selection from Client Master */}
+      <div className="sm:col-span-2">
+        <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+          Client (Client Master) <span className="text-red-600 font-bold">*</span>
+        </label>
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <div className="flex-1 min-w-0 rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm flex items-center justify-between gap-2">
+            {formData.clientName ? (
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="material-symbols-outlined text-[18px] text-tertiary shrink-0">
+                  verified_user
+                </span>
+                <span className="text-on-surface font-medium truncate">{formData.clientName}</span>
+                {formData.clientCode && (
+                  <span className="text-[11px] font-mono text-primary bg-primary-container/60 px-1.5 py-0.5 rounded shrink-0">
+                    {formData.clientCode}
+                  </span>
+                )}
+              </div>
+            ) : (
+              <span className="text-outline truncate">
+                No client selected from Client Master
+              </span>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setClients(getStoredClients());
+              setClientSearchTerm('');
+              setIsClientPickerOpen(true);
+            }}
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-tertiary text-on-tertiary font-label text-label-md hover:opacity-95 font-semibold transition-opacity shadow-xs whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-[18px]">person_search</span>
+            <span>{formData.clientName ? 'Change Client' : 'Select Client'}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Property / Survey No. */}
+      <div className="sm:col-span-2">
+        <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+          Property / Survey No. <span className="text-red-600 font-bold">*</span>
+        </label>
+        <input
+          type="text"
+          required
+          placeholder="e.g. Kelambakkam, S.No 142/3B (Plot No. 14)"
+          value={formData.property}
+          onChange={(e) => setFormData({ ...formData, property: e.target.value })}
+          className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+        />
+      </div>
+
+      {/* Property Type */}
+      <div>
+        <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+          Property Type <span className="text-red-600 font-bold">*</span>
+        </label>
+        <SearchableSelect
+          value={formData.propertyType}
+          onChange={(val) => setFormData({ ...formData, propertyType: val })}
+          options={[
+            'Residential Plot',
+            'Residential Building',
+            'Commercial',
+            'Industrial',
+            'Agricultural',
+          ]}
+          searchable={false}
+          ariaLabel="Property Type"
+          triggerClassName="!bg-surface text-body-sm"
+        />
+      </div>
+
+      {/* Verification Status */}
+      <div>
+        <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+          Verification Status
+        </label>
+        <SearchableSelect
+          value={formData.status}
+          onChange={(val) => setFormData({ ...formData, status: val })}
+          options={['Verified', 'In Review', 'Draft']}
+          searchable={false}
+          ariaLabel="Verification Status"
+          triggerClassName="!bg-surface text-body-sm"
+        />
+      </div>
+
+      {/* Latitude * */}
+      <div>
+        <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+          Latitude <span className="text-red-600 font-bold">*</span>
+        </label>
+        <div className="relative">
+          <input
+            type="text"
+            required
+            placeholder="e.g. 12.7894° N or 12.7894"
+            value={formData.latitude}
+            onChange={(e) => setFormData({ ...formData, latitude: e.target.value })}
+            onBlur={() => {
+              if (formData.latitude && formData.longitude && !formData.district) {
+                handleAutoFillFromCoordinates();
+              }
+            }}
+            className="w-full rounded border border-outline-variant bg-surface pl-3 pr-10 py-2 font-mono text-[13px] text-primary focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+          />
+          <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 text-[11px] font-mono">
+            LAT
+          </span>
+        </div>
+      </div>
+
+      {/* Longitude * */}
+      <div>
+        <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+          Longitude <span className="text-red-600 font-bold">*</span>
+        </label>
+        <div className="relative">
+          <input
+            type="text"
+            required
+            placeholder="e.g. 80.2215° E or 80.2215"
+            value={formData.longitude}
+            onChange={(e) => setFormData({ ...formData, longitude: e.target.value })}
+            onBlur={() => {
+              if (formData.latitude && formData.longitude && !formData.district) {
+                handleAutoFillFromCoordinates();
+              }
+            }}
+            className="w-full rounded border border-outline-variant bg-surface pl-3 pr-10 py-2 font-mono text-[13px] text-primary focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+          />
+          <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 text-[11px] font-mono">
+            LON
+          </span>
+        </div>
+      </div>
+
+      {geoNotice && (
+        <div className="sm:col-span-2 text-[12px] font-medium text-primary flex items-center gap-1.5 -mt-1">
+          <span className="material-symbols-outlined text-[16px]">info</span>
+          <span>{geoNotice}</span>
+        </div>
+      )}
+
+      {/* Owner / Title Holder */}
+      <div>
+        <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+          Owner / Title Holder <span className="text-red-600 font-bold">*</span>
+        </label>
+        <input
+          type="text"
+          required
+          placeholder="e.g. Raghavan Nair"
+          value={formData.owner}
+          onChange={(e) => setFormData({ ...formData, owner: e.target.value })}
+          className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+        />
+      </div>
+
+      {/* Estimated Market / Guideline Value */}
+      <div>
+        <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+          Estimated / Market Value (₹)
+        </label>
+        <input
+          type="number"
+          placeholder="e.g. 14850000"
+          value={formData.marketValueRaw}
+          onChange={(e) => setFormData({ ...formData, marketValueRaw: e.target.value })}
+          className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+        />
+      </div>
+
+      {/* Extent & Unit */}
+      <div>
+        <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+          Extent Area
+        </label>
+        <div className="flex gap-2">
+          <input
+            type="number"
+            step="any"
+            placeholder="e.g. 4800"
+            value={formData.extentRaw}
+            onChange={(e) => setFormData({ ...formData, extentRaw: e.target.value })}
+            className="flex-1 min-w-0 rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+          />
+          <SearchableSelect
+            value={formData.unit}
+            onChange={(val) => setFormData({ ...formData, unit: val })}
+            options={['Sq.ft', 'Acres', 'Cent', 'Sq.yd']}
+            searchable={false}
+            ariaLabel="Extent Unit"
+            className="w-28 shrink-0"
+            triggerClassName="!bg-surface text-body-sm"
+          />
+        </div>
+      </div>
+
+      {/* Local Body Jurisdiction */}
+      <div>
+        <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+          Local Body Jurisdiction
+        </label>
+        <input
+          type="text"
+          placeholder="e.g. Kelambakkam Town Panchayat"
+          value={formData.localBody}
+          onChange={(e) => setFormData({ ...formData, localBody: e.target.value })}
+          className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+        />
+      </div>
+
+      {/* Postal Address of Property */}
+      <div className="sm:col-span-2">
+        <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+          Postal Address of Property
+          <span className="text-gray-400 font-normal ml-1">(Autofilled from Lat &amp; Long)</span>
+        </label>
+        <input
+          type="text"
+          placeholder="e.g. Plot No. 14, Sri Sai Nagar Main Road, Kelambakkam, Chengalpattu — 603103"
+          value={formData.postalAddress}
+          onChange={(e) => setFormData({ ...formData, postalAddress: e.target.value })}
+          className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+        />
+      </div>
+
+      {/* District */}
+      <div>
+        <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+          District
+          <span className="text-gray-400 font-normal ml-1">(Autofilled)</span>
+        </label>
+        <input
+          type="text"
+          placeholder="e.g. Chengalpattu"
+          value={formData.district}
+          onChange={(e) => setFormData({ ...formData, district: e.target.value })}
+          className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+        />
+      </div>
+
+      {/* Taluk */}
+      <div>
+        <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+          Taluk
+        </label>
+        <input
+          type="text"
+          placeholder="e.g. Thiruporur"
+          value={formData.taluk}
+          onChange={(e) => setFormData({ ...formData, taluk: e.target.value })}
+          className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+        />
+      </div>
+
+      {/* Village */}
+      <div>
+        <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+          Village
+        </label>
+        <input
+          type="text"
+          placeholder="e.g. Kelambakkam"
+          value={formData.village}
+          onChange={(e) => setFormData({ ...formData, village: e.target.value })}
+          className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+        />
+      </div>
+
+      {/* Landmark */}
+      <div>
+        <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
+          Landmark &amp; Connectivity Notes
+        </label>
+        <input
+          type="text"
+          placeholder="e.g. Adjacent to OMR road, 30 ft road"
+          value={formData.landmark}
+          onChange={(e) => setFormData({ ...formData, landmark: e.target.value })}
+          className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+        />
+      </div>
+
+      {/* Site Dimensions Comparison Table */}
+      <div className="sm:col-span-2 rounded-lg border border-outline-variant bg-surface-container-low/40 p-3.5 space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="w-7 h-7 rounded bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span className="material-symbols-outlined text-[17px]">straighten</span>
+            </span>
+            <div>
+              <h4 className="font-headline text-[13.5px] font-semibold text-primary leading-tight">
+                Site Dimensions Comparison Table
+              </h4>
+              <p className="text-[11.5px] text-on-surface-variant">
+                Compare linear measurements across registered deed, physical site inspection, and revenue TSLR extract.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 self-start sm:self-auto bg-surface px-2.5 py-1 rounded border border-outline-variant text-[12px]">
+            <span className="text-on-surface-variant font-medium">Total Extent:</span>
+            <span className="font-bold text-primary tabular-nums">
+              {formData.extentRaw ? Number(formData.extentRaw).toLocaleString('en-IN') : '0'} {formData.unit}
+            </span>
+          </div>
+        </div>
+
+        <div className="overflow-x-auto rounded border border-outline-variant">
+          <table className="w-full text-left border-collapse text-[12px]">
+            <thead className="bg-surface-container-low border-b border-outline-variant font-label text-on-surface-variant">
+              <tr>
+                <th className="px-3 py-2 w-20">Direction</th>
+                <th className="px-3 py-2">As per Deed (A)</th>
+                <th className="px-3 py-2">As per Actual (B)</th>
+                <th className="px-3 py-2">As per TSLR Extract (C)</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-outline-variant bg-surface">
+              {formData.dimensions?.map((dim, idx) => (
+                <tr key={dim.direction} className="hover:bg-surface-container-lowest/70">
+                  <td className="px-3 py-2 font-semibold text-primary whitespace-nowrap">
+                    {dim.direction}
+                  </td>
+                  <td className="px-2 py-1.5">
+                    <input
+                      type="text"
+                      value={dim.deed || ''}
+                      onChange={(e) => handleDimensionChange(idx, 'deed', e.target.value)}
+                      placeholder="e.g. 60.0 ft — 30 ft Main Road"
+                      className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 text-[12px] font-body text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                    />
+                  </td>
+                  <td className="px-2 py-1.5">
+                    <input
+                      type="text"
+                      value={dim.actual || ''}
+                      onChange={(e) => handleDimensionChange(idx, 'actual', e.target.value)}
+                      placeholder="e.g. 60.0 ft — Vacant Plot"
+                      className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 text-[12px] font-body text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                    />
+                  </td>
+                  <td className="px-2 py-1.5">
+                    <input
+                      type="text"
+                      value={dim.tslr || ''}
+                      onChange={(e) => handleDimensionChange(idx, 'tslr', e.target.value)}
+                      placeholder="e.g. 18.3 m — Municipal Road"
+                      className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 text-[12px] font-body text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                    />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
 
   return (
     <div className="h-screen flex bg-surface text-on-surface font-body antialiased overflow-hidden relative">
@@ -541,392 +966,57 @@ export default function CompanyPropertyMasterPage() {
         </main>
       </div>
 
-      {/* =========================================================================
-          MODAL: ADD NEW PROPERTY RECORD (WITH MANDATORY LATITUDE & LONGITUDE)
-         ========================================================================= */}
+      {/* ========================================================================= */}
+      {/* ADD NEW PROPERTY MODAL (Unified Client Master Form UI)                    */}
+      {/* ========================================================================= */}
       {isAddModalOpen && (
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-200"
+          className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-200"
         >
           <div
-            className="w-full max-w-3xl xl:max-w-4xl bg-surface-container-lowest border border-outline-variant rounded-lg shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
+            className="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-2xl xl:max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col my-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Modal Header */}
-            <div className="px-5 py-4 border-b border-outline-variant flex items-center justify-between gap-3 bg-surface-container-lowest shrink-0">
+            <div className="px-5 py-4 border-b border-outline-variant flex items-center justify-between sticky top-0 bg-surface-container-lowest z-10">
               <div className="flex items-center gap-3">
-                <span className="w-9 h-9 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-title-md">home_work</span>
+                <span className="w-9 h-9 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-[20px]">home_work</span>
                 </span>
                 <div>
-                  <h3 className="font-headline text-[16px] sm:text-[17px] font-semibold text-primary leading-tight">
+                  <h3 className="font-headline text-headline-sm text-primary font-semibold">
                     Add New Property Record
                   </h3>
-                  <p className="font-body text-body-sm text-on-surface-variant mt-0.5">
-                    Enter mandatory GPS coordinates to autofill postal address, revenue district, and taluk
-                  </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setIsAddModalOpen(false)}
-                className="w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors flex items-center justify-center shrink-0 cursor-pointer"
+                className="w-8 h-8 rounded hover:bg-surface-container-low text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center cursor-pointer"
+                aria-label="Close modal"
               >
                 <span className="material-symbols-outlined text-[20px]">close</span>
               </button>
             </div>
 
-            {/* Modal Form Body */}
-            <form onSubmit={handleSaveNewProperty} className="flex-1 overflow-y-auto p-5 space-y-4 text-[13px]">
-              {/* GPS Coordinates Header Card (Mandatory Lat & Long with Autofill) */}
-              <div className="p-3.5 rounded-lg border border-primary/30 bg-primary-container/15 flex flex-col gap-2.5">
-                <div className="flex items-center gap-2 text-primary font-semibold text-[13px]">
-                  <span className="material-symbols-outlined text-[19px]">explore</span>
-                  <span>GPS Coordinates (Mandatory)</span>
-                </div>
+            <form onSubmit={handleSaveNewProperty} className="p-5 flex flex-col gap-4">
+              {renderPropertyFormFields()}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {/* Latitude * */}
-                  <div>
-                    <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                      Latitude <span className="text-red-600 font-bold">*</span>
-                    </label>
-                    <div className="relative">
-                      <input
-                        type="text"
-                        required
-                        placeholder="e.g. 12.7894° N or 12.7894"
-                        value={formData.latitude}
-                        onChange={(e) => setFormData({ ...formData, latitude: e.target.value })}
-                        onBlur={() => {
-                          if (formData.latitude && formData.longitude && !formData.district) {
-                            handleAutoFillFromCoordinates();
-                          }
-                        }}
-                        className="w-full rounded border border-outline-variant bg-surface pl-3 pr-8 py-2 font-mono text-[13px] text-primary focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                      />
-                      <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 text-[12px] font-mono">
-                        LAT
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Longitude * */}
-                  <div>
-                    <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                      Longitude <span className="text-red-600 font-bold">*</span>
-                    </label>
-                    <div className="relative">
-                      <input
-                        type="text"
-                        required
-                        placeholder="e.g. 80.2215° E or 80.2215"
-                        value={formData.longitude}
-                        onChange={(e) => setFormData({ ...formData, longitude: e.target.value })}
-                        onBlur={() => {
-                          if (formData.latitude && formData.longitude && !formData.district) {
-                            handleAutoFillFromCoordinates();
-                          }
-                        }}
-                        className="w-full rounded border border-outline-variant bg-surface pl-3 pr-8 py-2 font-mono text-[13px] text-primary focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                      />
-                      <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 text-[12px] font-mono">
-                        LON
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {geoNotice && (
-                  <p className="text-[12px] font-medium text-primary flex items-center gap-1.5 animate-in fade-in">
-                    <span className="material-symbols-outlined text-[16px]">info</span>
-                    <span>{geoNotice}</span>
-                  </p>
-                )}
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {/* Property / Survey No. */}
-                <div className="sm:col-span-2">
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Property / Survey No. <span className="text-red-600 font-bold">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g. Kelambakkam, S.No 142/3B (Plot No. 14)"
-                    value={formData.property}
-                    onChange={(e) => setFormData({ ...formData, property: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                {/* Owner / Title Holder */}
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Owner / Title Holder <span className="text-red-600 font-bold">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g. Raghavan Nair"
-                    value={formData.owner}
-                    onChange={(e) => setFormData({ ...formData, owner: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                {/* Property Type */}
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Property Type
-                  </label>
-                  <SearchableSelect
-                    value={formData.propertyType}
-                    onChange={(val) => setFormData({ ...formData, propertyType: val })}
-                    options={[
-                      'Residential Plot',
-                      'Residential Building',
-                      'Commercial',
-                      'Industrial',
-                      'Agricultural',
-                    ]}
-                    searchable={false}
-                    ariaLabel="Property Type"
-                    triggerClassName="!bg-surface text-body-sm"
-                  />
-                </div>
-
-                {/* Postal Address of Property (Auto-filled by Lat/Long) */}
-                <div className="sm:col-span-2">
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Postal Address of Property <span className="text-gray-400 font-normal">(Autofilled from Lat &amp; Long)</span>
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. Plot No. 14, Sri Sai Nagar Main Road, Kelambakkam, Chengalpattu — 603103"
-                    value={formData.postalAddress}
-                    onChange={(e) => setFormData({ ...formData, postalAddress: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                {/* District (Autofilled) */}
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    District <span className="text-gray-400 font-normal">(Autofilled)</span>
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. Chengalpattu"
-                    value={formData.district}
-                    onChange={(e) => setFormData({ ...formData, district: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                {/* Taluk / Village (Autofilled) */}
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Taluk
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. Thiruporur"
-                    value={formData.taluk}
-                    onChange={(e) => setFormData({ ...formData, taluk: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                {/* Village */}
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Village
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. Kelambakkam"
-                    value={formData.village}
-                    onChange={(e) => setFormData({ ...formData, village: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                {/* Local Body Jurisdiction */}
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Local Body Jurisdiction
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. Kelambakkam Town Panchayat"
-                    value={formData.localBody}
-                    onChange={(e) => setFormData({ ...formData, localBody: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                {/* Extent & Unit */}
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Extent Area
-                  </label>
-                  <div className="flex gap-2">
-                    <input
-                      type="number"
-                      step="any"
-                      placeholder="e.g. 4800"
-                      value={formData.extentRaw}
-                      onChange={(e) => setFormData({ ...formData, extentRaw: e.target.value })}
-                      className="flex-1 rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                    />
-                    <SearchableSelect
-                      value={formData.unit}
-                      onChange={(val) => setFormData({ ...formData, unit: val })}
-                      options={['Sq.ft', 'Acres', 'Cent', 'Sq.yd']}
-                      searchable={false}
-                      ariaLabel="Extent Unit"
-                      className="w-28 shrink-0"
-                      triggerClassName="!bg-surface text-body-sm"
-                    />
-                  </div>
-                </div>
-
-                {/* Estimated Market / Guideline Value */}
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Estimated / Market Value (₹)
-                  </label>
-                  <input
-                    type="number"
-                    placeholder="e.g. 14850000"
-                    value={formData.marketValueRaw}
-                    onChange={(e) => setFormData({ ...formData, marketValueRaw: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                {/* Status */}
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Verification Status
-                  </label>
-                  <SearchableSelect
-                    value={formData.status}
-                    onChange={(val) => setFormData({ ...formData, status: val })}
-                    options={['Verified', 'In Review', 'Draft']}
-                    searchable={false}
-                    ariaLabel="Verification Status"
-                    triggerClassName="!bg-surface text-body-sm"
-                  />
-                </div>
-
-                {/* Landmark */}
-                <div className="sm:col-span-2">
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Landmark &amp; Connectivity Notes
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. Adjacent to OMR road, 30 ft black top municipal road"
-                    value={formData.landmark}
-                    onChange={(e) => setFormData({ ...formData, landmark: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                {/* Site Dimensions Comparison Table */}
-                <div className="sm:col-span-2 rounded-lg border border-outline-variant bg-surface-container-low/40 p-3.5 space-y-3">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="w-7 h-7 rounded bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                        <span className="material-symbols-outlined text-[17px]">straighten</span>
-                      </span>
-                      <div>
-                        <h4 className="font-headline text-[13.5px] font-semibold text-primary leading-tight">
-                          Site Dimensions Comparison Table
-                        </h4>
-                        <p className="text-[11.5px] text-on-surface-variant">
-                          Compare linear measurements across registered deed, physical site inspection, and revenue TSLR extract.
-                        </p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2 self-start sm:self-auto bg-surface px-2.5 py-1 rounded border border-outline-variant text-[12px]">
-                      <span className="text-on-surface-variant font-medium">Total Extent:</span>
-                      <span className="font-bold text-primary tabular-nums">
-                        {formData.extentRaw ? Number(formData.extentRaw).toLocaleString('en-IN') : '0'} {formData.unit}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="overflow-x-auto rounded border border-outline-variant">
-                    <table className="w-full text-left border-collapse text-[12px]">
-                      <thead className="bg-surface-container-low border-b border-outline-variant font-label text-on-surface-variant">
-                        <tr>
-                          <th className="px-3 py-2 w-20">Direction</th>
-                          <th className="px-3 py-2">As per Deed (A)</th>
-                          <th className="px-3 py-2">As per Actual (B)</th>
-                          <th className="px-3 py-2">As per TSLR Extract (C)</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-outline-variant bg-surface">
-                        {formData.dimensions?.map((dim, idx) => (
-                          <tr key={dim.direction} className="hover:bg-surface-container-lowest/70">
-                            <td className="px-3 py-2 font-semibold text-primary whitespace-nowrap">
-                              {dim.direction}
-                            </td>
-                            <td className="px-2 py-1.5">
-                              <input
-                                type="text"
-                                value={dim.deed || ''}
-                                onChange={(e) => handleDimensionChange(idx, 'deed', e.target.value)}
-                                placeholder="e.g. 60.0 ft — 30 ft Main Road"
-                                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 text-[12px] font-body text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                              />
-                            </td>
-                            <td className="px-2 py-1.5">
-                              <input
-                                type="text"
-                                value={dim.actual || ''}
-                                onChange={(e) => handleDimensionChange(idx, 'actual', e.target.value)}
-                                placeholder="e.g. 60.0 ft — Vacant Plot"
-                                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 text-[12px] font-body text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                              />
-                            </td>
-                            <td className="px-2 py-1.5">
-                              <input
-                                type="text"
-                                value={dim.tslr || ''}
-                                onChange={(e) => handleDimensionChange(idx, 'tslr', e.target.value)}
-                                placeholder="e.g. 18.3 m — Municipal Road"
-                                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 text-[12px] font-body text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                              />
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </div>
-
-              {/* Modal Footer */}
-              <div className="pt-4 border-t border-outline-variant flex items-center justify-end gap-2.5">
+              <div className="pt-3 border-t border-outline-variant flex items-center justify-end gap-2.5">
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="px-4 py-2 rounded border border-outline-variant bg-surface text-primary font-label text-label-sm hover:bg-surface-container-low transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-low transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded bg-tertiary text-on-tertiary font-label text-label-sm hover:opacity-95 font-semibold transition-colors cursor-pointer shadow-xs"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-tertiary text-on-tertiary font-label text-label-md hover:opacity-95 font-semibold transition-opacity shadow-xs cursor-pointer"
                 >
-                  Save Property
+                  <span className="material-symbols-outlined text-[18px]">check</span>
+                  <span>Save Property Record</span>
                 </button>
               </div>
             </form>
@@ -934,351 +1024,185 @@ export default function CompanyPropertyMasterPage() {
         </div>
       )}
 
-      {/* =========================================================================
-          MODAL: EDIT PROPERTY (WITH MANDATORY LATITUDE & LONGITUDE)
-         ========================================================================= */}
+      {/* ========================================================================= */}
+      {/* EDIT PROPERTY MODAL (Unified Client Master Form UI)                       */}
+      {/* ========================================================================= */}
       {isEditModalOpen && selectedProperty && (
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-200"
+          className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-200"
         >
           <div
-            className="w-full max-w-3xl xl:max-w-4xl bg-surface-container-lowest border border-outline-variant rounded-lg shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-150"
+            className="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-2xl xl:max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col my-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Modal Header */}
-            <div className="px-5 py-4 border-b border-outline-variant flex items-center justify-between gap-3 bg-surface-container-lowest shrink-0">
+            <div className="px-5 py-4 border-b border-outline-variant flex items-center justify-between sticky top-0 bg-surface-container-lowest z-10">
               <div className="flex items-center gap-3">
-                <span className="w-9 h-9 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-title-md">edit_location_alt</span>
+                <span className="w-9 h-9 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-[20px]">edit_location_alt</span>
                 </span>
                 <div>
-                  <h3 className="font-headline text-[16px] sm:text-[17px] font-semibold text-primary leading-tight">
+                  <h3 className="font-headline text-headline-sm text-primary font-semibold">
                     Edit Property Record — {selectedProperty.code}
                   </h3>
-                  <p className="font-body text-body-sm text-on-surface-variant mt-0.5">
-                    Update property identification, measurements, and GPS coordinates
-                  </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setIsEditModalOpen(false)}
-                className="w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors flex items-center justify-center shrink-0 cursor-pointer"
+                className="w-8 h-8 rounded hover:bg-surface-container-low text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center cursor-pointer"
+                aria-label="Close modal"
               >
                 <span className="material-symbols-outlined text-[20px]">close</span>
               </button>
             </div>
 
-            {/* Modal Form Body */}
-            <form onSubmit={handleUpdateProperty} className="flex-1 overflow-y-auto p-5 space-y-4 text-[13px]">
-              {/* GPS Coordinates Header Card */}
-              <div className="p-3.5 rounded-lg border border-primary/30 bg-primary-container/15 flex flex-col gap-2.5">
-                <div className="flex items-center gap-2 text-primary font-semibold text-[13px]">
-                  <span className="material-symbols-outlined text-[19px]">explore</span>
-                  <span>GPS Coordinates (Mandatory)</span>
-                </div>
+            <form onSubmit={handleUpdateProperty} className="p-5 flex flex-col gap-4">
+              {renderPropertyFormFields()}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                      Latitude <span className="text-red-600 font-bold">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. 12.7894° N"
-                      value={formData.latitude}
-                      onChange={(e) => setFormData({ ...formData, latitude: e.target.value })}
-                      className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-mono text-[13px] text-primary focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                      Longitude <span className="text-red-600 font-bold">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. 80.2215° E"
-                      value={formData.longitude}
-                      onChange={(e) => setFormData({ ...formData, longitude: e.target.value })}
-                      className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-mono text-[13px] text-primary focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                {geoNotice && (
-                  <p className="text-[12px] font-medium text-primary flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[16px]">info</span>
-                    <span>{geoNotice}</span>
-                  </p>
-                )}
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="sm:col-span-2">
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Property / Survey No. <span className="text-red-600 font-bold">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.property}
-                    onChange={(e) => setFormData({ ...formData, property: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Owner / Title Holder <span className="text-red-600 font-bold">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.owner}
-                    onChange={(e) => setFormData({ ...formData, owner: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Property Type
-                  </label>
-                  <SearchableSelect
-                    value={formData.propertyType}
-                    onChange={(val) => setFormData({ ...formData, propertyType: val })}
-                    options={[
-                      'Residential Plot',
-                      'Residential Building',
-                      'Commercial',
-                      'Industrial',
-                      'Agricultural',
-                    ]}
-                    searchable={false}
-                    ariaLabel="Property Type"
-                    triggerClassName="!bg-surface text-body-sm"
-                  />
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Postal Address of Property
-                  </label>
-                  <input
-                    type="text"
-                    value={formData.postalAddress}
-                    onChange={(e) => setFormData({ ...formData, postalAddress: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    District
-                  </label>
-                  <input
-                    type="text"
-                    value={formData.district}
-                    onChange={(e) => setFormData({ ...formData, district: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Taluk
-                  </label>
-                  <input
-                    type="text"
-                    value={formData.taluk}
-                    onChange={(e) => setFormData({ ...formData, taluk: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Village
-                  </label>
-                  <input
-                    type="text"
-                    value={formData.village}
-                    onChange={(e) => setFormData({ ...formData, village: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Local Body Jurisdiction
-                  </label>
-                  <input
-                    type="text"
-                    value={formData.localBody}
-                    onChange={(e) => setFormData({ ...formData, localBody: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Extent Area
-                  </label>
-                  <div className="flex gap-2">
-                    <input
-                      type="number"
-                      step="any"
-                      value={formData.extentRaw}
-                      onChange={(e) => setFormData({ ...formData, extentRaw: e.target.value })}
-                      className="flex-1 rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                    />
-                    <SearchableSelect
-                      value={formData.unit}
-                      onChange={(val) => setFormData({ ...formData, unit: val })}
-                      options={['Sq.ft', 'Acres', 'Cent', 'Sq.yd']}
-                      searchable={false}
-                      ariaLabel="Extent Unit"
-                      className="w-28 shrink-0"
-                      triggerClassName="!bg-surface text-body-sm"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Estimated / Market Value (₹)
-                  </label>
-                  <input
-                    type="number"
-                    value={formData.marketValueRaw}
-                    onChange={(e) => setFormData({ ...formData, marketValueRaw: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Verification Status
-                  </label>
-                  <SearchableSelect
-                    value={formData.status}
-                    onChange={(val) => setFormData({ ...formData, status: val })}
-                    options={['Verified', 'In Review', 'Draft']}
-                    searchable={false}
-                    ariaLabel="Verification Status"
-                    triggerClassName="!bg-surface text-body-sm"
-                  />
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label className="block font-label text-label-sm text-on-surface font-semibold mb-1">
-                    Landmark &amp; Notes
-                  </label>
-                  <input
-                    type="text"
-                    value={formData.landmark}
-                    onChange={(e) => setFormData({ ...formData, landmark: e.target.value })}
-                    className="w-full rounded border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                  />
-                </div>
-
-                {/* Site Dimensions Comparison Table */}
-                <div className="sm:col-span-2 rounded-lg border border-outline-variant bg-surface-container-low/40 p-3.5 space-y-3">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="w-7 h-7 rounded bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                        <span className="material-symbols-outlined text-[17px]">straighten</span>
-                      </span>
-                      <div>
-                        <h4 className="font-headline text-[13.5px] font-semibold text-primary leading-tight">
-                          Site Dimensions Comparison Table
-                        </h4>
-                        <p className="text-[11.5px] text-on-surface-variant">
-                          Compare linear measurements across registered deed, physical site inspection, and revenue TSLR extract.
-                        </p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2 self-start sm:self-auto bg-surface px-2.5 py-1 rounded border border-outline-variant text-[12px]">
-                      <span className="text-on-surface-variant font-medium">Total Extent:</span>
-                      <span className="font-bold text-primary tabular-nums">
-                        {formData.extentRaw ? Number(formData.extentRaw).toLocaleString('en-IN') : '0'} {formData.unit}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="overflow-x-auto rounded border border-outline-variant">
-                    <table className="w-full text-left border-collapse text-[12px]">
-                      <thead className="bg-surface-container-low border-b border-outline-variant font-label text-on-surface-variant">
-                        <tr>
-                          <th className="px-3 py-2 w-20">Direction</th>
-                          <th className="px-3 py-2">As per Deed (A)</th>
-                          <th className="px-3 py-2">As per Actual (B)</th>
-                          <th className="px-3 py-2">As per TSLR Extract (C)</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-outline-variant bg-surface">
-                        {formData.dimensions?.map((dim, idx) => (
-                          <tr key={dim.direction} className="hover:bg-surface-container-lowest/70">
-                            <td className="px-3 py-2 font-semibold text-primary whitespace-nowrap">
-                              {dim.direction}
-                            </td>
-                            <td className="px-2 py-1.5">
-                              <input
-                                type="text"
-                                value={dim.deed || ''}
-                                onChange={(e) => handleDimensionChange(idx, 'deed', e.target.value)}
-                                placeholder="e.g. 60.0 ft — 30 ft Main Road"
-                                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 text-[12px] font-body text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                              />
-                            </td>
-                            <td className="px-2 py-1.5">
-                              <input
-                                type="text"
-                                value={dim.actual || ''}
-                                onChange={(e) => handleDimensionChange(idx, 'actual', e.target.value)}
-                                placeholder="e.g. 60.0 ft — Vacant Plot"
-                                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 text-[12px] font-body text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                              />
-                            </td>
-                            <td className="px-2 py-1.5">
-                              <input
-                                type="text"
-                                value={dim.tslr || ''}
-                                onChange={(e) => handleDimensionChange(idx, 'tslr', e.target.value)}
-                                placeholder="e.g. 18.3 m — Municipal Road"
-                                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 text-[12px] font-body text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
-                              />
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </div>
-
-              {/* Modal Footer */}
-              <div className="pt-4 border-t border-outline-variant flex items-center justify-end gap-2.5">
+              <div className="pt-3 border-t border-outline-variant flex items-center justify-end gap-2.5">
                 <button
                   type="button"
                   onClick={() => setIsEditModalOpen(false)}
-                  className="px-4 py-2 rounded border border-outline-variant bg-surface text-primary font-label text-label-sm hover:bg-surface-container-low transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-low transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded bg-primary text-on-primary font-label text-label-sm hover:opacity-95 font-semibold transition-colors cursor-pointer shadow-xs"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-primary text-white font-label text-label-md hover:bg-primary/90 font-semibold transition-colors shadow-xs cursor-pointer"
                 >
-                  Update Property
+                  <span className="material-symbols-outlined text-[18px]">save</span>
+                  <span>Update Property Record</span>
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* ========================================================================= */}
+      {/* CLIENT MASTER PICKER MODAL                                                */}
+      {/* ========================================================================= */}
+      {isClientPickerOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-150"
+          onClick={() => setIsClientPickerOpen(false)}
+        >
+          <div
+            className="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-xl w-full max-h-[85vh] flex flex-col shadow-2xl my-auto overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-5 py-4 border-b border-outline-variant flex items-center justify-between bg-surface-container-lowest shrink-0">
+              <div className="flex items-center gap-3">
+                <span className="w-9 h-9 rounded-md bg-tertiary/10 text-tertiary flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-[20px]">group</span>
+                </span>
+                <div>
+                  <h3 className="font-headline text-headline-sm text-primary font-semibold">
+                    Select Client from Client Master
+                  </h3>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsClientPickerOpen(false)}
+                className="w-8 h-8 rounded hover:bg-surface-container-low text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center cursor-pointer"
+                aria-label="Close client selector"
+              >
+                <span className="material-symbols-outlined text-[20px]">close</span>
+              </button>
+            </div>
+
+            <div className="px-5 py-3 border-b border-outline-variant bg-surface-container-low/40 shrink-0">
+              <div className="relative">
+                <span className="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-outline text-[17px]">
+                  search
+                </span>
+                <input
+                  type="search"
+                  autoFocus
+                  placeholder="Search client by name, ID, phone, or PAN..."
+                  value={clientSearchTerm}
+                  onChange={(e) => setClientSearchTerm(e.target.value)}
+                  className="w-full rounded border border-outline-variant bg-surface pl-8 pr-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div className="p-3 sm:p-4 overflow-y-auto flex-1 space-y-2">
+              {filteredClients.length === 0 ? (
+                <div className="py-10 text-center text-on-surface-variant font-body text-body-sm">
+                  No matching clients found in Client Master.
+                </div>
+              ) : (
+                filteredClients.map((client) => {
+                  const isSelected =
+                    (formData.clientId && formData.clientId === client.id) ||
+                    (formData.clientName && formData.clientName.toLowerCase() === client.clientName.toLowerCase());
+                  return (
+                    <button
+                      key={client.id}
+                      type="button"
+                      onClick={() => handleSelectClientFromMaster(client)}
+                      className={[
+                        'w-full text-left p-3 rounded-lg border transition-colors flex items-center justify-between gap-3 cursor-pointer',
+                        isSelected
+                          ? 'border-tertiary bg-tertiary/5'
+                          : 'border-outline-variant bg-surface hover:bg-surface-container-low/70',
+                      ].join(' ')}
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="font-body text-body-sm font-semibold text-primary truncate">
+                            {client.clientName}
+                          </span>
+                          <span className="text-[11px] font-mono text-primary bg-primary-container/60 px-1.5 py-0.5 rounded shrink-0">
+                            {client.code}
+                          </span>
+                        </div>
+                        <div className="mt-1 flex items-center gap-3 text-[12px] text-on-surface-variant flex-wrap">
+                          <span>{client.clientType}</span>
+                          {client.phone && <span className="tabular-nums">{client.phone}</span>}
+                          {client.panNumber && <span className="font-mono uppercase">{client.panNumber}</span>}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2 shrink-0">
+                        {getStatusBadge(client.status)}
+                        <span
+                          className={[
+                            'inline-flex items-center gap-1 px-2.5 py-1 rounded font-label text-label-sm font-semibold',
+                            isSelected ? 'bg-tertiary text-on-tertiary' : 'bg-tertiary/10 text-tertiary',
+                          ].join(' ')}
+                        >
+                          <span className="material-symbols-outlined text-[15px]">
+                            {isSelected ? 'check' : 'arrow_forward'}
+                          </span>
+                          <span>{isSelected ? 'Selected' : 'Select'}</span>
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })
+              )}
+            </div>
+
+            <div className="px-5 py-3 border-t border-outline-variant bg-surface-container-lowest flex items-center justify-between gap-3 shrink-0">
+              <span className="font-body text-[12px] text-on-surface-variant">
+                Showing {filteredClients.length} of {clients.length} Client Master records
+              </span>
+              <button
+                type="button"
+                onClick={() => setIsClientPickerOpen(false)}
+                className="px-4 py-1.5 rounded border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-container-low transition-colors cursor-pointer"
+              >
+                Cancel
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -1330,6 +1254,12 @@ export default function CompanyPropertyMasterPage() {
                   Property Description &amp; Title
                 </span>
                 <span className="font-bold text-[14px] text-primary">{selectedProperty.property}</span>
+                {selectedProperty.clientName && (
+                  <span className="text-on-surface-variant">
+                    Client: <strong className="text-on-surface">{selectedProperty.clientName}</strong>
+                    {selectedProperty.clientCode ? ` (${selectedProperty.clientCode})` : ''}
+                  </span>
+                )}
                 <span className="text-on-surface-variant">Owner: <strong className="text-on-surface">{selectedProperty.owner}</strong></span>
               </div>
 
