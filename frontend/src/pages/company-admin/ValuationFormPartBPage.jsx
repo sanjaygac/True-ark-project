@@ -171,7 +171,7 @@ export default function ValuationFormPartBPage() {
         <div className="flex-1 min-w-0 flex flex-col overflow-y-auto overflow-x-hidden">
         {/* Top Sticky Header */}
         <header className="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant shadow-xs shrink-0">
-          <div className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 xl:px-8 py-1 flex flex-wrap items-center justify-between gap-2.5">
+          <div className="max-w-[1600px] w-full mx-auto px-2 sm:px-3 py-1 flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
               <button
                 type="button"
@@ -225,7 +225,7 @@ export default function ValuationFormPartBPage() {
 
         {/* 6-Step Horizontal Progress Stepper */}
         <nav aria-label="Valuation Form Steps" className="bg-surface border-t border-outline-variant overflow-x-auto">
-          <div className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 xl:px-8 py-2 sm:py-2.5">
+          <div className="max-w-[1600px] w-full mx-auto px-2 sm:px-3 py-1.5">
             <ol className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2 min-w-[620px] lg:min-w-0">
               {/* Step 1: Completed */}
               <li>
@@ -329,7 +329,7 @@ export default function ValuationFormPartBPage() {
       )}
 
       {/* Main Form Content (Unified Single Container) */}
-      <main className="flex-1 max-w-[1600px] w-full mx-auto p-3 sm:p-5 xl:px-8 xl:py-6">
+      <main className="flex-1 max-w-[1600px] w-full mx-auto p-2 sm:p-3">
         <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-5 sm:p-6 shadow-sm flex flex-col gap-6">
           {/* Subsection 1: Site Dimensions Comparison Table */}
           <div className="flex flex-col gap-4">
