@@ -295,7 +295,7 @@ export default function PortalTopNavbar({ portal = 'company', onMenuToggle }) {
 
   return (
     <div className="bg-surface-container-lowest border-b border-outline-variant px-3 sm:px-5 lg:px-6 2xl:px-8 py-2 shrink-0 z-40 relative">
-      <div className="max-w-[1760px] w-full mx-auto grid grid-cols-[auto_1fr_auto] sm:grid-cols-[1fr_minmax(280px,500px)_1fr] items-center gap-2.5 sm:gap-4">
+      <div className="max-w-[1760px] w-full mx-auto grid grid-cols-[auto_1fr_auto] sm:grid-cols-[1fr_minmax(220px,460px)_1fr] md:grid-cols-[1fr_minmax(280px,500px)_1fr] items-center gap-2.5 sm:gap-4">
         {/* Left: Mobile Sidebar Toggle (balances center column on desktop) */}
         <div className="flex items-center">
           {onMenuToggle && (
@@ -370,7 +370,7 @@ export default function PortalTopNavbar({ portal = 'company', onMenuToggle }) {
             )}
           </button>
 
-          {/* User Icon & Account Logout Trigger */}
+          {/* User Icon & Name with Account Logout Trigger */}
           <button
             ref={userBtnRef}
             type="button"
@@ -378,14 +378,31 @@ export default function PortalTopNavbar({ portal = 'company', onMenuToggle }) {
             aria-label="User profile and logout"
             aria-haspopup="menu"
             aria-expanded={userMenuOpen}
-            className={`inline-flex items-center justify-center w-9 h-9 rounded-full border transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-2 rounded-full border p-0.5 sm:pr-2.5 transition-colors cursor-pointer ${
               userMenuOpen
-                ? 'bg-primary text-on-primary border-primary'
-                : 'bg-primary-container text-primary border-outline-variant hover:border-primary/40 hover:bg-primary hover:text-on-primary'
+                ? 'bg-surface-container-low border-primary/50 text-primary'
+                : 'bg-surface-container-lowest border-outline-variant hover:bg-surface-container-low hover:border-primary/40 text-primary'
             }`}
             title={`${userProfile.name} (${userProfile.role})`}
           >
-            <span className="material-symbols-outlined text-[20px]">person</span>
+            <span
+              className={`inline-flex items-center justify-center w-8 h-8 rounded-full shrink-0 transition-colors ${
+                userMenuOpen ? 'bg-primary text-on-primary' : 'bg-primary-container text-primary'
+              }`}
+            >
+              <span className="material-symbols-outlined text-[19px]">person</span>
+            </span>
+            <span className="hidden sm:inline font-label text-[13px] font-medium text-primary whitespace-nowrap">
+              {userProfile.name}
+            </span>
+            <span
+              className={`hidden sm:inline material-symbols-outlined text-[16px] text-on-surface-variant transition-transform duration-150 ${
+                userMenuOpen ? 'rotate-180' : ''
+              }`}
+              aria-hidden="true"
+            >
+              expand_more
+            </span>
           </button>
         </div>
       </div>
