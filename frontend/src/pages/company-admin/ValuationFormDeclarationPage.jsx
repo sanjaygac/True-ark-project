@@ -4,6 +4,7 @@ import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSide
 import PortalTopNavbar from '../../components/common/PortalTopNavbar';
 import WordDocumentPreviewModal from '../../components/company-admin/WordDocumentPreviewModal';
 import SearchableSelect from '../../components/common/SearchableSelect';
+import ValuationFormStepper from '../../components/company-admin/ValuationFormStepper';
 
 const bankDirectory = [
   {
@@ -256,106 +257,7 @@ export default function ValuationFormDeclarationPage() {
         </div>
 
         {/* 6-Step Horizontal Progress Stepper */}
-        <nav aria-label="Valuation Form Steps" className="bg-surface border-t border-outline-variant overflow-x-auto">
-          <div className="max-w-[1600px] w-full mx-auto px-2 sm:px-3 py-1.5">
-            <ol className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2 min-w-[620px] lg:min-w-0">
-              {/* Step 1: Completed */}
-              <li>
-                <Link
-                  to={`/company-admin/valuation/new?bank=${encodeURIComponent(bankName)}`}
-                  className="flex items-center gap-2 px-2.5 py-1.5 rounded bg-surface-container-lowest border border-secondary/40 hover:bg-surface-container-low transition-colors"
-                >
-                  <span className="w-5 h-5 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
-                    <span className="material-symbols-outlined text-[15px]" style={{ fontVariationSettings: "'FILL' 1" }}>
-                      check_circle
-                    </span>
-                  </span>
-                  <span className="font-label text-[11px] sm:text-label-sm text-on-secondary-container leading-tight truncate">
-                    1. Part A: General
-                  </span>
-                </Link>
-              </li>
-
-              {/* Step 2: Completed */}
-              <li>
-                <Link
-                  to={`/company-admin/valuation/new/part-b?bank=${encodeURIComponent(bankName)}`}
-                  className="flex items-center gap-2 px-2.5 py-1.5 rounded bg-surface-container-lowest border border-secondary/40 hover:bg-surface-container-low transition-colors"
-                >
-                  <span className="w-5 h-5 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
-                    <span className="material-symbols-outlined text-[15px]" style={{ fontVariationSettings: "'FILL' 1" }}>
-                      check_circle
-                    </span>
-                  </span>
-                  <span className="font-label text-[11px] sm:text-label-sm text-on-secondary-container leading-tight truncate">
-                    2. Part B: Land &amp; GLR
-                  </span>
-                </Link>
-              </li>
-
-              {/* Step 3: Completed */}
-              <li>
-                <Link
-                  to={`/company-admin/valuation/new/part-c?bank=${encodeURIComponent(bankName)}`}
-                  className="flex items-center gap-2 px-2.5 py-1.5 rounded bg-surface-container-lowest border border-secondary/40 hover:bg-surface-container-low transition-colors"
-                >
-                  <span className="w-5 h-5 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
-                    <span className="material-symbols-outlined text-[15px]" style={{ fontVariationSettings: "'FILL' 1" }}>
-                      check_circle
-                    </span>
-                  </span>
-                  <span className="font-label text-[11px] sm:text-label-sm text-on-secondary-container leading-tight truncate">
-                    3. Part C: Building
-                  </span>
-                </Link>
-              </li>
-
-              {/* Step 4: Completed */}
-              <li>
-                <Link
-                  to={`/company-admin/valuation/new/part-d-e?bank=${encodeURIComponent(bankName)}`}
-                  className="flex items-center gap-2 px-2.5 py-1.5 rounded bg-surface-container-lowest border border-secondary/40 hover:bg-surface-container-low transition-colors"
-                >
-                  <span className="w-5 h-5 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
-                    <span className="material-symbols-outlined text-[15px]" style={{ fontVariationSettings: "'FILL' 1" }}>
-                      check_circle
-                    </span>
-                  </span>
-                  <span className="font-label text-[11px] sm:text-label-sm text-on-secondary-container leading-tight truncate">
-                    4. Part D &amp; E: Amenities
-                  </span>
-                </Link>
-              </li>
-
-              {/* Step 5: Completed */}
-              <li>
-                <Link
-                  to={`/company-admin/valuation/new/part-f?bank=${encodeURIComponent(bankName)}`}
-                  className="flex items-center gap-2 px-2.5 py-1.5 rounded bg-surface-container-lowest border border-secondary/40 hover:bg-surface-container-low transition-colors"
-                >
-                  <span className="w-5 h-5 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
-                    <span className="material-symbols-outlined text-[15px]" style={{ fontVariationSettings: "'FILL' 1" }}>
-                      check_circle
-                    </span>
-                  </span>
-                  <span className="font-label text-[11px] sm:text-label-sm text-on-secondary-container leading-tight truncate">
-                    5. Part F: Summary
-                  </span>
-                </Link>
-              </li>
-
-              {/* Step 6: Active */}
-              <li aria-current="step" className="flex items-center gap-2 px-2.5 py-1.5 rounded bg-primary-container border border-primary">
-                <span className="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 font-label text-[11px] tabular-nums font-bold">
-                  6
-                </span>
-                <span className="font-label text-[11px] sm:text-label-sm text-primary font-semibold leading-tight truncate">
-                  6. Form-A: Declaration
-                </span>
-              </li>
-            </ol>
-          </div>
-        </nav>
+        <ValuationFormStepper activeStep={6} bankName={bankName} />
       </header>
 
       {/* Main Form Content (Unified Single Container) */}
