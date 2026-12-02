@@ -24,8 +24,8 @@ const ValuationFormStepper = ({ activeStep, bankName = 'Canara Bank', propertyId
   };
 
   return (
-    <nav aria-label="Valuation Form Steps" className="bg-surface border-t border-outline-variant overflow-x-auto">
-      <div className="max-w-[1600px] w-full mx-auto px-2 sm:px-4 py-2">
+    <nav aria-label="Valuation Form Steps" className="overflow-x-auto">
+      <div className="max-w-[1600px] w-full mx-auto px-2 sm:px-4 pt-1 pb-2">
         <ol className="grid grid-cols-6 min-w-[620px] lg:min-w-0">
           {VALUATION_STEPS.map((step, idx) => {
             const isActive = step.id === activeStep;
@@ -36,12 +36,12 @@ const ValuationFormStepper = ({ activeStep, bankName = 'Canara Bank', propertyId
             const nodeContent = (
               <>
                 <span
-                  className={`relative z-10 w-6 h-6 rounded-full flex items-center justify-center shrink-0 font-label text-[11px] tabular-nums ring-4 ring-surface transition-colors ${
+                  className={`relative z-10 w-6 h-6 rounded-full flex items-center justify-center shrink-0 font-label text-[11px] tabular-nums ring-4 ring-[#EFF5FC] transition-colors ${
                     isActive
                       ? 'bg-primary text-on-primary font-bold shadow-xs'
                       : isCompleted
                       ? 'bg-secondary text-white font-semibold'
-                      : 'bg-primary-container text-primary/80 font-semibold group-hover:bg-primary/15 group-hover:text-primary'
+                      : 'bg-[#DCE6F5] text-primary/80 font-semibold group-hover:bg-primary/15 group-hover:text-primary'
                   }`}
                 >
                   {isCompleted ? (
