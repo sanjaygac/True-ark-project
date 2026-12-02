@@ -70,20 +70,24 @@ const ValuationFormStepper = ({ activeStep, bankName = 'Canara Bank', propertyId
                 aria-current={isActive ? 'step' : undefined}
                 className="relative flex flex-col items-center"
               >
-                {/* Left timeline segment */}
-                <span
-                  aria-hidden="true"
-                  className={`absolute top-3 left-0 right-1/2 -translate-y-1/2 h-[1.5px] ${
-                    leftLineFilled ? 'bg-secondary/60' : 'bg-outline-variant'
-                  }`}
-                />
-                {/* Right timeline segment */}
-                <span
-                  aria-hidden="true"
-                  className={`absolute top-3 left-1/2 right-0 -translate-y-1/2 h-[1.5px] ${
-                    rightLineFilled ? 'bg-secondary/60' : 'bg-outline-variant'
-                  }`}
-                />
+                {/* Left timeline segment (omit before step 1 so track starts at 1) */}
+                {idx > 0 && (
+                  <span
+                    aria-hidden="true"
+                    className={`absolute top-3 left-0 right-1/2 -translate-y-1/2 h-[1.5px] ${
+                      leftLineFilled ? 'bg-secondary/60' : 'bg-outline-variant'
+                    }`}
+                  />
+                )}
+                {/* Right timeline segment (omit after step 6 so track ends at 6) */}
+                {idx < VALUATION_STEPS.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className={`absolute top-3 left-1/2 right-0 -translate-y-1/2 h-[1.5px] ${
+                      rightLineFilled ? 'bg-secondary/60' : 'bg-outline-variant'
+                    }`}
+                  />
+                )}
 
                 {isActive ? (
                   <div className="relative z-10 flex flex-col items-center px-1.5">

@@ -155,7 +155,10 @@ export default function ValuationFormPartCPage() {
                 <span className="material-symbols-outlined text-[17px]">arrow_back</span>
               </Link>
 
-              <div className="min-w-0">
+              <div className="min-w-0 flex items-center gap-2">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#DCE6F5] border border-[#CDDCF2] font-label text-[11px] sm:text-[12px] font-semibold text-primary whitespace-nowrap">
+                  New Valuation
+                </span>
                 <span className="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant font-mono text-[11px] sm:text-[12px] text-on-surface-variant tabular-nums">
                   #TA-2026-089
                 </span>
