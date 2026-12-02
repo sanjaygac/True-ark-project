@@ -250,7 +250,6 @@ export default function ValuationFormPartDEPage() {
             <ValuationSectionHeader
               icon="deck"
               title="Part D — Amenities & Extra Items"
-              subtitle="Boundary compound wall, borewell, underground sump, and external site paving."
             >
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-md text-primary tabular-nums">
                 Part D PMR: {formatINR(totalPmrPartD)}
@@ -366,7 +365,6 @@ export default function ValuationFormPartDEPage() {
             <ValuationSectionHeader
               icon="electrical_services"
               title="Part E — Building Services & Utilities"
-              subtitle="Electrical installations, sanitary plumbing, solar backup, and rainwater harvesting."
             >
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-md text-primary tabular-nums">
                 Part E PMR: {formatINR(totalPmrPartE)}

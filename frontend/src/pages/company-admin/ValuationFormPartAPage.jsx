@@ -366,7 +366,6 @@ export default function ValuationFormPartAPage() {
             <ValuationSectionHeader
               icon="account_balance"
               title="Purpose & Bank Reference"
-              subtitle="Mandate details, inspection dates, borrower identity, and title holder particulars."
             />
 
             {propertyNotice && (
@@ -647,7 +646,6 @@ export default function ValuationFormPartAPage() {
             <ValuationSectionHeader
               icon="gavel"
               title="Legal & Title Documents Verified"
-              subtitle="Perused original/photocopy title deeds, revenue extracts, and encumbrance records."
             />
 
             <div className="border border-outline-variant rounded-md overflow-x-auto">

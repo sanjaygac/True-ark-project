@@ -209,7 +209,6 @@ export default function ValuationFormPartCPage() {
             <ValuationSectionHeader
               icon="apartment"
               title="Building Specifications & Structural Details"
-              subtitle="Construction type, age, plan sanction compliance, and finishing specifications."
             />
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
@@ -340,7 +339,6 @@ export default function ValuationFormPartCPage() {
             <ValuationSectionHeader
               icon="calculate"
               title="Floor-Wise Built-Up Area & Depreciated Value"
-              subtitle="Replacement cost computed using PWD / CPWD plinth area rates less age depreciation (7.5% for 5 yrs)."
             >
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-md text-primary tabular-nums">
                 Total Built-Up: {totalBuiltUp.toLocaleString('en-IN')} Sq.ft

@@ -234,7 +234,6 @@ export default function ValuationFormPartFPage() {
             <ValuationSectionHeader
               icon="account_balance_wallet"
               title="Abstract Valuation Table"
-              subtitle="Consolidated component-wise valuation comparing statutory Guideline Rate (GLR) and Prevailing Market Rate (PMR)."
             >
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest border border-secondary/40 text-on-secondary-container font-label text-[12px] font-medium">
                 <span className="material-symbols-outlined text-[15px] text-secondary" style={{ fontVariationSettings: "'FILL' 1" }}>
@@ -307,7 +306,6 @@ export default function ValuationFormPartFPage() {
               <ValuationSectionHeader
                 icon="tune"
                 title="Adjustments & Marketability Notes"
-                subtitle="Factor in site-specific value additions, deductions, and valuer observations."
               />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
@@ -384,7 +382,6 @@ export default function ValuationFormPartFPage() {
               <ValuationSectionHeader
                 icon="analytics"
                 title="Highlighted Valuation Output"
-                subtitle="Final certified figures auto-derived from Gross PMR ± Adjustments."
               />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 flex-1">
@@ -455,7 +452,6 @@ export default function ValuationFormPartFPage() {
             <ValuationSectionHeader
               icon="folder_check"
               title="Mandatory Enclosures Checklist"
-              subtitle="All 6 statutory and photographic enclosures required before Form-A sign-off."
             >
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest border border-secondary/40 text-on-secondary-container font-label text-[12px] font-medium tabular-nums">
                 {uploadedCount} / {enclosures.length} Uploaded

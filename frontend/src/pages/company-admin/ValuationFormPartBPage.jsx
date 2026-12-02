@@ -247,7 +247,6 @@ export default function ValuationFormPartBPage() {
             <ValuationSectionHeader
               icon="straighten"
               title="Site Dimensions Comparison Table"
-              subtitle="Compare linear measurements across registered deed, physical site inspection, and revenue TSLR extract."
             >
               {/* Total Plot Extent + Unit Selector */}
               <div className="flex items-center gap-2.5 bg-surface-container-lowest border border-outline-variant rounded px-3 py-1.5">
@@ -351,7 +350,6 @@ export default function ValuationFormPartBPage() {
             <ValuationSectionHeader
               icon="fact_check"
               title="Site Characteristics"
-              subtitle="Physical, statutory, and civic infrastructure parameters observed during site inspection."
             />
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
@@ -641,7 +639,6 @@ export default function ValuationFormPartBPage() {
             <ValuationSectionHeader
               icon="calculate"
               title="GLR & PMR Land Valuation"
-              subtitle="Compare Sub-Registrar Guideline Rate (GLR) against Prevailing Market Rate (PMR) backed by adjacent sale deeds."
             />
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">

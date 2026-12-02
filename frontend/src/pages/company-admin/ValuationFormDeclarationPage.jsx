@@ -272,7 +272,6 @@ export default function ValuationFormDeclarationPage() {
             <ValuationSectionHeader
               icon="account_balance"
               title="Bank & Report Format"
-              subtitle="Select the bank template to apply for Document Preview and Certified Report export."
             >
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-lowest border border-primary/20 text-on-primary-container font-label text-[12px] font-semibold">
                 {/hdfc/i.test(bankName)
@@ -340,7 +339,6 @@ export default function ValuationFormDeclarationPage() {
             <ValuationSectionHeader
               icon="verified_user"
               title="Form-A — Statutory Valuer Declaration"
-              subtitle="Mandatory declaration under Wealth Tax Rule 8D / IBBI (Valuation) Rules for bank collateral certification."
             >
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-lowest border border-secondary/40 text-on-secondary-container font-label text-[12px] font-semibold tabular-nums">
                 Certified FMV: ₹2,26,00,000
@@ -394,7 +392,6 @@ export default function ValuationFormDeclarationPage() {
             <ValuationSectionHeader
               icon="draw"
               title="Certifying Valuer Credentials & Sign-Off"
-              subtitle="Empaneled valuer registration, digital signature, and official seal details."
             />
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
