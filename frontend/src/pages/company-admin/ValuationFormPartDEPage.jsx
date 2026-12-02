@@ -251,7 +251,7 @@ export default function ValuationFormPartDEPage() {
           {/* Subsection 1: Part D — Amenities & Extra Items */}
           <div className="flex flex-col gap-4">
             <ValuationSectionHeader
-              icon="deck"
+              number={1}
               title="Part D — Amenities & Extra Items"
             >
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-md text-primary tabular-nums">
@@ -366,7 +366,7 @@ export default function ValuationFormPartDEPage() {
           {/* Subsection 2: Part E — Building Services */}
           <div className="border-t border-outline-variant/80 pt-5 flex flex-col gap-4">
             <ValuationSectionHeader
-              icon="electrical_services"
+              number={2}
               title="Part E — Building Services & Utilities"
             >
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-md text-primary tabular-nums">

@@ -372,7 +372,7 @@ export default function ValuationFormPartAPage() {
           {/* Subsection 1: Purpose & Bank Reference + Property Master Picker */}
           <div className="flex flex-col gap-4">
             <ValuationSectionHeader
-              icon="account_balance"
+              number={1}
               title="Purpose & Bank Reference"
             />
 
@@ -666,7 +666,7 @@ export default function ValuationFormPartAPage() {
           {/* Subsection 3: Legal & Title Documents Verified */}
           <div className="border-t border-outline-variant/80 pt-5 flex flex-col gap-4">
             <ValuationSectionHeader
-              icon="gavel"
+              number={2}
               title="Legal & Title Documents Verified"
             />
 

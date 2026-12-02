@@ -248,7 +248,7 @@ export default function ValuationFormPartBPage() {
           {/* Subsection 1: Site Dimensions Comparison Table */}
           <div className="flex flex-col gap-4">
             <ValuationSectionHeader
-              icon="straighten"
+              number={1}
               title="Site Dimensions Comparison Table"
             >
               {/* Total Plot Extent + Unit Selector */}
@@ -351,7 +351,7 @@ export default function ValuationFormPartBPage() {
           {/* Subsection 2: Site Characteristics Grid (14 Parameters) */}
           <div className="border-t border-outline-variant/80 pt-5 flex flex-col gap-4">
             <ValuationSectionHeader
-              icon="fact_check"
+              number={2}
               title="Site Characteristics"
             />
 
@@ -640,7 +640,7 @@ export default function ValuationFormPartBPage() {
           {/* Subsection 3: GLR & PMR Land Valuation */}
           <div className="border-t border-outline-variant/80 pt-5 flex flex-col gap-4">
             <ValuationSectionHeader
-              icon="calculate"
+              number={3}
               title="GLR & PMR Land Valuation"
             />
 

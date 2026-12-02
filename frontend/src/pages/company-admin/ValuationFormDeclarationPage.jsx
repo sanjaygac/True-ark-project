@@ -273,7 +273,7 @@ export default function ValuationFormDeclarationPage() {
           {/* Subsection 1: Bank & Report Format */}
           <div className="flex flex-col gap-4">
             <ValuationSectionHeader
-              icon="account_balance"
+              number={1}
               title="Bank & Report Format"
             >
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-lowest border border-primary/20 text-on-primary-container font-label text-[12px] font-semibold">
@@ -340,7 +340,7 @@ export default function ValuationFormDeclarationPage() {
           {/* Subsection 2: Statutory Form-A Declaration */}
           <div className="border-t border-outline-variant/80 pt-5 flex flex-col gap-4">
             <ValuationSectionHeader
-              icon="verified_user"
+              number={2}
               title="Form-A — Statutory Valuer Declaration"
             >
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-lowest border border-secondary/40 text-on-secondary-container font-label text-[12px] font-semibold tabular-nums">
@@ -393,7 +393,7 @@ export default function ValuationFormDeclarationPage() {
           {/* Subsection 3: Certifying Valuer Credentials & Sign-Off */}
           <div className="border-t border-outline-variant/80 pt-5 flex flex-col gap-4">
             <ValuationSectionHeader
-              icon="draw"
+              number={3}
               title="Certifying Valuer Credentials & Sign-Off"
             />
 

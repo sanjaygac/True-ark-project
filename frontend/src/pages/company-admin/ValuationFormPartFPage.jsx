@@ -235,7 +235,7 @@ export default function ValuationFormPartFPage() {
           {/* Subsection 1: Abstract Valuation Table */}
           <div className="flex flex-col gap-4">
             <ValuationSectionHeader
-              icon="account_balance_wallet"
+              number={1}
               title="Abstract Valuation Table"
             >
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest border border-secondary/40 text-on-secondary-container font-label text-[12px] font-medium">
@@ -307,7 +307,7 @@ export default function ValuationFormPartFPage() {
             {/* Left Column: Adjustments & Marketability Notes */}
             <div className="flex flex-col gap-4 lg:border-r lg:border-outline-variant/70 lg:pr-6">
               <ValuationSectionHeader
-                icon="tune"
+                number={2}
                 title="Adjustments & Marketability Notes"
               />
 
@@ -383,7 +383,7 @@ export default function ValuationFormPartFPage() {
             {/* Right Column: Highlighted Valuation Output */}
             <div className="flex flex-col justify-between gap-4">
               <ValuationSectionHeader
-                icon="analytics"
+                number={3}
                 title="Highlighted Valuation Output"
               />
 
@@ -453,7 +453,7 @@ export default function ValuationFormPartFPage() {
           {/* Subsection 3: Mandatory Enclosures Checklist */}
           <div className="border-t border-outline-variant/80 pt-5 flex flex-col gap-4">
             <ValuationSectionHeader
-              icon="folder_check"
+              number={4}
               title="Mandatory Enclosures Checklist"
             >
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest border border-secondary/40 text-on-secondary-container font-label text-[12px] font-medium tabular-nums">

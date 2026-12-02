@@ -1,13 +1,13 @@
 import React from 'react';
 
 /**
- * Unified section subheading banner for all Valuation Form screens.
+ * Unified numbered section subheading for all Valuation Form screens.
  */
-const ValuationSectionHeader = ({ icon, title, children }) => (
-  <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-[#E2ECFA] border border-[#CDDCF2] px-3.5 py-2 sm:px-4 sm:py-2.5">
-    <div className="flex items-center gap-3 min-w-0">
-      <span className="w-8 h-8 rounded-md bg-[#CFE0FA] text-primary flex items-center justify-center shrink-0">
-        <span className="material-symbols-outlined text-[19px]">{icon}</span>
+const ValuationSectionHeader = ({ number, title, children }) => (
+  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant/80 pb-2.5">
+    <div className="flex items-center gap-2.5 min-w-0">
+      <span className="w-7 h-7 rounded-full bg-primary-container text-primary font-label text-[12px] font-bold tabular-nums flex items-center justify-center shrink-0">
+        {number}
       </span>
       <h2 className="font-headline text-headline-sm text-primary truncate">{title}</h2>
     </div>

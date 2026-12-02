@@ -210,7 +210,7 @@ export default function ValuationFormPartCPage() {
           {/* Subsection 1: Building Specifications & Structural Details */}
           <div className="flex flex-col gap-4">
             <ValuationSectionHeader
-              icon="apartment"
+              number={1}
               title="Building Specifications & Structural Details"
             />
 
@@ -340,7 +340,7 @@ export default function ValuationFormPartCPage() {
           {/* Subsection 2: Floor-Wise Built-Up Area & Replacement Cost Table */}
           <div className="border-t border-outline-variant/80 pt-5 flex flex-col gap-4">
             <ValuationSectionHeader
-              icon="calculate"
+              number={2}
               title="Floor-Wise Built-Up Area & Depreciated Value"
             >
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-md text-primary tabular-nums">
