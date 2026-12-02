@@ -42,7 +42,7 @@ export default function ValuationFormPartAPage() {
   const bankName = bankParam || 'Canara Bank — Hi Tech Agri Finance Branch';
 
   // Card 1: Purpose & Bank Reference State
-  const [purpose, setPurpose] = useState('Mortgage / Collateral Security');
+  const [purpose, setPurpose] = useState('Mortgage');
   const [inspectionDate, setInspectionDate] = useState('2026-11-24');
   const [reportDate, setReportDate] = useState('2026-11-26');
   const [borrowerName, setBorrowerName] = useState('Raghavan & Sons Agro Enterprises Pvt. Ltd.');
@@ -420,10 +420,10 @@ export default function ValuationFormPartAPage() {
                   value={purpose}
                   onChange={setPurpose}
                   options={[
-                    'Mortgage / Collateral Security',
-                    'Term Loan Renewal / Revaluation',
-                    'NPA / SARFAESI Reserve Price',
-                    'Capital Gains / Fair Market Assessment',
+                    'Mortgage',
+                    'Term Loan Renewal',
+                    'NPA Reserve Price',
+                    'Fair Market Assessment',
                   ]}
                   searchable={false}
                   ariaLabel="Purpose of Valuation"
@@ -436,7 +436,7 @@ export default function ValuationFormPartAPage() {
                   type="date"
                   value={inspectionDate}
                   onChange={(e) => setInspectionDate(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-mono text-[12px] text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
@@ -446,7 +446,7 @@ export default function ValuationFormPartAPage() {
                   type="date"
                   value={reportDate}
                   onChange={(e) => setReportDate(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-mono text-[12px] text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
@@ -456,7 +456,7 @@ export default function ValuationFormPartAPage() {
                   type="text"
                   value={borrowerName}
                   onChange={(e) => setBorrowerName(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
@@ -466,7 +466,7 @@ export default function ValuationFormPartAPage() {
                   type="text"
                   value={ownerName}
                   onChange={(e) => setOwnerName(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
@@ -476,7 +476,7 @@ export default function ValuationFormPartAPage() {
                   type="text"
                   value={personMetAtSite}
                   onChange={(e) => setPersonMetAtSite(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
             </div>
@@ -518,7 +518,7 @@ export default function ValuationFormPartAPage() {
                   type="text"
                   value={sroOffice}
                   onChange={(e) => setSroOffice(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
@@ -528,7 +528,7 @@ export default function ValuationFormPartAPage() {
                   type="text"
                   value={surveyNo}
                   onChange={(e) => setSurveyNo(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-mono text-[12px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
@@ -538,7 +538,7 @@ export default function ValuationFormPartAPage() {
                   type="text"
                   value={subDivision}
                   onChange={(e) => setSubDivision(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-mono text-[12px] text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
@@ -549,7 +549,7 @@ export default function ValuationFormPartAPage() {
                   value={tsNo}
                   onChange={(e) => setTsNo(e.target.value)}
                   placeholder="e.g., TS-142/3B"
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-mono text-[12px] text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
@@ -560,7 +560,7 @@ export default function ValuationFormPartAPage() {
                   value={postalAddress}
                   onChange={(e) => setPostalAddress(e.target.value)}
                   placeholder="Plot No., Street Name, Locality, City/District — PIN"
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
@@ -609,7 +609,7 @@ export default function ValuationFormPartAPage() {
                     }
                   }}
                   placeholder="e.g. 12.7894° N"
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-mono text-[12px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
@@ -625,7 +625,7 @@ export default function ValuationFormPartAPage() {
                     }
                   }}
                   placeholder="e.g. 80.2215° E"
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-mono text-[12px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
@@ -636,7 +636,7 @@ export default function ValuationFormPartAPage() {
                   value={localBody}
                   onChange={(e) => setLocalBody(e.target.value)}
                   placeholder="e.g. Kelambakkam Town Panchayat"
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
             </div>
@@ -703,7 +703,7 @@ export default function ValuationFormPartAPage() {
                 rows={2}
                 value={remarks}
                 onChange={(e) => setRemarks(e.target.value)}
-                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
               />
             </label>
           </div>

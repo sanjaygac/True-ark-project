@@ -324,7 +324,7 @@ export default function ValuationFormPartFPage() {
                       value={additionalValue}
                       min="0"
                       onChange={(e) => setAdditionalValue(parseFloat(e.target.value) || 0)}
-                      className="w-full rounded border border-secondary/35 bg-secondary-container/20 pl-9 pr-3 py-2 font-mono text-[13px] text-primary tabular-nums focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none"
+                      className="w-full rounded border border-secondary/35 bg-secondary-container/20 pl-9 pr-2.5 py-1.5 font-mono text-[12px] text-primary tabular-nums focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none"
                     />
                   </div>
                 </label>
@@ -334,7 +334,7 @@ export default function ValuationFormPartFPage() {
                     Factors Favouring Less Value <span className="whitespace-nowrap">(- ₹)</span>
                   </span>
                   <div className="relative flex items-center">
-                    <span className="absolute left-3 font-label text-[12px] text-on-warning-container font-semibold">
+                    <span className="absolute left-3 font-label text-[11.5px] text-on-warning-container font-semibold">
                       - ₹
                     </span>
                     <input
@@ -342,7 +342,7 @@ export default function ValuationFormPartFPage() {
                       value={lessValue}
                       min="0"
                       onChange={(e) => setLessValue(parseFloat(e.target.value) || 0)}
-                      className="w-full rounded border border-warning/35 bg-warning-container/20 pl-9 pr-3 py-2 font-mono text-[13px] text-primary tabular-nums focus:border-warning focus:ring-2 focus:ring-warning/20 focus:outline-none"
+                      className="w-full rounded border border-warning/35 bg-warning-container/20 pl-9 pr-2.5 py-1.5 font-mono text-[12px] text-primary tabular-nums focus:border-warning focus:ring-2 focus:ring-warning/20 focus:outline-none"
                     />
                   </div>
                 </label>
@@ -354,7 +354,7 @@ export default function ValuationFormPartFPage() {
                   rows={2}
                   value={valuationApproach}
                   onChange={(e) => setValuationApproach(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
@@ -364,7 +364,7 @@ export default function ValuationFormPartFPage() {
                   rows={2}
                   value={salability}
                   onChange={(e) => setSalability(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
@@ -374,7 +374,7 @@ export default function ValuationFormPartFPage() {
                   rows={2}
                   value={futureRental}
                   onChange={(e) => setFutureRental(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
             </div>

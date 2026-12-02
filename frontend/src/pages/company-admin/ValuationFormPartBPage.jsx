@@ -87,7 +87,7 @@ export default function ValuationFormPartBPage() {
   const [customCivicAmenities, setCustomCivicAmenities] = useState('');
   const [topography, setTopography] = useState('Level & Above Road Grade');
   const [landShape, setLandShape] = useState('Regular Rectangular');
-  const [tpApproved, setTpApproved] = useState('Yes (DTCP / CMDA)'); // Yes (DTCP / CMDA) | Unapproved
+  const [tpApproved, setTpApproved] = useState('Yes (DTCP)'); // Yes (DTCP) | Unapproved
   const [plotType, setPlotType] = useState('Intermittent Plot (Single Frontage)');
   const [roadWidth, setRoadWidth] = useState('Above 20 ft'); // Below 20 ft | Above 20 ft
   const [landlocked, setLandlocked] = useState('No (Direct Access)'); // No (Direct Access) | Yes (Landlocked)
@@ -260,7 +260,7 @@ export default function ValuationFormPartBPage() {
                   min="0"
                   value={plotExtent}
                   onChange={(e) => setPlotExtent(e.target.value)}
-                  className="w-24 rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-mono text-[13px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-24 rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-mono text-[12px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
                 <SearchableSelect
                   value={plotUnit}
@@ -365,8 +365,8 @@ export default function ValuationFormPartBPage() {
                     'Developing Residential',
                     'Prime Commercial',
                     'Mixed Residential & Commercial',
-                    'Industrial / Warehouse',
-                    'Agricultural / Semi-Urban',
+                    'Industrial Warehouse',
+                    'Agricultural Land',
                   ]}
                   searchable={false}
                   ariaLabel="Locality Character"
@@ -376,13 +376,13 @@ export default function ValuationFormPartBPage() {
               {/* 2. Classification Toggle */}
               <div className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">Classification</span>
-                <div className="grid grid-cols-3 gap-1 p-1 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Classification">
+                <div className="grid grid-cols-3 gap-1 p-0.5 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Classification">
                   {['High', 'Middle', 'Poor'].map((opt) => (
                     <button
                       key={opt}
                       type="button"
                       onClick={() => setClassification(opt)}
-                      className={`px-2 py-1.5 rounded font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
+                      className={`px-2 py-1 rounded font-label text-[11px] transition-colors duration-state-change cursor-pointer ${
                         classification === opt
                           ? 'bg-primary text-on-primary font-semibold shadow-xs'
                           : 'text-on-surface-variant hover:text-primary'
@@ -397,13 +397,13 @@ export default function ValuationFormPartBPage() {
               {/* 3. Flooding Possibility Toggle */}
               <div className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">Flooding Possibility</span>
-                <div className="grid grid-cols-2 gap-1 p-1 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Flooding Possibility">
+                <div className="grid grid-cols-2 gap-1 p-0.5 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Flooding Possibility">
                   {['No Risk', 'Prone'].map((opt) => (
                     <button
                       key={opt}
                       type="button"
                       onClick={() => setFlooding(opt)}
-                      className={`px-3 py-1.5 rounded font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
+                      className={`px-3 py-1 rounded font-label text-[11px] transition-colors duration-state-change cursor-pointer ${
                         flooding === opt
                           ? 'bg-secondary-container text-on-secondary-container border border-secondary/30 font-semibold shadow-xs'
                           : 'text-on-surface-variant hover:text-primary'
@@ -434,7 +434,7 @@ export default function ValuationFormPartBPage() {
                     'All Available Within 1 km',
                     'Available Within 2–3 km',
                     'Basic Amenities Only',
-                    'Limited / Distant',
+                    'Limited Amenities',
                     'Others',
                   ]}
                   searchable={false}
@@ -451,10 +451,10 @@ export default function ValuationFormPartBPage() {
                         setCustomCivicAmenities(e.target.value);
                         setCivicAmenities(e.target.value);
                       }}
-                      className="w-full rounded border border-primary/50 bg-surface-container-lowest pl-3 pr-8 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                      className="w-full rounded border border-primary/50 bg-surface-container-lowest pl-2.5 pr-8 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                       autoFocus
                     />
-                    <span className="material-symbols-outlined text-[18px] text-primary absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none select-none">
+                    <span className="material-symbols-outlined text-[16px] text-primary absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none select-none">
                       edit
                     </span>
                   </div>
@@ -471,7 +471,7 @@ export default function ValuationFormPartBPage() {
                     'Level & Above Road Grade',
                     'Level with Road',
                     'Low-Lying (Needs Filling)',
-                    'Sloping / Undulated',
+                    'Sloping Terrain',
                   ]}
                   searchable={false}
                   ariaLabel="Topography"
@@ -488,7 +488,7 @@ export default function ValuationFormPartBPage() {
                     'Regular Rectangular',
                     'Square',
                     'Trapezoidal',
-                    'Irregular / L-Shaped',
+                    'Irregular Shape',
                   ]}
                   searchable={false}
                   ariaLabel="Land Shape"
@@ -498,13 +498,13 @@ export default function ValuationFormPartBPage() {
               {/* 7. Town-Planning Approved Layout Toggle */}
               <div className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">Town-Planning Approved Layout</span>
-                <div className="grid grid-cols-2 gap-1 p-1 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Town-Planning Approved Layout">
-                  {['Yes (DTCP / CMDA)', 'Unapproved'].map((opt) => (
+                <div className="grid grid-cols-2 gap-1 p-0.5 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Town-Planning Approved Layout">
+                  {['Yes (DTCP)', 'Unapproved'].map((opt) => (
                     <button
                       key={opt}
                       type="button"
                       onClick={() => setTpApproved(opt)}
-                      className={`px-2 py-1.5 rounded font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
+                      className={`px-2 py-1 rounded font-label text-[11px] transition-colors duration-state-change cursor-pointer ${
                         tpApproved === opt
                           ? 'bg-secondary-container text-on-secondary-container border border-secondary/30 font-semibold shadow-xs'
                           : 'text-on-surface-variant hover:text-primary'
@@ -516,9 +516,9 @@ export default function ValuationFormPartBPage() {
                 </div>
               </div>
 
-              {/* 8. Corner / Intermittent Plot */}
+              {/* 8. Corner or Intermittent Plot */}
               <div className="flex flex-col gap-1.5">
-                <span className="font-label text-label-md text-on-surface">Corner / Intermittent Plot</span>
+                <span className="font-label text-label-md text-on-surface">Plot Frontage Type</span>
                 <SearchableSelect
                   value={plotType}
                   onChange={setPlotType}
@@ -528,20 +528,20 @@ export default function ValuationFormPartBPage() {
                     'Through Plot (Front & Rear Road)',
                   ]}
                   searchable={false}
-                  ariaLabel="Corner or Intermittent Plot"
+                  ariaLabel="Plot Frontage Type"
                 />
               </div>
 
               {/* 9. Road Width Toggle */}
               <div className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">Road Width</span>
-                <div className="grid grid-cols-2 gap-1 p-1 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Road Width">
+                <div className="grid grid-cols-2 gap-1 p-0.5 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Road Width">
                   {['Below 20 ft', 'Above 20 ft'].map((opt) => (
                     <button
                       key={opt}
                       type="button"
                       onClick={() => setRoadWidth(opt)}
-                      className={`px-3 py-1.5 rounded font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
+                      className={`px-3 py-1 rounded font-label text-[11px] transition-colors duration-state-change cursor-pointer ${
                         roadWidth === opt
                           ? 'bg-primary text-on-primary font-semibold shadow-xs'
                           : 'text-on-surface-variant hover:text-primary'
@@ -556,13 +556,13 @@ export default function ValuationFormPartBPage() {
               {/* 10. Landlocked Status Toggle */}
               <div className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">Landlocked Status</span>
-                <div className="grid grid-cols-2 gap-1 p-1 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Landlocked Status">
+                <div className="grid grid-cols-2 gap-1 p-0.5 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Landlocked Status">
                   {['No (Direct Access)', 'Yes (Landlocked)'].map((opt) => (
                     <button
                       key={opt}
                       type="button"
                       onClick={() => setLandlocked(opt)}
-                      className={`px-3 py-1.5 rounded font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
+                      className={`px-3 py-1 rounded font-label text-[11px] transition-colors duration-state-change cursor-pointer ${
                         landlocked === opt
                           ? 'bg-secondary-container text-on-secondary-container border border-secondary/30 font-semibold shadow-xs'
                           : 'text-on-surface-variant hover:text-primary'
@@ -583,7 +583,7 @@ export default function ValuationFormPartBPage() {
                   options={[
                     'Good (Municipal + Borewell at 85 ft)',
                     'Moderate (Borewell Only)',
-                    'Scarce / Tanker Dependent',
+                    'Tanker Dependent',
                   ]}
                   searchable={false}
                   ariaLabel="Water Potentiality"
@@ -608,12 +608,12 @@ export default function ValuationFormPartBPage() {
 
               {/* 13. CRZ / Acquisition Remarks */}
               <label className="flex flex-col gap-1.5 md:col-span-2">
-                <span className="font-label text-label-md text-on-surface">CRZ / Acquisition Remarks</span>
+                <span className="font-label text-label-md text-on-surface">CRZ &amp; Acquisition Remarks</span>
                 <input
                   type="text"
                   value={crzRemarks}
                   onChange={(e) => setCrzRemarks(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
@@ -626,7 +626,7 @@ export default function ValuationFormPartBPage() {
                   options={[
                     'Tarred 30 ft Public Road',
                     'Concrete 24 ft Layout Road',
-                    'WBM / Mud Road',
+                    'Unpaved Mud Road',
                     'Private Right of Way',
                   ]}
                   searchable={false}
@@ -662,14 +662,14 @@ export default function ValuationFormPartBPage() {
                       Guideline Rate (₹ per Sq.ft)
                     </span>
                     <div className="relative flex items-center">
-                      <span className="absolute left-3 font-mono text-[13px] text-primary font-medium">₹</span>
+                      <span className="absolute left-2.5 font-mono text-[12px] text-primary font-medium">₹</span>
                       <input
                         id="glr-rate-input"
                         type="number"
                         min="0"
                         value={glrRate}
                         onChange={(e) => setGlrRate(e.target.value)}
-                        className="w-full rounded border border-outline-variant bg-surface-container-lowest pl-7 pr-3 py-1.5 font-mono text-[13px] text-primary tabular-nums font-medium focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                        className="w-full rounded border border-outline-variant bg-surface-container-lowest pl-6 pr-2.5 py-1.5 font-mono text-[12px] text-primary tabular-nums font-medium focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                       />
                     </div>
                   </label>
@@ -733,14 +733,14 @@ export default function ValuationFormPartBPage() {
                       Adopted Market Rate (₹ per Sq.ft)
                     </span>
                     <div className="relative flex items-center">
-                      <span className="absolute left-3 font-mono text-[13px] text-primary font-medium">₹</span>
+                      <span className="absolute left-2.5 font-mono text-[12px] text-primary font-medium">₹</span>
                       <input
                         id="pmr-rate-input"
                         type="number"
                         min="0"
                         value={pmrRate}
                         onChange={(e) => setPmrRate(e.target.value)}
-                        className="w-full rounded border border-outline-variant bg-surface-container-lowest pl-7 pr-3 py-1.5 font-mono text-[13px] text-primary tabular-nums font-medium focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none"
+                        className="w-full rounded border border-outline-variant bg-surface-container-lowest pl-6 pr-2.5 py-1.5 font-mono text-[12px] text-primary tabular-nums font-medium focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none"
                       />
                     </div>
                   </label>

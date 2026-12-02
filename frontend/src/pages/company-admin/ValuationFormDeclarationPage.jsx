@@ -405,7 +405,7 @@ export default function ValuationFormDeclarationPage() {
                   type="text"
                   value={valuerName}
                   onChange={(e) => setValuerName(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
@@ -416,7 +416,7 @@ export default function ValuationFormDeclarationPage() {
                   type="text"
                   value={ibbiRegNo}
                   onChange={(e) => setIbbiRegNo(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-mono text-[12px] text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
@@ -427,7 +427,7 @@ export default function ValuationFormDeclarationPage() {
                   type="text"
                   value={empanelmentCode}
                   onChange={(e) => setEmpanelmentCode(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-mono text-[12px] text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
@@ -438,7 +438,7 @@ export default function ValuationFormDeclarationPage() {
                   type="text"
                   value={placeOfSigning}
                   onChange={(e) => setPlaceOfSigning(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
@@ -449,7 +449,7 @@ export default function ValuationFormDeclarationPage() {
                   type="date"
                   value={dateOfDeclaration}
                   onChange={(e) => setDateOfDeclaration(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-mono text-[12px] text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
@@ -458,7 +458,7 @@ export default function ValuationFormDeclarationPage() {
                 <span className="font-label text-label-md text-on-surface">Digital Signature &amp; Seal</span>
                 <div
                   onClick={() => setDscReady(!dscReady)}
-                  className="flex items-center justify-between gap-3 rounded border border-outline-variant bg-surface px-3 py-2 cursor-pointer hover:border-secondary transition-colors"
+                  className="flex items-center justify-between gap-3 rounded border border-outline-variant bg-surface px-2.5 py-1.5 cursor-pointer hover:border-secondary transition-colors"
                   title="Click to toggle DSC status"
                 >
                   <div className="flex items-center gap-2">

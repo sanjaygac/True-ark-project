@@ -236,7 +236,7 @@ export default function ValuationFormPartCPage() {
                   type="text"
                   value={numberOfFloors}
                   onChange={(e) => setNumberOfFloors(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
@@ -253,7 +253,7 @@ export default function ValuationFormPartCPage() {
                     setPresentAge(calculatedAge);
                     setResidualLife(Math.max(0, 60 - calculatedAge));
                   }}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-mono text-[12px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
@@ -268,7 +268,7 @@ export default function ValuationFormPartCPage() {
                     setPresentAge(age);
                     setResidualLife(Math.max(0, 60 - age));
                   }}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-mono text-[12px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
@@ -279,7 +279,7 @@ export default function ValuationFormPartCPage() {
                   type="number"
                   value={residualLife}
                   onChange={(e) => setResidualLife(parseInt(e.target.value) || 0)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-mono text-[12px] text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
@@ -291,9 +291,9 @@ export default function ValuationFormPartCPage() {
                   onChange={setCondition}
                   options={[
                     'Good (Well Maintained)',
-                    'Very Good / Newly Constructed',
-                    'Fair / Needs Minor Repairs',
-                    'Poor / Dilapidated',
+                    'Very Good',
+                    'Fair',
+                    'Poor',
                   ]}
                   searchable={false}
                   ariaLabel="Condition of Exterior and Interior"
@@ -307,7 +307,7 @@ export default function ValuationFormPartCPage() {
                   type="text"
                   value={flooringStaircase}
                   onChange={(e) => setFlooringStaircase(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
@@ -318,7 +318,7 @@ export default function ValuationFormPartCPage() {
                   type="text"
                   value={doorsWindows}
                   onChange={(e) => setDoorsWindows(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
 
@@ -329,7 +329,7 @@ export default function ValuationFormPartCPage() {
                   type="text"
                   value={approvalNo}
                   onChange={(e) => setApprovalNo(e.target.value)}
-                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-[13px] text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                  className="w-full rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-mono text-[12px] text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
                 />
               </label>
             </div>

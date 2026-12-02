@@ -178,7 +178,7 @@ export default function SearchableSelect({
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder={searchPlaceholder}
-              className="w-full rounded-md border border-outline-variant bg-surface pl-8 pr-8 py-1.5 text-[12.5px] font-body text-on-surface focus:border-primary focus:ring-1 focus:ring-primary/20 focus:outline-none"
+              className="w-full rounded-md border border-outline-variant bg-surface pl-8 pr-8 py-1 text-[12px] font-body text-on-surface focus:border-primary focus:ring-1 focus:ring-primary/20 focus:outline-none"
               onClick={(e) => e.stopPropagation()}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && filteredOptions.length > 0) {
@@ -220,7 +220,7 @@ export default function SearchableSelect({
                 role="option"
                 aria-selected={isSelected}
                 onClick={() => handleSelect(opt.value)}
-                className={`w-full px-3 py-2 rounded-md flex items-center justify-between text-left text-[13px] font-body transition-colors duration-100 cursor-pointer ${
+                className={`w-full px-2.5 py-1.5 rounded-md flex items-center justify-between text-left text-[12px] font-body transition-colors duration-100 cursor-pointer ${
                   isSelected
                     ? 'bg-primary-container text-primary font-semibold'
                     : 'text-on-surface hover:bg-surface-container-low hover:text-primary'
@@ -265,7 +265,7 @@ export default function SearchableSelect({
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-label={ariaLabel}
-        className={`w-full rounded border bg-surface-container-lowest px-3 py-2 flex items-center justify-between gap-2 text-left font-body text-body-md transition-colors duration-state-change focus:outline-none focus:ring-2 focus:ring-primary/20 ${
+        className={`w-full rounded border bg-surface-container-lowest px-2.5 py-1.5 flex items-center justify-between gap-2 text-left font-body text-body-sm transition-colors duration-state-change focus:outline-none focus:ring-2 focus:ring-primary/20 ${
           isOpen ? 'border-primary ring-2 ring-primary/20' : 'border-outline-variant hover:border-primary/50'
         } ${disabled ? 'opacity-60 cursor-not-allowed bg-surface-container-low' : 'cursor-pointer'} ${triggerClassName}`}
       >
@@ -273,7 +273,7 @@ export default function SearchableSelect({
           {selectedOption ? selectedOption.label : placeholder}
         </span>
         <span
-          className={`material-symbols-outlined text-[18px] text-on-surface-variant transition-transform duration-state-change shrink-0 ${
+          className={`material-symbols-outlined text-[16px] text-on-surface-variant transition-transform duration-state-change shrink-0 ${
             isOpen ? 'rotate-180 text-primary' : ''
           }`}
           aria-hidden="true"
