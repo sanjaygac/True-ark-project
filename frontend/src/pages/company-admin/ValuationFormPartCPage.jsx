@@ -4,6 +4,7 @@ import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSide
 import PortalTopNavbar from '../../components/common/PortalTopNavbar';
 import SearchableSelect from '../../components/common/SearchableSelect';
 import ValuationFormStepper from '../../components/company-admin/ValuationFormStepper';
+import ValuationSectionHeader from '../../components/company-admin/ValuationSectionHeader';
 
 const initialFloors = [
   {
@@ -205,19 +206,11 @@ export default function ValuationFormPartCPage() {
         <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-5 sm:p-6 shadow-sm flex flex-col gap-6">
           {/* Subsection 1: Building Specifications & Structural Details */}
           <div className="flex flex-col gap-4">
-            <div className="flex items-center gap-3 border-b border-outline-variant pb-3.5">
-              <span className="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-title-md">apartment</span>
-              </span>
-              <div className="min-w-0">
-                <h2 className="font-headline text-headline-sm text-primary truncate">
-                  Building Specifications &amp; Structural Details
-                </h2>
-                <p className="font-body text-body-sm text-on-surface-variant">
-                  Construction type, age, plan sanction compliance, and finishing specifications.
-                </p>
-              </div>
-            </div>
+            <ValuationSectionHeader
+              icon="apartment"
+              title="Building Specifications & Structural Details"
+              subtitle="Construction type, age, plan sanction compliance, and finishing specifications."
+            />
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
               {/* Type of Construction */}
@@ -344,36 +337,24 @@ export default function ValuationFormPartCPage() {
 
           {/* Subsection 2: Floor-Wise Built-Up Area & Replacement Cost Table */}
           <div className="border-t border-outline-variant/80 pt-5 flex flex-col gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-title-md">calculate</span>
-                </span>
-                <div>
-                  <h2 className="font-headline text-headline-sm text-primary">
-                    Floor-Wise Built-Up Area &amp; Depreciated Value
-                  </h2>
-                  <p className="font-body text-body-sm text-on-surface-variant">
-                    Replacement cost computed using PWD / CPWD plinth area rates less age depreciation (7.5% for 5 yrs).
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-md text-primary tabular-nums">
-                  Total Built-Up: {totalBuiltUp.toLocaleString('en-IN')} Sq.ft
-                </span>
-                <button
-                  type="button"
-                  onClick={handleAddFloor}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-lowest border border-outline-variant text-primary text-[12px] font-label hover:bg-surface-container-low transition-colors cursor-pointer"
-                  title="Add Another Floor"
-                >
-                  <span className="material-symbols-outlined text-[15px]">add</span>
-                  <span>Add Floor</span>
-                </button>
-              </div>
-            </div>
+            <ValuationSectionHeader
+              icon="calculate"
+              title="Floor-Wise Built-Up Area & Depreciated Value"
+              subtitle="Replacement cost computed using PWD / CPWD plinth area rates less age depreciation (7.5% for 5 yrs)."
+            >
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-md text-primary tabular-nums">
+                Total Built-Up: {totalBuiltUp.toLocaleString('en-IN')} Sq.ft
+              </span>
+              <button
+                type="button"
+                onClick={handleAddFloor}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-lowest border border-outline-variant text-primary text-[12px] font-label hover:bg-surface-container-low transition-colors cursor-pointer"
+                title="Add Another Floor"
+              >
+                <span className="material-symbols-outlined text-[15px]">add</span>
+                <span>Add Floor</span>
+              </button>
+            </ValuationSectionHeader>
 
             <div className="border border-outline-variant rounded-md overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[700px]">

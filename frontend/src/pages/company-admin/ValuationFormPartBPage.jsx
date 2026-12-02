@@ -4,6 +4,7 @@ import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSide
 import PortalTopNavbar from '../../components/common/PortalTopNavbar';
 import SearchableSelect from '../../components/common/SearchableSelect';
 import ValuationFormStepper from '../../components/company-admin/ValuationFormStepper';
+import ValuationSectionHeader from '../../components/company-admin/ValuationSectionHeader';
 import { getStoredProperties } from '../../utils/propertyStore';
 
 const initialDimensions = [
@@ -243,21 +244,13 @@ export default function ValuationFormPartBPage() {
         <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-5 sm:p-6 shadow-sm flex flex-col gap-6">
           {/* Subsection 1: Site Dimensions Comparison Table */}
           <div className="flex flex-col gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-3.5">
-              <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-title-md">straighten</span>
-                </span>
-                <div>
-                  <h2 className="font-headline text-headline-sm text-primary">Site Dimensions Comparison Table</h2>
-                  <p className="font-body text-body-sm text-on-surface-variant">
-                    Compare linear measurements across registered deed, physical site inspection, and revenue TSLR extract.
-                  </p>
-                </div>
-              </div>
-
+            <ValuationSectionHeader
+              icon="straighten"
+              title="Site Dimensions Comparison Table"
+              subtitle="Compare linear measurements across registered deed, physical site inspection, and revenue TSLR extract."
+            >
               {/* Total Plot Extent + Unit Selector */}
-              <div className="flex items-center gap-2.5 bg-surface-container-low border border-outline-variant rounded px-3 py-1.5">
+              <div className="flex items-center gap-2.5 bg-surface-container-lowest border border-outline-variant rounded px-3 py-1.5">
                 <label htmlFor="plot-extent-input" className="font-label text-label-md text-primary whitespace-nowrap">
                   Total Plot Extent:
                 </label>
@@ -279,7 +272,7 @@ export default function ValuationFormPartBPage() {
                   triggerClassName="!py-1 text-label-sm font-label text-primary"
                 />
               </div>
-            </div>
+            </ValuationSectionHeader>
 
             <div className="border border-outline-variant rounded-md overflow-x-auto">
               <table className="w-full text-left border-collapse">
@@ -355,17 +348,11 @@ export default function ValuationFormPartBPage() {
 
           {/* Subsection 2: Site Characteristics Grid (14 Parameters) */}
           <div className="border-t border-outline-variant/80 pt-5 flex flex-col gap-4">
-            <div className="flex items-center gap-3">
-              <span className="w-8 h-8 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-title-md">fact_check</span>
-              </span>
-              <div>
-                <h2 className="font-headline text-headline-sm text-primary">Site Characteristics</h2>
-                <p className="font-body text-body-sm text-on-surface-variant">
-                  Physical, statutory, and civic infrastructure parameters observed during site inspection.
-                </p>
-              </div>
-            </div>
+            <ValuationSectionHeader
+              icon="fact_check"
+              title="Site Characteristics"
+              subtitle="Physical, statutory, and civic infrastructure parameters observed during site inspection."
+            />
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
               {/* 1. Locality Character */}
@@ -651,17 +638,11 @@ export default function ValuationFormPartBPage() {
 
           {/* Subsection 3: GLR & PMR Land Valuation */}
           <div className="border-t border-outline-variant/80 pt-5 flex flex-col gap-4">
-            <div className="flex items-center gap-3">
-              <span className="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-title-md">calculate</span>
-              </span>
-              <div>
-                <h2 className="font-headline text-headline-sm text-primary">GLR &amp; PMR Land Valuation</h2>
-                <p className="font-body text-body-sm text-on-surface-variant">
-                  Compare Sub-Registrar Guideline Rate (GLR) against Prevailing Market Rate (PMR) backed by adjacent sale deeds.
-                </p>
-              </div>
-            </div>
+            <ValuationSectionHeader
+              icon="calculate"
+              title="GLR & PMR Land Valuation"
+              subtitle="Compare Sub-Registrar Guideline Rate (GLR) against Prevailing Market Rate (PMR) backed by adjacent sale deeds."
+            />
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
               {/* Left Box: Guideline Rate (GLR) */}

@@ -5,6 +5,7 @@ import PortalTopNavbar from '../../components/common/PortalTopNavbar';
 import WordDocumentPreviewModal from '../../components/company-admin/WordDocumentPreviewModal';
 import SearchableSelect from '../../components/common/SearchableSelect';
 import ValuationFormStepper from '../../components/company-admin/ValuationFormStepper';
+import ValuationSectionHeader from '../../components/company-admin/ValuationSectionHeader';
 
 const bankDirectory = [
   {
@@ -268,22 +269,12 @@ export default function ValuationFormDeclarationPage() {
         >
           {/* Subsection 1: Bank & Report Format */}
           <div className="flex flex-col gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-3.5">
-              <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-title-md">account_balance</span>
-                </span>
-                <div>
-                  <h2 className="font-headline text-headline-sm text-primary">
-                    Bank &amp; Report Format
-                  </h2>
-                  <p className="font-body text-body-sm text-on-surface-variant">
-                    Select the bank template to apply for Document Preview and Certified Report export.
-                  </p>
-                </div>
-              </div>
-
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-[12px] font-semibold">
+            <ValuationSectionHeader
+              icon="account_balance"
+              title="Bank & Report Format"
+              subtitle="Select the bank template to apply for Document Preview and Certified Report export."
+            >
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-lowest border border-primary/20 text-on-primary-container font-label text-[12px] font-semibold">
                 {/hdfc/i.test(bankName)
                   ? 'HDFC Bank Format'
                   : /state bank|sbi/i.test(bankName)
@@ -292,7 +283,7 @@ export default function ValuationFormDeclarationPage() {
                       ? 'Canara Bank Format'
                       : 'Standard Bank Format'}
               </span>
-            </div>
+            </ValuationSectionHeader>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
               <div className="flex flex-col gap-1.5">
@@ -346,25 +337,15 @@ export default function ValuationFormDeclarationPage() {
 
           {/* Subsection 2: Statutory Form-A Declaration */}
           <div className="border-t border-outline-variant/80 pt-5 flex flex-col gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-title-md">verified_user</span>
-                </span>
-                <div>
-                  <h2 className="font-headline text-headline-sm text-primary">
-                    Form-A — Statutory Valuer Declaration
-                  </h2>
-                  <p className="font-body text-body-sm text-on-surface-variant">
-                    Mandatory declaration under Wealth Tax Rule 8D / IBBI (Valuation) Rules for bank collateral certification.
-                  </p>
-                </div>
-              </div>
-
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-[12px] font-semibold tabular-nums">
+            <ValuationSectionHeader
+              icon="verified_user"
+              title="Form-A — Statutory Valuer Declaration"
+              subtitle="Mandatory declaration under Wealth Tax Rule 8D / IBBI (Valuation) Rules for bank collateral certification."
+            >
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-lowest border border-secondary/40 text-on-secondary-container font-label text-[12px] font-semibold tabular-nums">
                 Certified FMV: ₹2,26,00,000
               </span>
-            </div>
+            </ValuationSectionHeader>
 
             <div className="flex flex-col gap-2.5">
               {/* Declaration Item 1 */}
@@ -410,19 +391,11 @@ export default function ValuationFormDeclarationPage() {
 
           {/* Subsection 3: Certifying Valuer Credentials & Sign-Off */}
           <div className="border-t border-outline-variant/80 pt-5 flex flex-col gap-4">
-            <div className="flex items-center gap-3">
-              <span className="w-8 h-8 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-title-md">draw</span>
-              </span>
-              <div>
-                <h2 className="font-headline text-headline-sm text-primary">
-                  Certifying Valuer Credentials &amp; Sign-Off
-                </h2>
-                <p className="font-body text-body-sm text-on-surface-variant">
-                  Empaneled valuer registration, digital signature, and official seal details.
-                </p>
-              </div>
-            </div>
+            <ValuationSectionHeader
+              icon="draw"
+              title="Certifying Valuer Credentials & Sign-Off"
+              subtitle="Empaneled valuer registration, digital signature, and official seal details."
+            />
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
               {/* Approved Valuer Name */}

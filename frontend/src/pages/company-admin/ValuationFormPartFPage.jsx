@@ -3,6 +3,7 @@ import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSidebar';
 import PortalTopNavbar from '../../components/common/PortalTopNavbar';
 import ValuationFormStepper from '../../components/company-admin/ValuationFormStepper';
+import ValuationSectionHeader from '../../components/company-admin/ValuationSectionHeader';
 
 const abstractRows = [
   {
@@ -230,28 +231,18 @@ export default function ValuationFormPartFPage() {
         <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-5 sm:p-6 shadow-sm flex flex-col gap-6">
           {/* Subsection 1: Abstract Valuation Table */}
           <div className="flex flex-col gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-3.5">
-              <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-title-md">account_balance_wallet</span>
-                </span>
-                <div>
-                  <h2 className="font-headline text-headline-sm text-primary">
-                    Abstract Valuation Table
-                  </h2>
-                  <p className="font-body text-body-sm text-on-surface-variant">
-                    Consolidated component-wise valuation comparing statutory Guideline Rate (GLR) and Prevailing Market Rate (PMR).
-                  </p>
-                </div>
-              </div>
-
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-[12px] font-medium">
-                <span className="material-symbols-outlined text-[15px]" style={{ fontVariationSettings: "'FILL' 1" }}>
+            <ValuationSectionHeader
+              icon="account_balance_wallet"
+              title="Abstract Valuation Table"
+              subtitle="Consolidated component-wise valuation comparing statutory Guideline Rate (GLR) and Prevailing Market Rate (PMR)."
+            >
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest border border-secondary/40 text-on-secondary-container font-label text-[12px] font-medium">
+                <span className="material-symbols-outlined text-[15px] text-secondary" style={{ fontVariationSettings: "'FILL' 1" }}>
                   verified
                 </span>
                 <span>Auto-Calculated from Parts B–E</span>
               </span>
-            </div>
+            </ValuationSectionHeader>
 
             <div className="border border-outline-variant rounded-md overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[650px]">
@@ -313,19 +304,11 @@ export default function ValuationFormPartFPage() {
           <div className="border-t border-outline-variant/80 pt-5 grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
             {/* Left Column: Adjustments & Marketability Notes */}
             <div className="flex flex-col gap-4 lg:border-r lg:border-outline-variant/70 lg:pr-6">
-              <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-title-md">tune</span>
-                </span>
-                <div>
-                  <h2 className="font-headline text-headline-sm text-primary">
-                    Adjustments &amp; Marketability Notes
-                  </h2>
-                  <p className="font-body text-body-sm text-on-surface-variant">
-                    Factor in site-specific value additions, deductions, and valuer observations.
-                  </p>
-                </div>
-              </div>
+              <ValuationSectionHeader
+                icon="tune"
+                title="Adjustments & Marketability Notes"
+                subtitle="Factor in site-specific value additions, deductions, and valuer observations."
+              />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
                 <label className="flex flex-col justify-between gap-1.5">
@@ -398,19 +381,11 @@ export default function ValuationFormPartFPage() {
 
             {/* Right Column: Highlighted Valuation Output */}
             <div className="flex flex-col justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-title-md">analytics</span>
-                </span>
-                <div>
-                  <h2 className="font-headline text-headline-sm text-primary">
-                    Highlighted Valuation Output
-                  </h2>
-                  <p className="font-body text-body-sm text-on-surface-variant">
-                    Final certified figures auto-derived from Gross PMR ± Adjustments.
-                  </p>
-                </div>
-              </div>
+              <ValuationSectionHeader
+                icon="analytics"
+                title="Highlighted Valuation Output"
+                subtitle="Final certified figures auto-derived from Gross PMR ± Adjustments."
+              />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 flex-1">
                 {/* KPI 1: Present Fair Market Value */}
@@ -477,24 +452,15 @@ export default function ValuationFormPartFPage() {
 
           {/* Subsection 3: Mandatory Enclosures Checklist */}
           <div className="border-t border-outline-variant/80 pt-5 flex flex-col gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-title-md">folder_check</span>
-                </span>
-                <div>
-                  <h2 className="font-headline text-headline-sm text-primary">
-                    Mandatory Enclosures Checklist
-                  </h2>
-                  <p className="font-body text-body-sm text-on-surface-variant">
-                    All 6 statutory and photographic enclosures required before Form-A sign-off.
-                  </p>
-                </div>
-              </div>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-[12px] font-medium tabular-nums">
+            <ValuationSectionHeader
+              icon="folder_check"
+              title="Mandatory Enclosures Checklist"
+              subtitle="All 6 statutory and photographic enclosures required before Form-A sign-off."
+            >
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest border border-secondary/40 text-on-secondary-container font-label text-[12px] font-medium tabular-nums">
                 {uploadedCount} / {enclosures.length} Uploaded
               </span>
-            </div>
+            </ValuationSectionHeader>
 
             {/* 6-Slot Visual File Upload Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">

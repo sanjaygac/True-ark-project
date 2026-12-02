@@ -3,6 +3,7 @@ import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import CompanyAdminSidebar from '../../components/company-admin/CompanyAdminSidebar';
 import PortalTopNavbar from '../../components/common/PortalTopNavbar';
 import ValuationFormStepper from '../../components/company-admin/ValuationFormStepper';
+import ValuationSectionHeader from '../../components/company-admin/ValuationSectionHeader';
 
 const initialAmenities = [
   {
@@ -246,36 +247,24 @@ export default function ValuationFormPartDEPage() {
         <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-5 sm:p-6 shadow-sm flex flex-col gap-6">
           {/* Subsection 1: Part D — Amenities & Extra Items */}
           <div className="flex flex-col gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-3.5">
-              <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-title-md">deck</span>
-                </span>
-                <div>
-                  <h2 className="font-headline text-headline-sm text-primary">
-                    Part D — Amenities &amp; Extra Items
-                  </h2>
-                  <p className="font-body text-body-sm text-on-surface-variant">
-                    Boundary compound wall, borewell, underground sump, and external site paving.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-md text-primary tabular-nums">
-                  Part D PMR: {formatINR(totalPmrPartD)}
-                </span>
-                <button
-                  type="button"
-                  onClick={handleAddAmenity}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-lowest border border-outline-variant text-primary text-[12px] font-label hover:bg-surface-container-low transition-colors cursor-pointer"
-                  title="Add Extra Amenity"
-                >
-                  <span className="material-symbols-outlined text-[15px]">add</span>
-                  <span>Add Item</span>
-                </button>
-              </div>
-            </div>
+            <ValuationSectionHeader
+              icon="deck"
+              title="Part D — Amenities & Extra Items"
+              subtitle="Boundary compound wall, borewell, underground sump, and external site paving."
+            >
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-md text-primary tabular-nums">
+                Part D PMR: {formatINR(totalPmrPartD)}
+              </span>
+              <button
+                type="button"
+                onClick={handleAddAmenity}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-lowest border border-outline-variant text-primary text-[12px] font-label hover:bg-surface-container-low transition-colors cursor-pointer"
+                title="Add Extra Amenity"
+              >
+                <span className="material-symbols-outlined text-[15px]">add</span>
+                <span>Add Item</span>
+              </button>
+            </ValuationSectionHeader>
 
             <div className="border border-outline-variant rounded-md overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[650px]">
@@ -374,36 +363,24 @@ export default function ValuationFormPartDEPage() {
 
           {/* Subsection 2: Part E — Building Services */}
           <div className="border-t border-outline-variant/80 pt-5 flex flex-col gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-title-md">electrical_services</span>
-                </span>
-                <div>
-                  <h2 className="font-headline text-headline-sm text-primary">
-                    Part E — Building Services &amp; Utilities
-                  </h2>
-                  <p className="font-body text-body-sm text-on-surface-variant">
-                    Electrical installations, sanitary plumbing, solar backup, and rainwater harvesting.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-md text-primary tabular-nums">
-                  Part E PMR: {formatINR(totalPmrPartE)}
-                </span>
-                <button
-                  type="button"
-                  onClick={handleAddService}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-lowest border border-outline-variant text-primary text-[12px] font-label hover:bg-surface-container-low transition-colors cursor-pointer"
-                  title="Add Extra Service"
-                >
-                  <span className="material-symbols-outlined text-[15px]">add</span>
-                  <span>Add Item</span>
-                </button>
-              </div>
-            </div>
+            <ValuationSectionHeader
+              icon="electrical_services"
+              title="Part E — Building Services & Utilities"
+              subtitle="Electrical installations, sanitary plumbing, solar backup, and rainwater harvesting."
+            >
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-md text-primary tabular-nums">
+                Part E PMR: {formatINR(totalPmrPartE)}
+              </span>
+              <button
+                type="button"
+                onClick={handleAddService}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-lowest border border-outline-variant text-primary text-[12px] font-label hover:bg-surface-container-low transition-colors cursor-pointer"
+                title="Add Extra Service"
+              >
+                <span className="material-symbols-outlined text-[15px]">add</span>
+                <span>Add Item</span>
+              </button>
+            </ValuationSectionHeader>
 
             <div className="border border-outline-variant rounded-md overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[650px]">
