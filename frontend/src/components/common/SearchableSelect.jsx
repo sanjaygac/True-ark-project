@@ -25,13 +25,16 @@ export default function SearchableSelect({
   const menuRef = useRef(null);
   const searchInputRef = useRef(null);
 
-  // Normalize options to { value, label, subtitle? }
+  // Normalize options to { value, label, subtitle?, renderLabel?, renderSubtitle?, title? }
   const normalizedOptions = options.map((opt) => {
     if (typeof opt === 'object' && opt !== null) {
       return {
         value: opt.value ?? opt.label,
         label: opt.label ?? String(opt.value),
         subtitle: opt.subtitle,
+        renderLabel: opt.renderLabel,
+        renderSubtitle: opt.renderSubtitle,
+        title: opt.title,
       };
     }
     return { value: opt, label: String(opt) };
@@ -219,6 +222,7 @@ export default function SearchableSelect({
                 type="button"
                 role="option"
                 aria-selected={isSelected}
+                title={opt.title}
                 onClick={() => handleSelect(opt.value)}
                 className={`w-full px-2.5 py-1.5 rounded-md flex items-center justify-between text-left text-[12px] font-body transition-colors duration-100 cursor-pointer ${
                   isSelected
@@ -226,11 +230,11 @@ export default function SearchableSelect({
                     : 'text-on-surface hover:bg-surface-container-low hover:text-primary'
                 }`}
               >
-                <div className="flex flex-col min-w-0 flex-1">
-                  <span className="truncate">{opt.label}</span>
-                  {opt.subtitle && (
+                <div className="flex flex-col min-w-0 flex-1 gap-0.5">
+                  <span className="truncate">{opt.renderLabel || opt.label}</span>
+                  {(opt.renderSubtitle || opt.subtitle) && (
                     <span className="text-[11px] text-on-surface-variant font-normal truncate">
-                      {opt.subtitle}
+                      {opt.renderSubtitle || opt.subtitle}
                     </span>
                   )}
                 </div>

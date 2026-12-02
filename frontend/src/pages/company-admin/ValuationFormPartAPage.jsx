@@ -9,6 +9,11 @@ import { getStoredProperties } from '../../utils/propertyStore';
 import { LOCATION_DATA as locationData } from '../../utils/locationData';
 import { reverseGeocodeLocation, parseCoordinates, formatLat, formatLon } from '../../utils/geoUtils';
 
+const truncateText = (value, maxLength = 15) => {
+  if (!value) return '';
+  return value.length > maxLength ? `${value.slice(0, maxLength)}...` : value;
+};
+
 const initialVerifiedDocs = [
   {
     type: 'Registered Sale Deed',
@@ -406,11 +411,25 @@ export default function ValuationFormPartAPage() {
                     )?.id || selectedPropertyId
                   }
                   onChange={(val) => handleSelectPropertyFromMaster(val)}
-                  options={availableProperties.map((p) => ({
-                    value: p.id,
-                    label: `${p.code} — ${p.property}`,
-                    subtitle: `Owner: ${p.owner} • ${p.district} (${p.taluk})`,
-                  }))}
+                  options={availableProperties.map((p) => {
+                    const locationLabel = `${p.district}${p.taluk ? ` (${p.taluk})` : ''}`;
+                    return {
+                      value: p.id,
+                      label: `${p.code} — ${p.property}`,
+                      subtitle: `Owner: ${p.owner} • ${locationLabel}`,
+                      title: `${p.code} — ${p.property} | Owner: ${p.owner} • ${locationLabel}`,
+                      renderLabel: `${p.code} — ${truncateText(p.property, 15)}`,
+                      renderSubtitle: (
+                        <span className="inline-flex items-center gap-1 min-w-0">
+                          <span>Owner:</span>
+                          <span className="px-1.5 py-0.5 rounded bg-primary-container/80 text-primary font-semibold">
+                            {truncateText(p.owner, 15)}
+                          </span>
+                          <span>• {truncateText(locationLabel, 15)}</span>
+                        </span>
+                      ),
+                    };
+                  })}
                   placeholder="Select Property"
                   searchPlaceholder="Search by property, survey no, owner, district..."
                   ariaLabel="Select Property"
