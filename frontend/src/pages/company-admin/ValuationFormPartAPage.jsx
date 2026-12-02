@@ -391,10 +391,10 @@ export default function ValuationFormPartAPage() {
         <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-5 sm:p-6 shadow-sm flex flex-col gap-6">
           {/* Subsection 1: Purpose & Bank Reference + Property Master Picker */}
           <div className="flex flex-col gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-[#E2ECFA] border border-[#CDDCF2] px-3.5 py-2.5 sm:px-4 sm:py-3">
               <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-title-md">account_balance</span>
+                <span className="w-9 h-9 rounded-md bg-[#CFE0FA] text-primary flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-[20px]">account_balance</span>
                 </span>
                 <div>
                   <h2 className="font-headline text-headline-sm text-primary">Purpose &amp; Bank Reference</h2>
@@ -408,7 +408,7 @@ export default function ValuationFormPartAPage() {
               <div className="flex flex-wrap items-center gap-2.5">
                 {selectedPropertyId && (
                   <div className="flex items-center gap-1.5">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-container/80 border border-secondary/30 text-on-secondary-container text-[12px] font-medium">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-secondary/40 text-on-secondary-container text-[12px] font-medium">
                       <span className="material-symbols-outlined text-[15px] text-secondary">check_circle</span>
                       <span className="max-w-[180px] sm:max-w-xs truncate">
                         {availableProperties.find((p) => p.id === selectedPropertyId || p.code === selectedPropertyId)?.code} — {availableProperties.find((p) => p.id === selectedPropertyId || p.code === selectedPropertyId)?.property}
@@ -423,7 +423,7 @@ export default function ValuationFormPartAPage() {
                         setTimeout(() => setPropertyNotice(''), 3000);
                       }}
                       title="Clear property selection"
-                      className="w-7 h-7 rounded-full hover:bg-surface-container-low text-on-surface-variant hover:text-red-600 flex items-center justify-center transition-colors cursor-pointer"
+                      className="w-7 h-7 rounded-full hover:bg-surface-container-lowest/80 text-on-surface-variant hover:text-red-600 flex items-center justify-center transition-colors cursor-pointer"
                     >
                       <span className="material-symbols-outlined text-[16px]">close</span>
                     </button>
@@ -434,7 +434,7 @@ export default function ValuationFormPartAPage() {
                   <button
                     type="button"
                     onClick={() => setIsPropertyPickerOpen((prev) => !prev)}
-                    className="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded bg-tertiary text-on-tertiary font-label text-label-md hover:opacity-95 transition-colors duration-state-change whitespace-nowrap cursor-pointer shadow-xs"
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded bg-surface-container-lowest border border-secondary text-tertiary font-label text-label-md hover:bg-secondary-container transition-colors duration-state-change whitespace-nowrap cursor-pointer shadow-xs"
                   >
                     <span className="material-symbols-outlined text-[18px]">home_work</span>
                     <span>Select Property from Property Master</span>
