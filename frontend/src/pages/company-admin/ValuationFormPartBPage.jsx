@@ -428,13 +428,13 @@ export default function ValuationFormPartBPage() {
                     <td className="px-3.5 py-2.5 font-label text-label-md text-primary font-bold">
                       Total
                     </td>
-                    <td className="px-3.5 py-2.5 font-mono text-[13px] text-primary tabular-nums font-semibold">
+                    <td className="px-3.5 py-2.5 font-body text-body-sm text-primary tabular-nums font-semibold">
                       {formattedSqftLabel} (60 × 80 ft)
                     </td>
-                    <td className="px-3.5 py-2.5 font-mono text-[13px] text-primary tabular-nums font-semibold">
+                    <td className="px-3.5 py-2.5 font-body text-body-sm text-primary tabular-nums font-semibold">
                       {formattedSqftLabel} (Verified)
                     </td>
-                    <td className="px-3.5 py-2.5 font-mono text-[13px] text-on-secondary-container tabular-nums font-semibold">
+                    <td className="px-3.5 py-2.5 font-body text-body-sm text-on-secondary-container tabular-nums font-semibold">
                       {(currentSqft * 0.092903).toFixed(1)} Sq.m ({formattedSqftLabel})
                     </td>
                   </tr>
