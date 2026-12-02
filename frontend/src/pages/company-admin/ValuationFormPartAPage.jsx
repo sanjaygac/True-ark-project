@@ -381,7 +381,7 @@ export default function ValuationFormPartAPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-label text-label-md text-on-surface">Select Property from Property Master</span>
+                  <span className="font-label text-label-md text-on-surface">Select Property</span>
                   {selectedPropertyId && (
                     <button
                       type="button"
@@ -409,9 +409,9 @@ export default function ValuationFormPartAPage() {
                     label: `${p.code} — ${p.property}`,
                     subtitle: `Owner: ${p.owner} • ${p.district} (${p.taluk})`,
                   }))}
-                  placeholder="Select Property from Property Master"
+                  placeholder="Select Property"
                   searchPlaceholder="Search by property, survey no, owner, district..."
-                  ariaLabel="Select Property from Property Master"
+                  ariaLabel="Select Property"
                 />
               </div>
               <div className="flex flex-col gap-1.5">
