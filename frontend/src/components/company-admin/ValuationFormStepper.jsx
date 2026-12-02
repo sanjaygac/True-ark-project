@@ -36,12 +36,12 @@ const ValuationFormStepper = ({ activeStep, bankName = 'Canara Bank', propertyId
             const nodeContent = (
               <>
                 <span
-                  className={`relative z-10 w-6 h-6 rounded-full flex items-center justify-center shrink-0 font-label text-[11px] tabular-nums ring-4 ring-[#EFF5FC] transition-colors ${
+                  className={`relative z-10 w-6 h-6 rounded-full flex items-center justify-center shrink-0 font-label text-[11px] tabular-nums ring-4 ring-surface-container-lowest transition-colors ${
                     isActive
                       ? 'bg-primary text-on-primary font-bold shadow-xs'
                       : isCompleted
                       ? 'bg-secondary text-white font-semibold'
-                      : 'bg-[#DCE6F5] text-primary/80 font-semibold group-hover:bg-primary/15 group-hover:text-primary'
+                      : 'bg-primary-container text-primary/80 font-semibold group-hover:bg-primary/15 group-hover:text-primary'
                   }`}
                 >
                   {isCompleted ? (

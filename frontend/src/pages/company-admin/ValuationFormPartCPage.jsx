@@ -134,7 +134,7 @@ export default function ValuationFormPartCPage() {
         <PortalTopNavbar portal="company" onMenuToggle={() => setSidebarOpen((prev) => !prev)} />
         <div className="flex-1 min-w-0 flex flex-col overflow-y-auto overflow-x-hidden">
         {/* Top Sticky Header */}
-        <header className="sticky top-0 z-30 bg-[#EFF5FC] border-b border-outline-variant shadow-xs shrink-0">
+        <header className="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant shadow-xs shrink-0">
           <div className="max-w-[1600px] w-full mx-auto px-2 sm:px-3 pt-1.5 pb-1 flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
               <button
