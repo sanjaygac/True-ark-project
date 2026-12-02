@@ -269,7 +269,7 @@ export default function ValuationFormPartBPage() {
                   searchable={false}
                   ariaLabel="Plot Extent Unit"
                   className="w-28 shrink-0"
-                  triggerClassName="!py-1 text-label-sm font-label text-primary"
+                  triggerClassName="text-[12px] font-label text-primary"
                 />
               </div>
             </ValuationSectionHeader>
@@ -376,13 +376,13 @@ export default function ValuationFormPartBPage() {
               {/* 2. Classification Toggle */}
               <div className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">Classification</span>
-                <div className="grid grid-cols-3 gap-1 p-0.5 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Classification">
+                <div className="h-8 grid grid-cols-3 gap-1 p-0.5 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Classification">
                   {['High', 'Middle', 'Poor'].map((opt) => (
                     <button
                       key={opt}
                       type="button"
                       onClick={() => setClassification(opt)}
-                      className={`px-2 py-1 rounded font-label text-[11px] transition-colors duration-state-change cursor-pointer ${
+                      className={`px-2 rounded font-label text-[11px] flex items-center justify-center transition-colors duration-state-change cursor-pointer ${
                         classification === opt
                           ? 'bg-primary text-on-primary font-semibold shadow-xs'
                           : 'text-on-surface-variant hover:text-primary'
@@ -397,13 +397,13 @@ export default function ValuationFormPartBPage() {
               {/* 3. Flooding Possibility Toggle */}
               <div className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">Flooding Possibility</span>
-                <div className="grid grid-cols-2 gap-1 p-0.5 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Flooding Possibility">
+                <div className="h-8 grid grid-cols-2 gap-1 p-0.5 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Flooding Possibility">
                   {['No Risk', 'Prone'].map((opt) => (
                     <button
                       key={opt}
                       type="button"
                       onClick={() => setFlooding(opt)}
-                      className={`px-3 py-1 rounded font-label text-[11px] transition-colors duration-state-change cursor-pointer ${
+                      className={`px-3 rounded font-label text-[11px] flex items-center justify-center transition-colors duration-state-change cursor-pointer ${
                         flooding === opt
                           ? 'bg-secondary-container text-on-secondary-container border border-secondary/30 font-semibold shadow-xs'
                           : 'text-on-surface-variant hover:text-primary'
@@ -498,13 +498,13 @@ export default function ValuationFormPartBPage() {
               {/* 7. Town-Planning Approved Layout Toggle */}
               <div className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">Town-Planning Approved Layout</span>
-                <div className="grid grid-cols-2 gap-1 p-0.5 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Town-Planning Approved Layout">
+                <div className="h-8 grid grid-cols-2 gap-1 p-0.5 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Town-Planning Approved Layout">
                   {['Yes (DTCP)', 'Unapproved'].map((opt) => (
                     <button
                       key={opt}
                       type="button"
                       onClick={() => setTpApproved(opt)}
-                      className={`px-2 py-1 rounded font-label text-[11px] transition-colors duration-state-change cursor-pointer ${
+                      className={`px-2 rounded font-label text-[11px] flex items-center justify-center transition-colors duration-state-change cursor-pointer ${
                         tpApproved === opt
                           ? 'bg-secondary-container text-on-secondary-container border border-secondary/30 font-semibold shadow-xs'
                           : 'text-on-surface-variant hover:text-primary'
@@ -535,13 +535,13 @@ export default function ValuationFormPartBPage() {
               {/* 9. Road Width Toggle */}
               <div className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">Road Width</span>
-                <div className="grid grid-cols-2 gap-1 p-0.5 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Road Width">
+                <div className="h-8 grid grid-cols-2 gap-1 p-0.5 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Road Width">
                   {['Below 20 ft', 'Above 20 ft'].map((opt) => (
                     <button
                       key={opt}
                       type="button"
                       onClick={() => setRoadWidth(opt)}
-                      className={`px-3 py-1 rounded font-label text-[11px] transition-colors duration-state-change cursor-pointer ${
+                      className={`px-3 rounded font-label text-[11px] flex items-center justify-center transition-colors duration-state-change cursor-pointer ${
                         roadWidth === opt
                           ? 'bg-primary text-on-primary font-semibold shadow-xs'
                           : 'text-on-surface-variant hover:text-primary'
@@ -556,13 +556,13 @@ export default function ValuationFormPartBPage() {
               {/* 10. Landlocked Status Toggle */}
               <div className="flex flex-col gap-1.5">
                 <span className="font-label text-label-md text-on-surface">Landlocked Status</span>
-                <div className="grid grid-cols-2 gap-1 p-0.5 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Landlocked Status">
+                <div className="h-8 grid grid-cols-2 gap-1 p-0.5 rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Landlocked Status">
                   {['No (Direct Access)', 'Yes (Landlocked)'].map((opt) => (
                     <button
                       key={opt}
                       type="button"
                       onClick={() => setLandlocked(opt)}
-                      className={`px-3 py-1 rounded font-label text-[11px] transition-colors duration-state-change cursor-pointer ${
+                      className={`px-3 rounded font-label text-[11px] flex items-center justify-center transition-colors duration-state-change cursor-pointer ${
                         landlocked === opt
                           ? 'bg-secondary-container text-on-secondary-container border border-secondary/30 font-semibold shadow-xs'
                           : 'text-on-surface-variant hover:text-primary'

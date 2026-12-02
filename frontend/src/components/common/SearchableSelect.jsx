@@ -178,7 +178,7 @@ export default function SearchableSelect({
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder={searchPlaceholder}
-              className="w-full rounded-md border border-outline-variant bg-surface pl-8 pr-8 py-1 text-[12px] font-body text-on-surface focus:border-primary focus:ring-1 focus:ring-primary/20 focus:outline-none"
+              className="w-full h-8 rounded-md border border-outline-variant bg-surface pl-8 pr-8 font-body text-[12px] text-on-surface focus:border-primary focus:ring-1 focus:ring-primary/20 focus:outline-none"
               onClick={(e) => e.stopPropagation()}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && filteredOptions.length > 0) {
@@ -265,7 +265,7 @@ export default function SearchableSelect({
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-label={ariaLabel}
-        className={`w-full rounded border bg-surface-container-lowest px-2.5 py-1.5 flex items-center justify-between gap-2 text-left font-body text-body-sm transition-colors duration-state-change focus:outline-none focus:ring-2 focus:ring-primary/20 ${
+        className={`w-full h-8 rounded border bg-surface-container-lowest px-2.5 flex items-center justify-between gap-2 text-left font-body text-[12px] leading-none transition-colors duration-state-change focus:outline-none focus:ring-2 focus:ring-primary/20 ${
           isOpen ? 'border-primary ring-2 ring-primary/20' : 'border-outline-variant hover:border-primary/50'
         } ${disabled ? 'opacity-60 cursor-not-allowed bg-surface-container-low' : 'cursor-pointer'} ${triggerClassName}`}
       >

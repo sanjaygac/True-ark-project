@@ -458,14 +458,14 @@ export default function ValuationFormDeclarationPage() {
                 <span className="font-label text-label-md text-on-surface">Digital Signature &amp; Seal</span>
                 <div
                   onClick={() => setDscReady(!dscReady)}
-                  className="flex items-center justify-between gap-3 rounded border border-outline-variant bg-surface px-2.5 py-1.5 cursor-pointer hover:border-secondary transition-colors"
+                  className="h-8 flex items-center justify-between gap-3 rounded border border-outline-variant bg-surface px-2.5 cursor-pointer hover:border-secondary transition-colors"
                   title="Click to toggle DSC status"
                 >
                   <div className="flex items-center gap-2">
-                    <span className={`material-symbols-outlined text-[18px] ${dscReady ? 'text-secondary' : 'text-outline'}`}>
+                    <span className={`material-symbols-outlined text-[16px] ${dscReady ? 'text-secondary' : 'text-outline'}`}>
                       verified
                     </span>
-                    <span className="font-body text-body-sm text-on-surface">
+                    <span className="font-body text-[12px] text-on-surface">
                       {dscReady ? 'DSC Token Attached' : 'No Token Attached'}
                     </span>
                   </div>

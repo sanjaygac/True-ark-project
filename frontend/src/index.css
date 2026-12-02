@@ -38,13 +38,41 @@ select.appearance-none:not([multiple]):not([size]) {
 }
 
 /* Unified font family, weight, size, and casing for all input & textarea placeholder texts */
+:root {
+  --form-field-height: 32px;
+  --form-field-font-size: 12px;
+}
+
 input::placeholder,
 textarea::placeholder {
   font-family: "Reddit Sans", sans-serif !important;
-  font-size: 12.5px !important;
+  font-size: var(--form-field-font-size) !important;
   font-weight: 400 !important;
   text-transform: none !important;
   letter-spacing: 0 !important;
   color: #94a3b8 !important;
   opacity: 1 !important;
+}
+
+/* Universal form field height (32px) and font size (12px) across all single-line inputs & selects */
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):not([type="range"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="search"]):not(.border-0),
+select:not([multiple]):not([size]) {
+  height: var(--form-field-height) !important;
+  min-height: var(--form-field-height) !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  font-size: var(--form-field-font-size) !important;
+  line-height: 1.35 !important;
+  box-sizing: border-box !important;
+}
+
+textarea:not(.border-0) {
+  font-size: var(--form-field-font-size) !important;
+  line-height: 1.45 !important;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
 }
